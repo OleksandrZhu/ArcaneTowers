@@ -15,4 +15,5 @@ MonoBehaviour:
   displayName: Frost
   cost: 3
   icon: {fileID: 0}
+  unit: {fileID: 11400000, guid: 7c9758af55d2d354b9df121fec0b0dac, type: 2}
   accent: {r: 0.1, g: 0.36, b: 0.58, a: 1}

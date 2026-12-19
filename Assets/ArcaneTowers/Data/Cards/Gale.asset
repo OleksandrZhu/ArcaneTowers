@@ -15,4 +15,5 @@ MonoBehaviour:
   displayName: Gale
   cost: 4
   icon: {fileID: 0}
+  unit: {fileID: 11400000, guid: a1c5c33aa92d9b84b87b2694aacebc55, type: 2}
   accent: {r: 0.12, g: 0.43, b: 0.3, a: 1}

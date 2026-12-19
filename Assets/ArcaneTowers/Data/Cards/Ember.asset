@@ -15,4 +15,5 @@ MonoBehaviour:
   displayName: Ember
   cost: 3
   icon: {fileID: 0}
+  unit: {fileID: 11400000, guid: 549279a4dae84dc4d96e97f897d473a9, type: 2}
   accent: {r: 0.55, g: 0.17, b: 0.08, a: 1}

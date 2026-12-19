@@ -8,6 +8,7 @@ namespace ArcaneTowers
         [SerializeField, Min(0.05f)] private float clearanceRadius = 0.35f;
         [SerializeField] private Transform[] waypoints;
         private int nextPoint;
+        public void SetSpeed(float value) { speed = Mathf.Max(0.1f, value); }
         public void SetRoute(Transform[] points) { waypoints = points; nextPoint = 0; }
 
         private void Update()
