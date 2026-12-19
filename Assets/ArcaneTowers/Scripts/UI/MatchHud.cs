@@ -74,7 +74,7 @@ namespace ArcaneTowers
                 CardData card = cards.GetCard(i);
                 labels[i].text = card == null ? "" : $"{card.displayName}\n{card.cost}";
                 buttons[i].interactable = card != null && energy.CanSpend(card.cost);
-                buttons[i].image.color = selected == i ? new Color(.65f,.46f,.15f) : new Color(.12f,.2f,.3f,.95f);
+                buttons[i].image.color = selected == i ? new Color(.65f,.46f,.15f) : card != null ? card.accent : new Color(.12f,.2f,.3f,.95f);
             }
         }
     }
