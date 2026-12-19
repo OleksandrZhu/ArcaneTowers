@@ -42,6 +42,8 @@ namespace ArcaneTowers
 
         private void Start()
         {
+            var audio = gameObject.AddComponent<MatchAudio>();
+            audio.Initialize(match, cards);
             var canvas = new GameObject("MatchCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvas.transform.SetParent(transform, false);
             canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -60,7 +62,7 @@ namespace ArcaneTowers
                 image.color = new Color(.12f,.2f,.3f,.95f);
                 buttons[i] = rect.gameObject.AddComponent<Button>();
                 buttons[i].targetGraphic = image;
-                buttons[i].onClick.AddListener(() => { selected = slot; });
+                buttons[i].onClick.AddListener(() => { selected = slot; audio.Select(); });
                 labels[i] = Label(rect, "Label", new Vector2(.5f,.5f), new Vector2(145,36), new Vector2(0,-32));
                 labels[i].fontSize = 16;
                 var iconRect = Box(rect, "Icon", new Vector2(.5f,.5f), new Vector2(50,50), new Vector2(0,19));
