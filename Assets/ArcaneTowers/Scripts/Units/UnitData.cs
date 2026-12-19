@@ -22,6 +22,7 @@ namespace ArcaneTowers
             unit.name = data.displayName;
             unit.AddComponent<UnitSide>().IsComputer = computer;
             unit.GetComponent<Health>().SetMaxHp(data.maxHp);
+            unit.AddComponent<UnitVisual>();
             var movement = unit.GetComponent<UnitMovement>();
             movement.SetSpeed(data.speed);
             movement.SetRoute(route);

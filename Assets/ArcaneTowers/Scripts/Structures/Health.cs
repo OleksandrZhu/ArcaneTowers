@@ -30,6 +30,7 @@ namespace ArcaneTowers
             if (CurrentHp > 0) return;
 
             IsDead = true;
+            MatchEffect.Ring(transform.position, new Color(1f, .5f, .16f), 1.5f, "Break");
             Died?.Invoke(this);
             if (GetComponent<UnitSide>() != null)
             {

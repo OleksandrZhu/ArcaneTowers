@@ -12,6 +12,7 @@ namespace ArcaneTowers
 
         public static void Apply(Vector3 center, float radius, int amount, bool computer)
         {
+            MatchEffect.Ring(center, new Color(.35f, 1f, .65f), radius, "Restore");
             foreach (var health in Object.FindObjectsByType<Health>())
             {
                 if (!IsFriendly(health, computer) || health.CurrentHp <= 0) continue;

@@ -16,6 +16,7 @@ namespace ArcaneTowers
         private readonly Image[] icons = new Image[4];
         private int selected = -1;
         public int SelectedSlot => selected;
+        public CardSystem Cards => cards;
         public void ClearSelection() => selected = -1;
 
         private RectTransform Box(Transform parent, string name, Vector2 anchor, Vector2 size, Vector2 offset)

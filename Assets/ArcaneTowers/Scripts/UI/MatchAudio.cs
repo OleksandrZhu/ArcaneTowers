@@ -5,6 +5,7 @@ namespace ArcaneTowers
     public class MatchAudio : MonoBehaviour
     {
         private AudioSource source;
+        private AudioSource music;
         private AudioClip selectClip;
         private AudioClip playClip;
         private AudioClip resultClip;
@@ -19,6 +20,13 @@ namespace ArcaneTowers
             source.playOnAwake = false;
             source.spatialBlend = 0;
             source.volume = 0.55f;
+            music = gameObject.AddComponent<AudioSource>();
+            music.playOnAwake = false;
+            music.spatialBlend = 0;
+            music.loop = true;
+            music.volume = 0.22f;
+            music.clip = Resources.Load<AudioClip>("Audio/ArenaMusic");
+            if (music.clip != null) music.Play();
             selectClip = Resources.Load<AudioClip>("Audio/Select");
             playClip = Resources.Load<AudioClip>("Audio/PlayCard");
             resultClip = Resources.Load<AudioClip>("Audio/Result");
@@ -28,7 +36,11 @@ namespace ArcaneTowers
 
         public void Select() => Play(selectClip);
         private void CardPlayed() => Play(playClip);
-        private void MatchFinished(MatchResult result) => Play(resultClip);
+        private void MatchFinished(MatchResult result)
+        {
+            if (music != null) music.Stop();
+            Play(resultClip);
+        }
 
         private void Play(AudioClip clip)
         {

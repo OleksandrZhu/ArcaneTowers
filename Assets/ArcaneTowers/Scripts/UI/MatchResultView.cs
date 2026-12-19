@@ -8,6 +8,9 @@ namespace ArcaneTowers
         [SerializeField] private GameManager match;
         private GameObject panel;
         private Text title;
+        private Text summary;
+        private CardSystem playerCards;
+        private int cardsPlayed;
 
         private void OnEnable()
         {
@@ -21,6 +24,9 @@ namespace ArcaneTowers
 
         private void Start()
         {
+            var hud = FindFirstObjectByType<MatchHud>();
+            playerCards = hud != null ? hud.Cards : null;
+            if (playerCards != null) playerCards.Changed += CountCard;
             var canvas = new GameObject("ResultCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvas.transform.SetParent(transform, false);
             canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -37,10 +43,16 @@ namespace ArcaneTowers
             tr.sizeDelta = new Vector2(400,80); tr.anchoredPosition = new Vector2(0,60);
             title = text.GetComponent<Text>(); title.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             title.fontSize = 42; title.color = Color.white; title.alignment = TextAnchor.MiddleCenter;
+            var details = new GameObject("Summary", typeof(RectTransform), typeof(Text));
+            var dr = (RectTransform)details.transform;
+            dr.SetParent(rect, false); dr.anchorMin = dr.anchorMax = new Vector2(.5f,.5f);
+            dr.sizeDelta = new Vector2(420,45); dr.anchoredPosition = new Vector2(0,5);
+            summary = details.GetComponent<Text>(); summary.font = title.font;
+            summary.fontSize = 20; summary.color = Color.white; summary.alignment = TextAnchor.MiddleCenter;
             var button = new GameObject("Restart", typeof(RectTransform), typeof(Image), typeof(Button));
             var br = (RectTransform)button.transform;
             br.SetParent(rect, false); br.anchorMin = br.anchorMax = new Vector2(.5f,.5f);
-            br.sizeDelta = new Vector2(180,55); br.anchoredPosition = new Vector2(0,-30);
+            br.sizeDelta = new Vector2(180,55); br.anchoredPosition = new Vector2(0,-60);
             button.GetComponent<Image>().color = new Color(.15f,.3f,.5f);
             var b = button.GetComponent<Button>(); b.targetGraphic = button.GetComponent<Image>();
             b.onClick.AddListener(() => match.Restart());
@@ -53,10 +65,18 @@ namespace ArcaneTowers
             if (match != null && match.State == MatchState.Finished) Show(match.Result);
         }
 
+        private void CountCard() => cardsPlayed++;
+
+        private void OnDestroy()
+        {
+            if (playerCards != null) playerCards.Changed -= CountCard;
+        }
+
         private void Show(MatchResult result)
         {
             if (panel == null) return;
             title.text = result.ToString();
+            if (summary != null) summary.text = $"Cards played: {cardsPlayed}";
             panel.SetActive(true);
         }
     }

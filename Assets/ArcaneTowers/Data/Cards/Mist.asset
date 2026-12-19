@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c78b433215e870441929029b3221c258, type: 3}
   m_Name: Mist
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardData
-  displayName: Mist
+  displayName: Prism
   cost: 4
   icon: {fileID: -6300487355759073710, guid: b5ef5488825b08549a799c17a5adbfe3, type: 3}
-  unit: {fileID: 11400000, guid: b0bb5e444ea8ecb43ac87c4cc9896bc4, type: 2}
+  unit: {fileID: 11400000, guid: 916a5dd637b84d9d9fb0de66bf2ff485, type: 2}
   spell: {fileID: 0}
   isHealingSpell: 0
   healAmount: 250
