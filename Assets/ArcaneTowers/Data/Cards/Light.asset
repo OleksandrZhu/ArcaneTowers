@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardData
   displayName: Light
   cost: 3
-  icon: {fileID: 0}
+  icon: {fileID: 9212275650587600386, guid: 693d383663fe2274f98474b7cedac117, type: 3}
   unit: {fileID: 0}
   isHealingSpell: 1
   healAmount: 250

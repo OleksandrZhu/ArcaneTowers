@@ -13,6 +13,7 @@ namespace ArcaneTowers
         private Health[] structures;
         private readonly Button[] buttons = new Button[4];
         private readonly Text[] labels = new Text[4];
+        private readonly Image[] icons = new Image[4];
         private int selected = -1;
         public int SelectedSlot => selected;
         public void ClearSelection() => selected = -1;
@@ -53,13 +54,18 @@ namespace ArcaneTowers
             for (int i = 0; i < 4; i++)
             {
                 int slot = i;
-                var rect = Box(canvas.transform, "Card"+i, new Vector2(.5f,0), new Vector2(150,75), new Vector2((i-1.5f)*160,45));
+                var rect = Box(canvas.transform, "Card"+i, new Vector2(.5f,0), new Vector2(150,112), new Vector2((i-1.5f)*160,64));
                 var image = rect.gameObject.AddComponent<Image>();
                 image.color = new Color(.12f,.2f,.3f,.95f);
                 buttons[i] = rect.gameObject.AddComponent<Button>();
                 buttons[i].targetGraphic = image;
                 buttons[i].onClick.AddListener(() => { selected = slot; });
-                labels[i] = Label(rect, "Label", new Vector2(.5f,.5f), new Vector2(145,70), Vector2.zero);
+                labels[i] = Label(rect, "Label", new Vector2(.5f,.5f), new Vector2(145,36), new Vector2(0,-32));
+                labels[i].fontSize = 16;
+                var iconRect = Box(rect, "Icon", new Vector2(.5f,.5f), new Vector2(50,50), new Vector2(0,19));
+                icons[i] = iconRect.gameObject.AddComponent<Image>();
+                icons[i].raycastTarget = false;
+                icons[i].preserveAspect = true;
             }
         }
 
@@ -73,6 +79,8 @@ namespace ArcaneTowers
             {
                 CardData card = cards.GetCard(i);
                 labels[i].text = card == null ? "" : $"{card.displayName}\n{card.cost}";
+                icons[i].sprite = card != null ? card.icon : null;
+                icons[i].enabled = icons[i].sprite != null;
                 buttons[i].interactable = card != null && energy.CanSpend(card.cost);
                 buttons[i].image.color = selected == i ? new Color(.65f,.46f,.15f) : card != null ? card.accent : new Color(.12f,.2f,.3f,.95f);
             }

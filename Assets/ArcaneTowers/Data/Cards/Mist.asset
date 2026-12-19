@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardData
   displayName: Mist
   cost: 4
-  icon: {fileID: 0}
+  icon: {fileID: -6300487355759073710, guid: b5ef5488825b08549a799c17a5adbfe3, type: 3}
   unit: {fileID: 11400000, guid: 549279a4dae84dc4d96e97f897d473a9, type: 2}
+  isHealingSpell: 0
+  healAmount: 250
+  healRadius: 4
   accent: {r: 0.34, g: 0.22, b: 0.52, a: 1}
