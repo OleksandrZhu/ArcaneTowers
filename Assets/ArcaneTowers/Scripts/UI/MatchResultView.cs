@@ -1,0 +1,63 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace ArcaneTowers
+{
+    public class MatchResultView : MonoBehaviour
+    {
+        [SerializeField] private GameManager match;
+        private GameObject panel;
+        private Text title;
+
+        private void OnEnable()
+        {
+            if (match != null) match.Finished += Show;
+        }
+
+        private void OnDisable()
+        {
+            if (match != null) match.Finished -= Show;
+        }
+
+        private void Start()
+        {
+            var canvas = new GameObject("ResultCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            canvas.transform.SetParent(transform, false);
+            canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.GetComponent<Canvas>().sortingOrder = 10;
+            panel = new GameObject("ResultPanel", typeof(RectTransform), typeof(Image));
+            var rect = (RectTransform)panel.transform;
+            rect.SetParent(canvas.transform, false);
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            panel.GetComponent<Image>().color = new Color(0.04f,0.07f,0.12f,0.85f);
+            var text = new GameObject("Title", typeof(RectTransform), typeof(Text));
+            var tr = (RectTransform)text.transform;
+            tr.SetParent(rect, false); tr.anchorMin = tr.anchorMax = new Vector2(.5f,.5f);
+            tr.sizeDelta = new Vector2(400,80); tr.anchoredPosition = new Vector2(0,60);
+            title = text.GetComponent<Text>(); title.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            title.fontSize = 42; title.color = Color.white; title.alignment = TextAnchor.MiddleCenter;
+            var button = new GameObject("Restart", typeof(RectTransform), typeof(Image), typeof(Button));
+            var br = (RectTransform)button.transform;
+            br.SetParent(rect, false); br.anchorMin = br.anchorMax = new Vector2(.5f,.5f);
+            br.sizeDelta = new Vector2(180,55); br.anchoredPosition = new Vector2(0,-30);
+            button.GetComponent<Image>().color = new Color(.15f,.3f,.5f);
+            var b = button.GetComponent<Button>(); b.targetGraphic = button.GetComponent<Image>();
+            b.onClick.AddListener(() => match.Restart());
+            var label = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            var lr = (RectTransform)label.transform; lr.SetParent(br, false);
+            lr.anchorMin = Vector2.zero; lr.anchorMax = Vector2.one; lr.offsetMin = lr.offsetMax = Vector2.zero;
+            var lt = label.GetComponent<Text>(); lt.font = title.font; lt.fontSize = 24;
+            lt.color = Color.white; lt.alignment = TextAnchor.MiddleCenter; lt.text = "Restart";
+            panel.SetActive(false);
+            if (match != null && match.State == MatchState.Finished) Show(match.Result);
+        }
+
+        private void Show(MatchResult result)
+        {
+            if (panel == null) return;
+            title.text = result.ToString();
+            panel.SetActive(true);
+        }
+    }
+}

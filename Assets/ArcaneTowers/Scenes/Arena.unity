@@ -478,6 +478,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 256653762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &543176574
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 543176576}
+  - component: {fileID: 543176575}
+  m_Layer: 0
+  m_Name: MatchResultView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &543176575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543176574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f1b041d322d60f4ab36ae6599e92f9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.MatchResultView
+  match: {fileID: 1959293405}
+--- !u!4 &543176576
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543176574}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &584727742
 GameObject:
   m_ObjectHideFlags: 0
@@ -1610,6 +1655,7 @@ GameObject:
   - component: {fileID: 1525497761}
   - component: {fileID: 1525497760}
   - component: {fileID: 1525497759}
+  - component: {fileID: 1525497762}
   m_Layer: 0
   m_Name: Fortress
   m_TagString: Untagged
@@ -1710,6 +1756,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1525497757}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1525497762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525497757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca60a6f84f57074dbe542cc5af9ef77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
+  maxHp: 3000
 --- !u!1 &1544926383
 GameObject:
   m_ObjectHideFlags: 0
@@ -2165,6 +2224,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.GameManager
   duration: 240
+  playerStructures:
+  - {fileID: 1525497762}
+  - {fileID: 1276513324}
+  - {fileID: 1544926388}
+  computerStructures:
+  - {fileID: 584727747}
+  - {fileID: 655765364}
+  - {fileID: 664203439}
 --- !u!1 &2119493783
 GameObject:
   m_ObjectHideFlags: 0
@@ -2208,3 +2275,4 @@ SceneRoots:
   - {fileID: 1782810157}
   - {fileID: 1842837423}
   - {fileID: 10369877}
+  - {fileID: 543176576}
