@@ -14,6 +14,8 @@ namespace ArcaneTowers
         private readonly Button[] buttons = new Button[4];
         private readonly Text[] labels = new Text[4];
         private int selected = -1;
+        public int SelectedSlot => selected;
+        public void ClearSelection() => selected = -1;
 
         private RectTransform Box(Transform parent, string name, Vector2 anchor, Vector2 size, Vector2 offset)
         {

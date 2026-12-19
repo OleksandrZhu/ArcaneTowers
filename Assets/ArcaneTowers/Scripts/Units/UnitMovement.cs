@@ -8,6 +8,7 @@ namespace ArcaneTowers
         [SerializeField, Min(0.05f)] private float clearanceRadius = 0.35f;
         [SerializeField] private Transform[] waypoints;
         private int nextPoint;
+        public void SetRoute(Transform[] points) { waypoints = points; nextPoint = 0; }
 
         private void Update()
         {
@@ -22,7 +23,7 @@ namespace ArcaneTowers
             direction /= distance;
             float step = Mathf.Min(speed * Time.deltaTime, distance);
             foreach (RaycastHit hit in Physics.SphereCastAll(transform.position, clearanceRadius,
-                         direction, step + 0.1f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                        direction, step + 0.1f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
                 return;
