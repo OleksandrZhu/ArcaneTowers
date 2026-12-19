@@ -964,6 +964,7 @@ GameObject:
   m_Component:
   - component: {fileID: 834188113}
   - component: {fileID: 834188114}
+  - component: {fileID: 834188115}
   m_Layer: 0
   m_Name: PlayerEnergy
   m_TagString: Untagged
@@ -1001,6 +1002,26 @@ MonoBehaviour:
   match: {fileID: 1959293405}
   capacity: 10
   initialEnergy: 5
+--- !u!114 &834188115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834188112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d6b186cb1fa99447a28ea6395b6645f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardSystem
+  energy: {fileID: 834188114}
+  deck:
+  - {fileID: 11400000, guid: 09f29bd65c68f574caf38970bf3bd18d, type: 2}
+  - {fileID: 11400000, guid: 77c0104288bd0f54c82427d2549ceafc, type: 2}
+  - {fileID: 11400000, guid: 4f4acc716ead0f444a05234c7f8e2dfd, type: 2}
+  - {fileID: 11400000, guid: 0cd931b358a9f694297300a1bc769368, type: 2}
+  - {fileID: 11400000, guid: 1ce51b8e1f05e3f4aad5c0a9c0d39971, type: 2}
+  - {fileID: 11400000, guid: 04035cff28e0d144f8c99e7fcbebcb9e, type: 2}
 --- !u!1 &1127425953
 GameObject:
   m_ObjectHideFlags: 0
@@ -1183,6 +1204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1258814469}
   - component: {fileID: 1258814470}
+  - component: {fileID: 1258814471}
   m_Layer: 0
   m_Name: ComputerEnergy
   m_TagString: Untagged
@@ -1220,6 +1242,26 @@ MonoBehaviour:
   match: {fileID: 1959293405}
   capacity: 10
   initialEnergy: 5
+--- !u!114 &1258814471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258814468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d6b186cb1fa99447a28ea6395b6645f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardSystem
+  energy: {fileID: 1258814470}
+  deck:
+  - {fileID: 11400000, guid: 09f29bd65c68f574caf38970bf3bd18d, type: 2}
+  - {fileID: 11400000, guid: 77c0104288bd0f54c82427d2549ceafc, type: 2}
+  - {fileID: 11400000, guid: 4f4acc716ead0f444a05234c7f8e2dfd, type: 2}
+  - {fileID: 11400000, guid: 0cd931b358a9f694297300a1bc769368, type: 2}
+  - {fileID: 11400000, guid: 1ce51b8e1f05e3f4aad5c0a9c0d39971, type: 2}
+  - {fileID: 11400000, guid: 04035cff28e0d144f8c99e7fcbebcb9e, type: 2}
 --- !u!1 &1276513319
 GameObject:
   m_ObjectHideFlags: 0
