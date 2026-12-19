@@ -9,6 +9,8 @@ namespace ArcaneTowers
         private Color tint;
         private float radius;
         private float age;
+        private bool beam;
+        private const float BeamLifetime = .15f;
         private const float Lifetime = .7f;
 
         public static void Ring(Vector3 position, Color color, float radius, string sound = null)
@@ -30,6 +32,30 @@ namespace ArcaneTowers
             }
         }
 
+        public static void Beam(Vector3 start, Vector3 end, Color color, AudioClip sound = null)
+        {
+            var go = new GameObject("Interaction");
+            var effect = go.AddComponent<MatchEffect>();
+            effect.beam = true;
+            effect.tint = color;
+            effect.line = go.AddComponent<LineRenderer>();
+            effect.line.positionCount = 2;
+            effect.line.SetPosition(0, start);
+            effect.line.SetPosition(1, end);
+            effect.line.widthMultiplier = .09f;
+            var shader = Shader.Find("Sprites/Default");
+            if (shader != null) effect.line.material = effect.material = new Material(shader);
+            effect.line.startColor = effect.line.endColor = color;
+            if (sound != null)
+            {
+                var source = go.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.spatialBlend = 0;
+                source.volume = .4f;
+                source.PlayOneShot(sound);
+            }
+        }
+
         private void Setup(Color color, float size)
         {
             tint = color;
@@ -47,6 +73,18 @@ namespace ArcaneTowers
         private void Update()
         {
             age += Time.deltaTime;
+            if (beam)
+            {
+                float fade = 1f - Mathf.Clamp01(age / BeamLifetime);
+                var beamColor = tint;
+                beamColor.a *= fade;
+                line.startColor = line.endColor = beamColor;
+                line.enabled = fade > 0;
+                // Let a configured sound finish after the beam disappears.
+                var source = GetComponent<AudioSource>();
+                if (fade <= 0 && (source == null || !source.isPlaying)) Destroy(gameObject);
+                return;
+            }
             float progress = Mathf.Clamp01(age / Lifetime);
             float r = Mathf.Lerp(radius * .25f, radius, progress);
             for (int i = 0; i < line.positionCount; i++)

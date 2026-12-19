@@ -1,18 +1,34 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ArcaneTowers
 {
     public class Health : MonoBehaviour
     {
+        private static readonly List<Health> active = new List<Health>();
+        public static IReadOnlyList<Health> Active => active;
+
         [SerializeField, Min(1)] private int maxHp = 1500;
+        [SerializeField] private ArenaSide structureSide;
         public int MaxHp => maxHp;
         public int CurrentHp { get; private set; }
         public bool IsDead { get; private set; }
+        public ArenaSide Side
+        {
+            get
+            {
+                var unit = GetComponent<UnitSide>();
+                return unit != null ? (unit.IsComputer ? ArenaSide.B : ArenaSide.A) : structureSide;
+            }
+        }
+        public bool IsStructure => GetComponent<UnitSide>() == null && structureSide != ArenaSide.None;
         public event Action<Health> Changed;
         public event Action<Health> Died;
 
         private void Awake() => CurrentHp = maxHp;
+        private void OnEnable() => active.Add(this);
+        private void OnDisable() => active.Remove(this);
 
         public void SetMaxHp(int value)
         {
