@@ -20,11 +20,11 @@ namespace ArcaneTowers
             if (!new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float distance)) return;
             Vector3 position = ray.GetPoint(distance);
             CardData selected = cards.GetCard(hud.SelectedSlot);
-            if (selected != null && selected.isHealingSpell)
+            if (selected != null && selected.spell != null)
             {
                 if (Mathf.Abs(position.x) <= 12 && Mathf.Abs(position.z) <= 17 && cards.TryPlay(hud.SelectedSlot))
                 {
-                    HealingSpell.Apply(position, selected.healRadius, selected.healAmount, false);
+                    selected.spell.Cast(position, false);
                     hud.ClearSelection();
                 }
                 return;

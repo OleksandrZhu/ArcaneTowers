@@ -23,13 +23,13 @@ namespace ArcaneTowers
             for (int i = 0; i < CardSystem.HandSize; i++)
             {
                 CardData card = cards.GetCard(i);
-                if (card != null && card.isHealingSpell && energy.CanSpend(card.cost))
+                if (card != null && card.spell is HealingSpellData && energy.CanSpend(card.cost))
                 {
                     foreach (var health in Object.FindObjectsByType<Health>())
                     {
                         if (!HealingSpell.IsFriendly(health, true) || health.CurrentHp <= 0 || health.CurrentHp >= health.MaxHp) continue;
                         Vector3 center = health.transform.position;
-                        if (cards.TryPlay(i)) HealingSpell.Apply(center, card.healRadius, card.healAmount, true);
+                        if (cards.TryPlay(i)) card.spell.Cast(center, true);
                         return;
                     }
                 }

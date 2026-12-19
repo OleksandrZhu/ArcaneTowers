@@ -15,7 +15,8 @@ MonoBehaviour:
   displayName: Ember
   cost: 3
   icon: {fileID: -6226900010406427004, guid: a50f9c1c76908424088f210ccea009ac, type: 3}
-  unit: {fileID: 11400000, guid: 549279a4dae84dc4d96e97f897d473a9, type: 2}
+  unit: {fileID: 11400000, guid: b0bb5e444ea8ecb43ac87c4cc9896bc4, type: 2}
+  spell: {fileID: 0}
   isHealingSpell: 0
   healAmount: 250
   healRadius: 4

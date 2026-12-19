@@ -15,7 +15,8 @@ MonoBehaviour:
   displayName: Stone
   cost: 5
   icon: {fileID: 8399011212269539787, guid: 683e5f68b30765a42893c9f5fe102f9a, type: 3}
-  unit: {fileID: 11400000, guid: 0da5ec99334d8574e96c1a3360ea6770, type: 2}
+  unit: {fileID: 11400000, guid: f72f6b76b443f8942b392f2908025306, type: 2}
+  spell: {fileID: 0}
   isHealingSpell: 0
   healAmount: 250
   healRadius: 4

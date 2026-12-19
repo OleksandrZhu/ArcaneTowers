@@ -9,9 +9,8 @@ namespace ArcaneTowers
         [Min(1)] public int cost = 3;
         public Sprite icon;
         public UnitData unit;
-        public bool isHealingSpell;
-        [Min(1)] public int healAmount = 250;
-        [Min(1)] public float healRadius = 4f;
+        public SpellData spell;
+
         public Color accent = new Color(.12f,.2f,.3f,1f);
     }
 }

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a372d99c399f9e4c944634ff5570a44, type: 3}
+  m_Name: SentinelTyped
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.GroundAdaptiveUnitData
+  displayName: Sentinel
+  maxHp: 650
+  speed: 2.8
+  prefab: {fileID: 6929237756578964974, guid: bacca2d4766344c479fd40dd767085bf, type: 3}
+  canInteractWithAir: 1

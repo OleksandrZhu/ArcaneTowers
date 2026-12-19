@@ -15,7 +15,8 @@ MonoBehaviour:
   displayName: Mist
   cost: 4
   icon: {fileID: -6300487355759073710, guid: b5ef5488825b08549a799c17a5adbfe3, type: 3}
-  unit: {fileID: 11400000, guid: 549279a4dae84dc4d96e97f897d473a9, type: 2}
+  unit: {fileID: 11400000, guid: b0bb5e444ea8ecb43ac87c4cc9896bc4, type: 2}
+  spell: {fileID: 0}
   isHealingSpell: 0
   healAmount: 250
   healRadius: 4

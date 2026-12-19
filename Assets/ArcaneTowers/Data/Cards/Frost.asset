@@ -15,7 +15,8 @@ MonoBehaviour:
   displayName: Frost
   cost: 3
   icon: {fileID: 8842744376882955741, guid: 0d00df478204dc444acf685b12e81e76, type: 3}
-  unit: {fileID: 11400000, guid: 7c9758af55d2d354b9df121fec0b0dac, type: 2}
+  unit: {fileID: 11400000, guid: f884667e22dfc974aa760665ecfea7c2, type: 2}
+  spell: {fileID: 0}
   isHealingSpell: 0
   healAmount: 250
   healRadius: 4
