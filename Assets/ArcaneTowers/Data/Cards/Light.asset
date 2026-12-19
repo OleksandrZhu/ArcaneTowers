@@ -15,5 +15,8 @@ MonoBehaviour:
   displayName: Light
   cost: 3
   icon: {fileID: 0}
-  unit: {fileID: 11400000, guid: 7c9758af55d2d354b9df121fec0b0dac, type: 2}
+  unit: {fileID: 0}
+  isHealingSpell: 1
+  healAmount: 250
+  healRadius: 4
   accent: {r: 0.54, g: 0.39, b: 0.12, a: 1}

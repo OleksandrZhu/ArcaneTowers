@@ -13,10 +13,11 @@ namespace ArcaneTowers
 
     public static class UnitFactory
     {
-        public static void Spawn(UnitData data, Vector3 position, Transform[] route)
+        public static void Spawn(UnitData data, Vector3 position, Transform[] route, bool computer = false)
         {
             var unit = Object.Instantiate(data.prefab, position, Quaternion.identity);
             unit.name = data.displayName;
+            unit.AddComponent<UnitSide>().IsComputer = computer;
             unit.GetComponent<Health>().SetMaxHp(data.maxHp);
             var movement = unit.GetComponent<UnitMovement>();
             movement.SetSpeed(data.speed);
