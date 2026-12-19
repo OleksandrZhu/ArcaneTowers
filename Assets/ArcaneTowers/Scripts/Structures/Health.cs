@@ -8,7 +8,9 @@ namespace ArcaneTowers
         [SerializeField, Min(1)] private int maxHp = 1500;
         public int MaxHp => maxHp;
         public int CurrentHp { get; private set; }
+        public bool IsDead { get; private set; }
         public event Action<Health> Changed;
+        public event Action<Health> Died;
 
         private void Awake() => CurrentHp = maxHp;
 
@@ -16,13 +18,28 @@ namespace ArcaneTowers
         {
             maxHp = Mathf.Max(1, value);
             CurrentHp = maxHp;
+            IsDead = false;
             Changed?.Invoke(this);
         }
 
         public void SetHp(int value)
         {
+            if (IsDead) return;
             CurrentHp = Mathf.Clamp(value, 0, maxHp);
             Changed?.Invoke(this);
+            if (CurrentHp > 0) return;
+
+            IsDead = true;
+            Died?.Invoke(this);
+            if (GetComponent<UnitSide>() != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            // Keep structure health available to the match result calculation.
+            foreach (var renderer in GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
+            foreach (var collider in GetComponentsInChildren<Collider>(true)) collider.enabled = false;
         }
     }
 }
