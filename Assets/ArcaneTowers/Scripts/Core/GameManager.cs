@@ -19,6 +19,7 @@ namespace ArcaneTowers
 
         private void Start()
         {
+            Time.timeScale = 1f;
             TimeRemaining = duration;
             State = MatchState.Playing;
             Result = MatchResult.None;
@@ -52,10 +53,15 @@ namespace ArcaneTowers
         {
             if (State != MatchState.Playing || result == MatchResult.None) return;
             State = MatchState.Finished;
+            Time.timeScale = 0f;
             Result = result;
             Finished?.Invoke(result);
         }
 
-        public void Restart() => SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        public void Restart()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
     }
 }
