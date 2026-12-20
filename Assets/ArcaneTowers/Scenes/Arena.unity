@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardPlacement
   hud: {fileID: 12652722}
-  cards: {fileID: 834188115}
+  service: {fileID: 1301684829}
   leftRoute: {fileID: 256653763}
   rightRoute: {fileID: 1842837424}
 --- !u!4 &10369877
@@ -719,7 +719,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 10
+  range: 8
   interval: 1
   power: 100
   arenaOrigin: {fileID: 178165224}
@@ -1374,6 +1374,60 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0cd931b358a9f694297300a1bc769368, type: 2}
   - {fileID: 11400000, guid: 1ce51b8e1f05e3f4aad5c0a9c0d39971, type: 2}
   - {fileID: 11400000, guid: 04035cff28e0d144f8c99e7fcbebcb9e, type: 2}
+--- !u!1 &905650941
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 905650943}
+  - component: {fileID: 905650942}
+  m_Layer: 0
+  m_Name: PlacementZoneLeft
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &905650942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 905650941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6314e32e8026f9341a61a62b376f367f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.PlacementZone
+  route: {fileID: 256653763}
+  playerBounds:
+    m_Center: {x: -5.5, y: 1, z: -8.5}
+    m_Extent: {x: 5.5, y: 1, z: 6.5}
+  computerBounds:
+    m_Center: {x: -5.5, y: 1, z: 8.5}
+    m_Extent: {x: 5.5, y: 1, z: 6.5}
+  fieldBounds:
+    m_Center: {x: -6, y: 0, z: 0}
+    m_Extent: {x: 6, y: 1, z: 17}
+--- !u!4 &905650943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 905650941}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1127425953
 GameObject:
   m_ObjectHideFlags: 0
@@ -1522,6 +1576,7 @@ MonoBehaviour:
   match: {fileID: 1959293405}
   leftRoute: {fileID: 256653763}
   rightRoute: {fileID: 1842837424}
+  service: {fileID: 1301684829}
   interval: 4
 --- !u!1 &1276513319
 GameObject:
@@ -1670,6 +1725,56 @@ MonoBehaviour:
   halfBoundaryZ: 0
   effectOrigin: {fileID: 0}
   interactionSound: {fileID: 0}
+--- !u!1 &1301684828
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1301684830}
+  - component: {fileID: 1301684829}
+  m_Layer: 0
+  m_Name: CardPlayService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1301684829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301684828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea911d2c079512e41a62e93e95cf7161, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardPlayService
+  match: {fileID: 1959293405}
+  playerCards: {fileID: 834188115}
+  computerCards: {fileID: 1258814471}
+  zones:
+  - {fileID: 905650942}
+  - {fileID: 1519931193}
+--- !u!4 &1301684830
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301684828}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1318324270
 GameObject:
   m_ObjectHideFlags: 0
@@ -1813,6 +1918,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1491123941}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1519931192
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1519931194}
+  - component: {fileID: 1519931193}
+  m_Layer: 0
+  m_Name: PlacementZoneRight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1519931193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519931192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6314e32e8026f9341a61a62b376f367f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.PlacementZone
+  route: {fileID: 1842837424}
+  playerBounds:
+    m_Center: {x: 5.5, y: 1, z: -8.5}
+    m_Extent: {x: 5.5, y: 1, z: 6.5}
+  computerBounds:
+    m_Center: {x: 5.5, y: 1, z: 8.5}
+    m_Extent: {x: 5.5, y: 1, z: 6.5}
+  fieldBounds:
+    m_Center: {x: 6, y: 0, z: 0}
+    m_Extent: {x: 6, y: 1, z: 17}
+--- !u!4 &1519931194
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519931192}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1525497757
 GameObject:
   m_ObjectHideFlags: 0
@@ -1953,7 +2112,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 10
+  range: 8
   interval: 1
   power: 100
   arenaOrigin: {fileID: 178165224}
@@ -2512,3 +2671,6 @@ SceneRoots:
   - {fileID: 1842837423}
   - {fileID: 10369877}
   - {fileID: 543176576}
+  - {fileID: 1301684830}
+  - {fileID: 905650943}
+  - {fileID: 1519931194}

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ArcaneTowers
@@ -9,8 +10,12 @@ namespace ArcaneTowers
         [SerializeField] private GameManager match;
         [SerializeField] private LaneRoute leftRoute;
         [SerializeField] private LaneRoute rightRoute;
+        [SerializeField] private CardPlayService service;
         [SerializeField, Min(1)] private float interval = 4f;
         private float remaining;
+
+        public LaneRoute LeftRoute => leftRoute;
+        public LaneRoute RightRoute => rightRoute;
 
         private void Update()
         {
@@ -18,8 +23,8 @@ namespace ArcaneTowers
             remaining -= Time.deltaTime;
             if (remaining > 0) return;
             remaining = interval;
-            if (cards == null || energy == null) return;
-            var available = new System.Collections.Generic.List<int>();
+            if (cards == null || energy == null || service == null) return;
+            var available = new List<int>();
             for (int i = 0; i < CardSystem.HandSize; i++)
             {
                 CardData card = cards.GetCard(i);
@@ -28,24 +33,17 @@ namespace ArcaneTowers
                     foreach (var health in Health.Active)
                     {
                         if (!HealingSpell.IsFriendly(health, ArenaSide.B) || health.CurrentHp <= 0 || health.CurrentHp >= health.MaxHp) continue;
-                        Vector3 center = health.transform.position;
-                        if (cards.TryPlay(i)) card.spell.Cast(center, true);
+                        service.TryPlay(ArenaSide.B, i, health.transform.position);
                         return;
                     }
                 }
                 if (card != null && card.unit != null && card.unit.prefab != null && energy.CanSpend(card.cost))
                     available.Add(i);
             }
-            if (available.Count == 0) return;
-            LaneRoute route = Random.value < 0.5f ? leftRoute : rightRoute;
-            if (route == null) return;
-            Transform[] points = route.GetWaypoints(ArenaSide.B);
-            if (points.Length == 0 || points[0] == null) return;
-            int slot = available[Random.Range(0, available.Count)];
-            UnitData unit = cards.GetCard(slot).unit;
-            if (!cards.TryPlay(slot)) return;
-            UnitFactory.Spawn(unit, points[0].position + Vector3.up,
-                route, true);
+            if (available.Count == 0 || service.ZoneCount == 0) return;
+            PlacementZone zone = service.GetZone(Random.Range(0, service.ZoneCount));
+            if (zone == null) return;
+            service.TryPlay(ArenaSide.B, available[Random.Range(0, available.Count)], zone.RandomUnitPosition(ArenaSide.B));
         }
     }
 }
