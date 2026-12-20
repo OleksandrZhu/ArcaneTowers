@@ -171,3 +171,16 @@
 
 - UnitMovement.ResumeRoute now skips waypoints behind the unit along its side's forward Z direction.
 - UnitCombat passes the unit's side when pursuit ends. When no waypoints remain, existing movement continues toward the enemy structure.
+
+## River and bridges
+
+- Added RiverAndBridgesSetup to create or update the river and bridges in Arena using the lane routes. The visual surfaces have no colliders.
+- LaneRoute exposes bridge positions derived from its waypoints. RiverCrossing centralizes river bank and bridge selection logic.
+- UnitMovement steers ground units through the nearest bridge. Flying units ignore the river.
+- UnitCombat retains pursued units within the configurable aggro leash and excludes ground targets on the opposite bank for ground attackers. Route movement resumes when pursuit ends.
+- C# runtime and editor assemblies were compiled with the installed Unity references. The batch editor could not open Arena because the project was already open. Run Arcane Towers > Set Up River and Bridges in the open editor to save the scene and materials.
+
+## River setup lookup fix
+
+- RiverAndBridgesSetup now resolves the field under Arena and finds LaneRoute components on RouteLeft and RouteRight within the Arena scene.
+- C# runtime and editor assemblies built with 0 errors using Unity references. Play Mode was not tested.

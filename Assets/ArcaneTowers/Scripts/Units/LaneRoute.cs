@@ -1,14 +1,39 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ArcaneTowers
 {
     public class LaneRoute : MonoBehaviour
     {
+        private static readonly List<LaneRoute> active = new List<LaneRoute>();
+        public static IReadOnlyList<LaneRoute> Active => active;
+
+        private void OnEnable() => active.Add(this);
+        private void OnDisable() => active.Remove(this);
+
         [SerializeField] private Transform[] waypoints;
         [SerializeField] private Health towerA;
         [SerializeField] private Health towerB;
         [SerializeField] private Health fortressA;
         [SerializeField] private Health fortressB;
+
+        public float GetBridgeX()
+        {
+            if (waypoints != null)
+            {
+                for (int i = 0; i + 1 < waypoints.Length; i++)
+                {
+                    Transform a = waypoints[i];
+                    Transform b = waypoints[i + 1];
+                    if (a == null || b == null) continue;
+                    float az = a.position.z;
+                    float bz = b.position.z;
+                    if (az == bz || (az > 0 && bz > 0) || (az < 0 && bz < 0)) continue;
+                    return Mathf.Lerp(a.position.x, b.position.x, -az / (bz - az));
+                }
+            }
+            return transform.position.x;
+        }
 
         public Transform[] GetWaypoints(ArenaSide side)
         {

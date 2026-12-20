@@ -15,6 +15,8 @@ namespace ArcaneTowers
         private Vector3 detourNear;
         private Vector3 detourFar;
         private bool reachedNear;
+        private float? crossingBridgeX;
+        private int crossingBank;
 
         private void Awake() => health = GetComponent<Health>();
 
@@ -98,11 +100,39 @@ namespace ArcaneTowers
         {
             if (direction.sqrMagnitude <= 0 || distance <= 0) return;
             direction.Normalize();
+            Vector3 destination = transform.position + direction * distance;
+            if (health != null && health.Unit != null && !health.Unit.IsFlying)
+            {
+                int currentBank = RiverCrossing.Bank(transform.position.z);
+                int targetBank = RiverCrossing.Bank(destination.z);
+                if (crossingBridgeX.HasValue && (targetBank != crossingBank || currentBank == crossingBank))
+                    crossingBridgeX = null;
+                if (!crossingBridgeX.HasValue && currentBank * targetBank == -1)
+                {
+                    crossingBridgeX = RiverCrossing.NearestBridgeX(transform.position.x, Route);
+                    crossingBank = targetBank;
+                }
+                if (crossingBridgeX.HasValue)
+                {
+                    Vector3 crossingPoint = transform.position;
+                    crossingPoint.x = crossingBridgeX.Value;
+                    if (Mathf.Abs(crossingPoint.x - transform.position.x) <= waypointTolerance)
+                    {
+                        crossingPoint = destination;
+                        crossingPoint.x = crossingBridgeX.Value;
+                    }
+                    Vector3 crossingDirection = FlatDirection(crossingPoint);
+                    if (crossingDirection.sqrMagnitude > 0)
+                    {
+                        distance = crossingDirection.magnitude;
+                        direction = crossingDirection.normalized;
+                    }
+                }
+            }
             float step = Mathf.Min(speed * Time.deltaTime, distance);
             if (health != null && health.Unit != null)
             {
-                Vector3 destination = transform.position + direction * distance;
-                if (TryGetDetour(destination, out Vector3 detour))
+                if (TryGetDetour(transform.position + direction * distance, out Vector3 detour))
                 {
                     direction = FlatDirection(detour);
                     if (direction.sqrMagnitude <= 0) return;
