@@ -7,15 +7,14 @@ namespace ArcaneTowers
         [SerializeField, Min(0.1f)] private float speed = 3f;
         [SerializeField, Min(0.05f)] private float clearanceRadius = 0.35f;
         [SerializeField] private Transform[] waypoints;
-        [SerializeField] private InteractionMode mode;
+        [SerializeField] private TargetMask targets;
         [SerializeField, Min(0.1f)] private float detectionRadius = 7f;
-        [SerializeField, Min(0.1f)] private float interactionRange = 1.25f;
-        [SerializeField, Min(0.1f)] private float interactionInterval = 1f;
-        [SerializeField, Min(1)] private int power = 100;
-        [SerializeField] private bool canInteractWithAir;
-        [SerializeField] private AudioClip interactionSound;
+        [SerializeField, Min(0.1f)] private float attackRange = 1.25f;
+        [SerializeField, Min(0.1f)] private float attackInterval = 1f;
+        [SerializeField, Min(1)] private int damage = 100;
+        [SerializeField] private AudioClip attackSound;
         private int nextPoint;
-        private float nextInteraction;
+        private float nextAttack;
         private Health target;
         private Health health;
         private bool pursuing;
@@ -24,27 +23,22 @@ namespace ArcaneTowers
         public void SetSpeed(float value) => speed = Mathf.Max(0.1f, value);
         public void SetRoute(Transform[] points) { waypoints = points; nextPoint = 0; }
 
-        public void SetInteraction(InteractionMode interactionMode, float detection, float range,
-            float interval, int interactionPower, bool interactWithAir)
+        public void SetAttack(TargetMask targetMask, float detection, float range, float interval, int attackDamage)
         {
-            mode = interactionMode;
+            targets = targetMask;
             detectionRadius = Mathf.Max(.1f, detection);
-            interactionRange = Mathf.Max(.1f, range);
-            interactionInterval = Mathf.Max(.1f, interval);
-            power = Mathf.Max(1, interactionPower);
-            canInteractWithAir = interactWithAir;
+            attackRange = Mathf.Max(.1f, range);
+            attackInterval = Mathf.Max(.1f, interval);
+            damage = Mathf.Max(1, attackDamage);
         }
-
         private void Update()
         {
             if (health == null || health.CurrentHp <= 0 || Time.deltaTime <= 0) return;
-            target = FindTarget(mode == InteractionMode.StructuresOnly,
-                mode == InteractionMode.StructuresOnly ? float.PositiveInfinity : detectionRadius);
-            if (mode == InteractionMode.StructuresOnly && target == null) return;
+            target = FindTarget(detectionRadius);
             if (pursuing && target == null) ResumeNearestWaypoint();
             pursuing = target != null;
             if (target == null)
-                target = FindTarget(true, float.PositiveInfinity);
+                target = FindTarget(float.PositiveInfinity, true);
 
             if (target != null)
             {
@@ -53,20 +47,20 @@ namespace ArcaneTowers
                 float distance = direction.magnitude;
                 Vector3 facing = FlatDirection(target.transform.position);
                 if (facing.sqrMagnitude > .000001f) transform.rotation = Quaternion.LookRotation(facing);
-                if (distance <= interactionRange + .01f)
+                if (distance <= attackRange + .01f)
                 {
-                    if (Time.time >= nextInteraction)
+                    if (Time.time >= nextAttack)
                     {
-                        nextInteraction = Time.time + interactionInterval;
+                        nextAttack = Time.time + attackInterval;
                         Health recipient = target;
                         Vector3 end = point;
-                        recipient.SetHp(recipient.CurrentHp - power);
+                        recipient.SetHp(recipient.CurrentHp - damage);
                         MatchEffect.Beam(transform.position + Vector3.up, end,
-                            new Color(.35f, .85f, 1f), interactionSound);
+                            new Color(.35f, .85f, 1f), attackSound);
                     }
                     return;
                 }
-                Move(direction, distance - interactionRange, target);
+                Move(direction, distance - attackRange, target);
                 return;
             }
 
@@ -83,7 +77,7 @@ namespace ArcaneTowers
 
         }
 
-        private Health FindTarget(bool structuresOnly, float radius)
+        private Health FindTarget(float radius, bool buildingsOnly = false)
         {
             Health closest = null;
             float best = radius * radius;
@@ -91,9 +85,11 @@ namespace ArcaneTowers
             {
                 if (candidate == null || candidate == health || candidate.CurrentHp <= 0 ||
                     candidate.Side == ArenaSide.None || candidate.Side == health.Side ||
-                    (structuresOnly && !candidate.IsStructure)) continue;
+                    (buildingsOnly && !candidate.IsStructure)) continue;
                 var unit = candidate.GetComponent<UnitSide>();
-                if (unit != null && unit.IsAirborne && !canInteractWithAir) continue;
+                TargetMask category = candidate.IsStructure ? TargetMask.Buildings :
+                    unit == null ? TargetMask.None : unit.IsAirborne ? TargetMask.AirUnits : TargetMask.GroundUnits;
+                if ((targets & category) == TargetMask.None) continue;
                 float distance = FlatDirection(candidate.InteractionPoint(transform.position)).sqrMagnitude;
                 if (distance > best || (closest != null && distance >= best)) continue;
                 best = distance;

@@ -15,9 +15,6 @@ MonoBehaviour:
   displayName: Gale
   cost: 4
   icon: {fileID: -4233449204938895079, guid: dd1063a6d1f1ae1429197fea377ea36d, type: 3}
-  unit: {fileID: 11400000, guid: 870490bb24733eb41a4b36c2bbde9fb4, type: 2}
+  unit: {fileID: 11400000, guid: a1c5c33aa92d9b84b87b2694aacebc55, type: 2}
   spell: {fileID: 0}
-  isHealingSpell: 0
-  healAmount: 250
-  healRadius: 4
   accent: {r: 0.12, g: 0.43, b: 0.3, a: 1}

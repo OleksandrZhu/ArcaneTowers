@@ -9,11 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41c0492cdc6193e4e8c19c9ad0ec424d, type: 3}
-  m_Name: StonekinTyped
-  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.GroundStructureUnitData
+  m_Script: {fileID: 11500000, guid: 219c8aecda0416c4eb43a12cee46f833, type: 3}
+  m_Name: Stonekin
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
   displayName: Stonekin
   maxHp: 1200
   speed: 1.7
   prefab: {fileID: 240855969390346775, guid: 9db8391c391818d49a40d381431e3742, type: 3}
-  canInteractWithAir: 0
+  isFlying: 0
+  targets: 4
+  attackDamage: 120
+  attackRange: 1.5
+  attackInterval: 1.5
+  detectionRadius: 7

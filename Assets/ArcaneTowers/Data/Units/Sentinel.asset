@@ -9,11 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a372d99c399f9e4c944634ff5570a44, type: 3}
-  m_Name: SentinelTyped
-  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.GroundAdaptiveUnitData
+  m_Script: {fileID: 11500000, guid: 219c8aecda0416c4eb43a12cee46f833, type: 3}
+  m_Name: Sentinel
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
   displayName: Sentinel
   maxHp: 650
   speed: 2.8
   prefab: {fileID: 6929237756578964974, guid: bacca2d4766344c479fd40dd767085bf, type: 3}
-  canInteractWithAir: 1
+  isFlying: 0
+  targets: 5
+  attackDamage: 90
+  attackRange: 1.5
+  attackInterval: 1
+  detectionRadius: 7
