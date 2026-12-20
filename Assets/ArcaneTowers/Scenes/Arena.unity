@@ -150,8 +150,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardPlacement
   hud: {fileID: 12652722}
   cards: {fileID: 834188115}
-  leftRoute: {fileID: 256653762}
-  rightRoute: {fileID: 1842837423}
+  leftRoute: {fileID: 256653763}
+  rightRoute: {fileID: 1842837424}
 --- !u!4 &10369877
 Transform:
   m_ObjectHideFlags: 0
@@ -213,6 +213,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &64639304
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 64639305}
+  m_Layer: 0
+  m_Name: Waypoint5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &64639305
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64639304}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2, y: 0, z: 12}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1842837423}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &65849989
 GameObject:
@@ -422,6 +453,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 256653762}
+  - component: {fileID: 256653763}
   m_Layer: 0
   m_Name: RouteLeft
   m_TagString: Untagged
@@ -446,8 +478,31 @@ Transform:
   - {fileID: 2119493784}
   - {fileID: 1127425954}
   - {fileID: 395022028}
+  - {fileID: 707108320}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &256653763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256653761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77721073d8c45fb46bd06103039ca24a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.LaneRoute
+  waypoints:
+  - {fileID: 1157241412}
+  - {fileID: 2119493784}
+  - {fileID: 1127425954}
+  - {fileID: 395022028}
+  - {fileID: 707108320}
+  towerA: {fileID: 1276513324}
+  towerB: {fileID: 655765364}
+  fortressA: {fileID: 1525497762}
+  fortressB: {fileID: 584727747}
 --- !u!1 &395022027
 GameObject:
   m_ObjectHideFlags: 0
@@ -473,7 +528,7 @@ Transform:
   m_GameObject: {fileID: 395022027}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6, y: 0, z: 8}
+  m_LocalPosition: {x: -6, y: 0, z: 9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -651,7 +706,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
   maxHp: 3000
-  structureSide: 2
+  side: 2
 --- !u!114 &584727748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -664,7 +719,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
+  range: 10
   interval: 1
   power: 100
   arenaOrigin: {fileID: 178165224}
@@ -941,7 +996,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
   maxHp: 1500
-  structureSide: 2
+  side: 2
 --- !u!114 &655765365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1088,7 +1143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
   maxHp: 1500
-  structureSide: 2
+  side: 2
 --- !u!114 &664203440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1220,6 +1275,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 698472370}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &707108319
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 707108320}
+  m_Layer: 0
+  m_Name: Waypoint5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &707108320
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707108319}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2, y: 0, z: 12}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 256653762}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &834188112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1434,8 +1520,8 @@ MonoBehaviour:
   cards: {fileID: 1258814471}
   energy: {fileID: 1258814470}
   match: {fileID: 1959293405}
-  leftRoute: {fileID: 256653762}
-  rightRoute: {fileID: 1842837423}
+  leftRoute: {fileID: 256653763}
+  rightRoute: {fileID: 1842837424}
   interval: 4
 --- !u!1 &1276513319
 GameObject:
@@ -1564,7 +1650,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
   maxHp: 1500
-  structureSide: 1
+  side: 1
 --- !u!114 &1276513325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1609,7 +1695,7 @@ Transform:
   m_GameObject: {fileID: 1318324270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6, y: 0, z: 8}
+  m_LocalPosition: {x: 6, y: 0, z: 9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1854,7 +1940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
   maxHp: 3000
-  structureSide: 1
+  side: 1
 --- !u!114 &1525497763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1867,7 +1953,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
+  range: 10
   interval: 1
   power: 100
   arenaOrigin: {fileID: 178165224}
@@ -2001,7 +2087,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
   maxHp: 1500
-  structureSide: 1
+  side: 1
 --- !u!114 &1544926389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2162,7 +2248,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 16.5
+  orthographic size: 20
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2187,7 +2273,7 @@ Transform:
   m_GameObject: {fileID: 1820880835}
   serializedVersion: 2
   m_LocalRotation: {x: 0.4331887, y: 0, z: 0, w: 0.9013033}
-  m_LocalPosition: {x: 0, y: 30, z: -24}
+  m_LocalPosition: {x: 0, y: 30, z: -25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2246,6 +2332,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1842837423}
+  - component: {fileID: 1842837424}
   m_Layer: 0
   m_Name: RouteRight
   m_TagString: Untagged
@@ -2270,8 +2357,31 @@ Transform:
   - {fileID: 1926837039}
   - {fileID: 618856209}
   - {fileID: 1318324271}
+  - {fileID: 64639305}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1842837424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1842837422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77721073d8c45fb46bd06103039ca24a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.LaneRoute
+  waypoints:
+  - {fileID: 65849990}
+  - {fileID: 1926837039}
+  - {fileID: 618856209}
+  - {fileID: 1318324271}
+  - {fileID: 64639305}
+  towerA: {fileID: 1544926388}
+  towerB: {fileID: 664203439}
+  fortressA: {fileID: 1525497762}
+  fortressB: {fileID: 584727747}
 --- !u!1 &1926837038
 GameObject:
   m_ObjectHideFlags: 0

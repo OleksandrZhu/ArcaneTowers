@@ -8,8 +8,8 @@ namespace ArcaneTowers
     {
         [SerializeField] private MatchHud hud;
         [SerializeField] private CardSystem cards;
-        [SerializeField] private Transform leftRoute;
-        [SerializeField] private Transform rightRoute;
+        [SerializeField] private LaneRoute leftRoute;
+        [SerializeField] private LaneRoute rightRoute;
 
         private void Update()
         {
@@ -30,13 +30,15 @@ namespace ArcaneTowers
                 return;
             }
             if (position.z < -15 || position.z > -2 || Mathf.Abs(position.x) > 11) return;
-            Transform route = position.x < 0 ? leftRoute : rightRoute;
-            if (route == null || route.childCount < 4) return;
+            LaneRoute route = position.x < 0 ? leftRoute : rightRoute;
+            if (route == null) return;
+            Transform[] points = route.GetWaypoints(ArenaSide.A);
+            if (points.Length == 0 || points[0] == null) return;
             CardData card = cards.GetCard(hud.SelectedSlot);
             if (card == null || card.unit == null || card.unit.prefab == null) return;
             if (!cards.TryPlay(hud.SelectedSlot)) return;
-            UnitFactory.Spawn(card.unit, new Vector3(route.GetChild(0).position.x, 1, position.z),
-                leftRoute, rightRoute);
+            UnitFactory.Spawn(card.unit, new Vector3(points[0].position.x, 1, position.z),
+                route);
             hud.ClearSelection();
         }
     }

@@ -4,7 +4,7 @@ namespace ArcaneTowers
 {
     public static class UnitFactory
     {
-        public static void Spawn(UnitData data, Vector3 position, Transform leftRoute, Transform rightRoute, bool computer = false)
+        public static void Spawn(UnitData data, Vector3 position, LaneRoute route, bool computer = false)
         {
             if (data.isFlying) position += Vector3.up * 1.5f;
             var unit = Object.Instantiate(data.prefab, position, Quaternion.identity);
@@ -21,7 +21,7 @@ namespace ArcaneTowers
             var combat = unit.GetComponent<UnitCombat>();
             if (combat == null) combat = unit.AddComponent<UnitCombat>();
             combat.Initialize(data);
-            movement.SetRoutes(leftRoute, rightRoute);
+            movement.SetRoute(route, health.Side);
         }
     }
 }

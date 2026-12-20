@@ -17,7 +17,7 @@ MonoBehaviour:
   speed: 3.5
   prefab: {fileID: 5191200280834896300, guid: b2454710905645b458fb18a76befad5c, type: 3}
   isFlying: 1
-  targets: 3
+  targets: 7
   attackDamage: 50
   attackRange: 5
   attackInterval: 1

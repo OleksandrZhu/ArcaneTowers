@@ -23,52 +23,62 @@ namespace ArcaneTowers
 
         public void Initialize(UnitData data)
         {
-            targets = data.targets;
+            targets = data.targets | TargetMask.Buildings;
             detectionRadius = data.detectionRadius;
             attackRange = data.attackRange;
             attackInterval = data.attackInterval;
             damage = data.attackDamage;
         }
 
-        private bool IsLaneTower(Health target)
-        {
-            float x = target.transform.position.x;
-            return !Mathf.Approximately(x, movement.LaneCenterX) && (x < movement.LaneCenterX) == movement.IsLeftLane;
-        }
-
-        private bool IsFortress(Health target) =>
-            Mathf.Approximately(target.transform.position.x, movement.LaneCenterX);
-
         private void Update()
         {
             if (health == null || health.CurrentHp <= 0 || Time.deltaTime <= 0) return;
-            movement.UpdateLane();
-            Health target = TargetFinder.FindClosest(health, transform.position, detectionRadius,
+            Health target = TargetFinder.FindClosest(health, transform.position, Mathf.Max(detectionRadius, attackRange),
                 targets & (TargetMask.GroundUnits | TargetMask.AirUnits));
-            if (pursuingUnit && target == null) movement.ResumeRoute();
-            pursuingUnit = target != null;
-            if (!pursuingUnit)
+            if ((targets & TargetMask.Buildings) != TargetMask.None && movement.Route != null)
             {
-                if (movement.FollowRoute()) return;
-                target = TargetFinder.FindClosest(health, transform.position, float.PositiveInfinity,
-                    targets & TargetMask.Buildings, IsLaneTower);
-                if (target == null)
-                    target = TargetFinder.FindClosest(health, transform.position, float.PositiveInfinity,
-                        targets & TargetMask.Buildings, IsFortress);
+                Health building = movement.Route.GetEnemyTower(health.Side);
+                if (building == null || building.CurrentHp <= 0)
+                    building = movement.Route.GetEnemyFortress(health.Side);
+                if (building != null && building.CurrentHp > 0 &&
+                    (target == null || InAttackRange(building)))
+                    target = building;
             }
-            if (target == null) return;
-            Vector3 point = target.InteractionPoint(transform.position);
-            Vector3 direction = point - transform.position;
+
+            bool isPursuingUnit = target != null && !target.IsStructure;
+            if (pursuingUnit && !isPursuingUnit) movement.ResumeRoute();
+            pursuingUnit = isPursuingUnit;
+            if (target != null)
+            {
+                Vector3 point = target.InteractionPoint(transform.position);
+                if (InAttackRange(target))
+                {
+                    movement.Face(point);
+                    if (Time.time >= nextAttack)
+                    {
+                        nextAttack = Time.time + attackInterval;
+                        Combat.Attack(health, target, damage);
+                    }
+                    return;
+                }
+
+                if (pursuingUnit)
+                {
+                    movement.MoveTo(point, attackRange);
+                    return;
+                }
+            }
+
+            Health tower = movement.Route != null ? movement.Route.GetEnemyTower(health.Side) : null;
+            if (movement.FollowRoute(tower != null && tower.CurrentHp > 0 ? tower : null, health.Side)) return;
+            if (target != null) movement.MoveTo(target.InteractionPoint(transform.position), attackRange);
+        }
+
+        private bool InAttackRange(Health target)
+        {
+            Vector3 direction = target.InteractionPoint(transform.position) - transform.position;
             direction.y = 0;
-            if (direction.magnitude > attackRange)
-            {
-                movement.MoveTo(point, attackRange, target);
-                return;
-            }
-            movement.Face(point);
-            if (Time.time < nextAttack) return;
-            nextAttack = Time.time + attackInterval;
-            Combat.Attack(health, target, damage);
+            return direction.sqrMagnitude <= attackRange * attackRange;
         }
     }
 }

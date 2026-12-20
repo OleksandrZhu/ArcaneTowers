@@ -7,8 +7,8 @@ namespace ArcaneTowers
         [SerializeField] private CardSystem cards;
         [SerializeField] private EnergySystem energy;
         [SerializeField] private GameManager match;
-        [SerializeField] private Transform leftRoute;
-        [SerializeField] private Transform rightRoute;
+        [SerializeField] private LaneRoute leftRoute;
+        [SerializeField] private LaneRoute rightRoute;
         [SerializeField, Min(1)] private float interval = 4f;
         private float remaining;
 
@@ -37,13 +37,15 @@ namespace ArcaneTowers
                     available.Add(i);
             }
             if (available.Count == 0) return;
-            Transform route = Random.value < 0.5f ? leftRoute : rightRoute;
-            if (route == null || route.childCount < 2) return;
+            LaneRoute route = Random.value < 0.5f ? leftRoute : rightRoute;
+            if (route == null) return;
+            Transform[] points = route.GetWaypoints(ArenaSide.B);
+            if (points.Length == 0 || points[0] == null) return;
             int slot = available[Random.Range(0, available.Count)];
             UnitData unit = cards.GetCard(slot).unit;
             if (!cards.TryPlay(slot)) return;
-            UnitFactory.Spawn(unit, route.GetChild(route.childCount - 1).position + Vector3.up,
-                leftRoute, rightRoute, true);
+            UnitFactory.Spawn(unit, points[0].position + Vector3.up,
+                route, true);
         }
     }
 }

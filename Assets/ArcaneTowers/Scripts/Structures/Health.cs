@@ -47,7 +47,7 @@ namespace ArcaneTowers
 
         public Vector3 InteractionPoint(Vector3 from)
         {
-            if (!IsStructure || interactionColliders == null) return transform.position;
+            if (interactionColliders == null) return transform.position;
             Vector3 point = transform.position;
             float best = float.PositiveInfinity;
             foreach (Collider collider in interactionColliders)
@@ -61,6 +61,21 @@ namespace ArcaneTowers
                 point = candidate;
             }
             return point;
+        }
+
+        public bool TryGetColliderBounds(out Bounds bounds)
+        {
+            bounds = default;
+            bool found = false;
+            if (interactionColliders == null) return false;
+            foreach (Collider collider in interactionColliders)
+            {
+                if (collider == null || !collider.enabled || collider.isTrigger) continue;
+                if (!found) bounds = collider.bounds;
+                else bounds.Encapsulate(collider.bounds);
+                found = true;
+            }
+            return found;
         }
 
         private void OnEnable() => active.Add(this);
