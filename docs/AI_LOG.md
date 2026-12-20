@@ -132,3 +132,37 @@
 
 - PlacementZone exposes a configurable neutralBandWidth of 1.5. Unit placement bounds extend to the edges of the band.
 - CardPlacement uses the same bounds for tint limits. Spell bounds remain unchanged.
+
+## AIController
+
+- Renamed ComputerPlayer to AIController, preserving the component GUID. Updated CardPlacementSetup.
+- AI checks its hand every 2–4 seconds and scores card and lane combinations. It considers nearby threats, tower health, the configured golem and healing within the spell radius.
+- Waiting can win the score when the golem is unaffordable. Waiting never calls CardPlayService.TryPlay.
+- Healing evaluates damaged friendly units and structures and their pairwise midpoints. Set the AIController golem field to the intended UnitData (Stonekin if that is the golem).
+- CardPlacementSetup assigns Stonekin to the golem field when it is empty. Run Arcane Towers > Set Up Card Placement to save the reference in Arena.
+
+## Shuffle starting decks
+
+- CardSystem shuffles a copy of each deck with Fisher–Yates during Awake when shuffleOnStart is enabled.
+- Each player and AI CardSystem shuffles independently before dealing the hand and queue. The serialized deck remains unchanged.
+- Disable shuffleOnStart on either component to test its fixed order.
+
+## Golem defense scoring
+
+- AIController separates defense scores on threatened lanes from pressure scores on safe lanes.
+- Golem receives its pressure bonus only on safe lanes and a defense penalty on threatened lanes. Other units receive defense scores for enemy types they can target.
+- Waiting for the golem is disabled when the greatest threat exceeds the configurable defenseThreshold.
+
+## AI threat and placement improvements
+
+- AIController uses the friendly fortress as the defense reference after the side tower falls.
+- Threat sums proximity contributions from targetable enemies and is capped at one.
+- Defense placement interpolates between the defended structure and the nearest targetable enemy, then clamps to the placement zone. Pressure placement uses the front of the allowed zone.
+- Unit scores include a configurable penalty for deviation from preferredCost, scaled by energy capacity.
+
+## AI balance priorities
+
+- AIController caps summed lane threat at the configurable maxThreat (default 3).
+- While any lane exceeds defenseThreshold, unit actions defend threatened lanes with targetable enemies. Pressure and golem bonuses are suppressed.
+- The golem bonus is now golemPressureWeight, default 0.7. The new field uses its default on existing components instead of the old serialized golemWeight value.
+- Debug logging reports the selected action, score, greatest threat and per-lane threats, including when no action is available.

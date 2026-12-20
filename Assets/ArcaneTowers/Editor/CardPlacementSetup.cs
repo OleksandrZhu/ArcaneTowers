@@ -18,7 +18,7 @@ namespace ArcaneTowers.Editor
             try
             {
                 CardPlacement placement = Find<CardPlacement>(scene);
-                ComputerPlayer computer = Find<ComputerPlayer>(scene);
+                AIController computer = Find<AIController>(scene);
                 GameManager match = Find<GameManager>(scene);
                 MatchHud hud = Find<MatchHud>(scene);
                 if (placement == null || computer == null || match == null || hud == null ||
@@ -54,6 +54,9 @@ namespace ArcaneTowers.Editor
                 placementObject.FindProperty("service").objectReferenceValue = service;
                 placementObject.ApplyModifiedProperties();
                 computerObject.FindProperty("service").objectReferenceValue = service;
+                var golem = computerObject.FindProperty("golem");
+                if (golem.objectReferenceValue == null)
+                    golem.objectReferenceValue = AssetDatabase.LoadAssetAtPath<UnitData>("Assets/ArcaneTowers/Data/Units/Stonekin.asset");
                 computerObject.ApplyModifiedProperties();
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);

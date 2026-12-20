@@ -1414,6 +1414,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0cd931b358a9f694297300a1bc769368, type: 2}
   - {fileID: 11400000, guid: 1ce51b8e1f05e3f4aad5c0a9c0d39971, type: 2}
   - {fileID: 11400000, guid: 04035cff28e0d144f8c99e7fcbebcb9e, type: 2}
+  shuffleOnStart: 1
 --- !u!1 &905650941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1600,6 +1601,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0cd931b358a9f694297300a1bc769368, type: 2}
   - {fileID: 11400000, guid: 1ce51b8e1f05e3f4aad5c0a9c0d39971, type: 2}
   - {fileID: 11400000, guid: 04035cff28e0d144f8c99e7fcbebcb9e, type: 2}
+  shuffleOnStart: 1
 --- !u!114 &1258814472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1618,7 +1620,24 @@ MonoBehaviour:
   leftRoute: {fileID: 256653763}
   rightRoute: {fileID: 1842837424}
   service: {fileID: 1301684829}
-  interval: 4
+  golem: {fileID: 11400000, guid: 0da5ec99334d8574e96c1a3360ea6770, type: 2}
+  minInterval: 2
+  maxInterval: 4
+  defenseRadius: 8
+  defenseThreshold: 0.2
+  defensePositionBlend: 0.5
+  attackPositionInset: 0.15
+  minimumHealing: 250
+  unitWeight: 1
+  defenseWeight: 3
+  pressureWeight: 2
+  golemWeight: 2
+  waitWeight: 3
+  healingWeight: 3
+  costWeight: 0.5
+  preferredCost: 4
+  scoreRandomness: 0.1
+  debugLog: 1
 --- !u!1 &1276513319
 GameObject:
   m_ObjectHideFlags: 0
