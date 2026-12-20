@@ -51,7 +51,7 @@ namespace ArcaneTowers
             var scaler = canvas.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
-            structures = FindObjectsByType<Health>(FindObjectsSortMode.None);
+            structures = new System.Collections.Generic.List<Health>(Health.Active).FindAll(h => h.IsStructure).ToArray();
             hpLabel = Label(canvas.transform, "StructureHP", new Vector2(.5f,1), new Vector2(800,40), new Vector2(0,-68));
             status = Label(canvas.transform, "Status", new Vector2(.5f,1), new Vector2(480,50), new Vector2(0,-30));
             for (int i = 0; i < 4; i++)

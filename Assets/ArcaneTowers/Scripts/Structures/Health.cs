@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ArcaneTowers
 {
@@ -8,29 +9,40 @@ namespace ArcaneTowers
     {
         private static readonly List<Health> active = new List<Health>();
         public static IReadOnlyList<Health> Active => active;
+        public static event Action<Health> AnyDied;
 
         [SerializeField, Min(1)] private int maxHp = 1500;
-        [SerializeField] private ArenaSide structureSide;
+        [FormerlySerializedAs("structureSide"), SerializeField] private ArenaSide side;
+        private Unit unit;
+        private Collider[] interactionColliders;
         public int MaxHp => maxHp;
         public int CurrentHp { get; private set; }
         public bool IsDead { get; private set; }
-        public ArenaSide Side
-        {
-            get
-            {
-                var unit = GetComponent<UnitSide>();
-                return unit != null ? (unit.IsComputer ? ArenaSide.B : ArenaSide.A) : structureSide;
-            }
-        }
-        public bool IsStructure => GetComponent<UnitSide>() == null && structureSide != ArenaSide.None;
+        public ArenaSide Side => side;
+        public Unit Unit => unit;
+        public bool IsStructure => unit == null && side != ArenaSide.None;
         public event Action<Health> Changed;
         public event Action<Health> Died;
-        private Collider[] interactionColliders;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            active.Clear();
+            AnyDied = null;
+        }
 
         private void Awake()
         {
             CurrentHp = maxHp;
+            unit = GetComponent<Unit>();
             interactionColliders = GetComponentsInChildren<Collider>();
+        }
+
+        public void SetSide(ArenaSide value)
+        {
+            side = value;
+            // A spawned unit may be added after Health.Awake.
+            unit = GetComponent<Unit>();
         }
 
         public Vector3 InteractionPoint(Vector3 from)
@@ -50,6 +62,7 @@ namespace ArcaneTowers
             }
             return point;
         }
+
         private void OnEnable() => active.Add(this);
         private void OnDisable() => active.Remove(this);
 
@@ -61,7 +74,10 @@ namespace ArcaneTowers
             Changed?.Invoke(this);
         }
 
-        public void SetHp(int value)
+        public void TakeDamage(int damage) => SetHp(CurrentHp - damage);
+        public void Heal(int amount) => SetHp(CurrentHp + amount);
+
+        private void SetHp(int value)
         {
             if (IsDead) return;
             CurrentHp = Mathf.Clamp(value, 0, maxHp);
@@ -69,17 +85,17 @@ namespace ArcaneTowers
             if (CurrentHp > 0) return;
 
             IsDead = true;
-            MatchEffect.Ring(transform.position, new Color(1f, .5f, .16f), 1.5f, "Break");
             Died?.Invoke(this);
-            if (GetComponent<UnitSide>() != null)
+            AnyDied?.Invoke(this);
+            if (unit != null)
             {
                 Destroy(gameObject);
                 return;
             }
 
             // Keep structure health available to the match result calculation.
-            foreach (var renderer in GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
-            foreach (var collider in GetComponentsInChildren<Collider>(true)) collider.enabled = false;
+            foreach (var renderer in GetComponents<Renderer>()) renderer.enabled = false;
+            foreach (var collider in GetComponents<Collider>()) collider.enabled = false;
         }
     }
 }

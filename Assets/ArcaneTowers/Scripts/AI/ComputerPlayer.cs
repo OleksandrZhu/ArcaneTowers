@@ -25,9 +25,9 @@ namespace ArcaneTowers
                 CardData card = cards.GetCard(i);
                 if (card != null && card.spell is HealingSpellData && energy.CanSpend(card.cost))
                 {
-                    foreach (var health in Object.FindObjectsByType<Health>())
+                    foreach (var health in Health.Active)
                     {
-                        if (!HealingSpell.IsFriendly(health, true) || health.CurrentHp <= 0 || health.CurrentHp >= health.MaxHp) continue;
+                        if (!HealingSpell.IsFriendly(health, ArenaSide.B) || health.CurrentHp <= 0 || health.CurrentHp >= health.MaxHp) continue;
                         Vector3 center = health.transform.position;
                         if (cards.TryPlay(i)) card.spell.Cast(center, true);
                         return;

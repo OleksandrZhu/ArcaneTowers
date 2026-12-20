@@ -9,17 +9,18 @@ namespace ArcaneTowers
             if (data.isFlying) position += Vector3.up * 1.5f;
             var unit = Object.Instantiate(data.prefab, position, Quaternion.identity);
             unit.name = data.displayName;
-            var side = unit.GetComponent<UnitSide>();
-            if (side == null) side = unit.AddComponent<UnitSide>();
-            side.IsComputer = computer;
-            side.IsAirborne = data.isFlying;
-            unit.GetComponent<Health>().SetMaxHp(data.maxHp);
+            var component = unit.GetComponent<Unit>();
+            if (component == null) component = unit.AddComponent<Unit>();
+            component.Initialize(data);
+            var health = unit.GetComponent<Health>();
+            health.SetSide(computer ? ArenaSide.B : ArenaSide.A);
+            health.SetMaxHp(data.maxHp);
             unit.AddComponent<UnitVisual>();
             var movement = unit.GetComponent<UnitMovement>();
             movement.SetSpeed(data.speed);
             movement.SetAttack(data.targets, data.detectionRadius, data.attackRange,
                 data.attackInterval, data.attackDamage);
-            movement.SetRoutes(leftRoute, rightRoute, computer);
+            movement.SetRoutes(leftRoute, rightRoute);
         }
     }
 }

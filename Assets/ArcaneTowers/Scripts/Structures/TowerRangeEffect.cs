@@ -27,7 +27,7 @@ namespace ArcaneTowers
             foreach (Health candidate in Health.Active)
             {
                 if (candidate == null || candidate == health || candidate.CurrentHp <= 0 ||
-                    candidate.GetComponent<UnitSide>() == null ||
+                    candidate.Unit == null ||
                     candidate.Side == ArenaSide.None || candidate.Side == health.Side ||
                     !OnOwnHalf(candidate.transform.position)) continue;
                 float distance = (candidate.transform.position - transform.position).sqrMagnitude;
@@ -39,7 +39,7 @@ namespace ArcaneTowers
             if (closest == null) return;
             nextInteraction = Time.time + interval;
             Vector3 end = closest.transform.position;
-            closest.SetHp(closest.CurrentHp - power);
+            closest.TakeDamage(power);
             Vector3 start = effectOrigin != null ? effectOrigin.position :
                 transform.position + Vector3.up * (transform.lossyScale.y * .5f);
             MatchEffect.Beam(start, end, new Color(.45f, .8f, 1f), interactionSound);

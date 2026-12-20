@@ -18,7 +18,6 @@ namespace ArcaneTowers
         private Lane currentLane;
         private Transform[] leftWaypoints;
         private Transform[] rightWaypoints;
-        private bool computer;
         private int nextPoint;
         private float nextAttack;
         private Health target;
@@ -27,9 +26,8 @@ namespace ArcaneTowers
 
         private void Awake() => health = GetComponent<Health>();
         public void SetSpeed(float value) => speed = Mathf.Max(0.1f, value);
-        public void SetRoutes(Transform leftRoute, Transform rightRoute, bool isComputer)
+        public void SetRoutes(Transform leftRoute, Transform rightRoute)
         {
-            computer = isComputer;
             leftWaypoints = GetWaypoints(leftRoute);
             rightWaypoints = GetWaypoints(rightRoute);
             currentLane = transform.position.x < laneCenterX ? Lane.Left : Lane.Right;
@@ -41,7 +39,7 @@ namespace ArcaneTowers
             if (route == null) return System.Array.Empty<Transform>();
             var points = new Transform[route.childCount];
             for (int i = 0; i < points.Length; i++)
-                points[i] = route.GetChild(computer ? points.Length - 1 - i : i);
+                points[i] = route.GetChild(health.Side == ArenaSide.B ? points.Length - 1 - i : i);
             return points;
         }
 
@@ -81,7 +79,7 @@ namespace ArcaneTowers
                         nextAttack = Time.time + attackInterval;
                         Health recipient = target;
                         Vector3 end = point;
-                        recipient.SetHp(recipient.CurrentHp - damage);
+                        recipient.TakeDamage(damage);
                         MatchEffect.Beam(transform.position + Vector3.up, end,
                             new Color(.35f, .85f, 1f), attackSound);
                     }
@@ -118,9 +116,9 @@ namespace ArcaneTowers
                 if (candidate == null || candidate == health || candidate.CurrentHp <= 0 ||
                     candidate.Side == ArenaSide.None || candidate.Side == health.Side ||
                     candidate.IsStructure) continue;
-                var unit = candidate.GetComponent<UnitSide>();
+                var unit = candidate.Unit;
                 TargetMask category = unit == null ? TargetMask.None :
-                    unit.IsAirborne ? TargetMask.AirUnits : TargetMask.GroundUnits;
+                    unit.IsFlying ? TargetMask.AirUnits : TargetMask.GroundUnits;
                 if ((targets & category) == TargetMask.None) continue;
                 float distance = FlatDirection(candidate.InteractionPoint(transform.position)).sqrMagnitude;
                 if (distance > best || (closest != null && distance >= best)) continue;
@@ -179,7 +177,7 @@ namespace ArcaneTowers
             Transform[] waypoints = CurrentWaypoints;
             nextPoint = 0;
             if (waypoints == null) return;
-            float forward = computer ? -1f : 1f;
+            float forward = health.Side == ArenaSide.B ? -1f : 1f;
             while (nextPoint < waypoints.Length)
             {
                 Transform point = waypoints[nextPoint];
