@@ -6,8 +6,11 @@ namespace ArcaneTowers
     {
         public static void Spawn(UnitData data, Vector3 position, LaneRoute route, bool computer = false)
         {
+            if (!UnitCollisionLayers.ConfigureMatrix())
+                throw new System.InvalidOperationException("Run Arcane Towers > Set Up Unit Collision Layers first.");
             if (data.isFlying) position += Vector3.up * 1.5f;
             var unit = Object.Instantiate(data.prefab, position, Quaternion.identity);
+            UnitCollisionLayers.Assign(unit, UnitCollisionLayers.GetLayer(data.isFlying));
             unit.name = data.displayName;
             var component = unit.GetComponent<Unit>();
             if (component == null) component = unit.AddComponent<Unit>();
@@ -25,3 +28,4 @@ namespace ArcaneTowers
         }
     }
 }
+

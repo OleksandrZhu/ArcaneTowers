@@ -184,3 +184,10 @@
 
 - RiverAndBridgesSetup now resolves the field under Arena and finds LaneRoute components on RouteLeft and RouteRight within the Arena scene.
 - C# runtime and editor assemblies built with 0 errors using Unity references. Play Mode was not tested.
+
+## Колізії наземних і повітряних юнітів
+- Додано UnitCollisionLayers для призначення шарів GroundUnits і AirUnits та налаштування матриці фізики.
+- UnitFactory призначає шар після спавну за isFlying.
+- UnitCollisionLayersSetup додає шари за потреби, налаштовує матрицю та префаби з UnitData. За відсутності фізичного колайдера додає капсулу за межами моделі. Додає Rigidbody за потреби та обмежує обертання X/Z.
+- C# runtime та Editor збірки скомпільовано з посиланнями Unity 6000.6.12f1 без помилок.
+- Пакетний запуск Unity завершився до виконання меню через проблему запуску редактора/служби ліцензування. Для застосування до проєкту запустіть Arcane Towers → Set Up Unit Collision Layers у відкритому Unity. Play Mode не перевірено.
