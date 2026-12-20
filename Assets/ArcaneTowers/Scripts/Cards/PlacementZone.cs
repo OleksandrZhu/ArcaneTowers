@@ -9,6 +9,8 @@ namespace ArcaneTowers
         [SerializeField] private Bounds computerBounds;
         [SerializeField] private Bounds fieldBounds;
 
+        [SerializeField, Min(0)] private float neutralBandWidth = 1.5f;
+
         public LaneRoute Route => route;
 
         public bool Contains(ArenaSide side, Vector3 position, bool spell)
@@ -38,8 +40,20 @@ namespace ArcaneTowers
                 Random.Range(bounds.min.z, bounds.max.z)));
         }
 
-        private Bounds GetBounds(ArenaSide side, bool spell) =>
-            spell ? fieldBounds : side == ArenaSide.A ? playerBounds : computerBounds;
+        public Bounds GetBounds(ArenaSide side, bool spell)
+        {
+            if (spell) return fieldBounds;
+            Bounds bounds = side == ArenaSide.A ? playerBounds : computerBounds;
+            Vector3 min = bounds.min;
+            Vector3 max = bounds.max;
+            float halfWidth = neutralBandWidth * .5f;
+            if (side == ArenaSide.A)
+                max.z = Mathf.Clamp(fieldBounds.center.z - halfWidth, min.z, fieldBounds.max.z);
+            else
+                min.z = Mathf.Clamp(fieldBounds.center.z + halfWidth, fieldBounds.min.z, max.z);
+            bounds.SetMinMax(min, max);
+            return bounds;
+        }
 
         private void OnDrawGizmosSelected()
         {

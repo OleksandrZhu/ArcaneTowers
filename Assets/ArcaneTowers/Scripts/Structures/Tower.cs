@@ -14,6 +14,9 @@ namespace ArcaneTowers
         [SerializeField] private AudioClip interactionSound;
         private Health health;
         private float nextAttack;
+        private bool waitsForDamage;
+        private bool activated;
+        private int previousHp;
 
         public Vector3 EffectOrigin => effectOrigin != null ? effectOrigin.position :
             transform.position + Vector3.up * (transform.lossyScale.y * .5f);
@@ -21,8 +24,30 @@ namespace ArcaneTowers
 
         private void Awake() => health = GetComponent<Health>();
 
+        private void Start()
+        {
+            var match = FindAnyObjectByType<GameManager>();
+            waitsForDamage = match != null && match.IsFortress(health);
+            if (!waitsForDamage) return;
+            previousHp = health.MaxHp;
+            HealthChanged(health);
+            health.Changed += HealthChanged;
+        }
+
+        private void HealthChanged(Health value)
+        {
+            if (value.CurrentHp < previousHp) activated = true;
+            previousHp = value.CurrentHp;
+        }
+
+        private void OnDestroy()
+        {
+            if (health != null) health.Changed -= HealthChanged;
+        }
+
         private void Update()
         {
+            if (waitsForDamage && !activated) return;
             if (health == null || health.CurrentHp <= 0 || Time.deltaTime <= 0 || Time.time < nextAttack) return;
             Health target = TargetFinder.FindClosest(health, transform.position, range,
                 TargetMask.GroundUnits | TargetMask.AirUnits, OnOwnHalf);

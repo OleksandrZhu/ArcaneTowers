@@ -6,6 +6,18 @@ namespace ArcaneTowers
     public class MatchResultView : MonoBehaviour
     {
         [SerializeField] private GameManager match;
+        [SerializeField] private Vector2 titleSize = new Vector2(400, 80);
+        [SerializeField] private Vector2 summarySize = new Vector2(420, 45);
+        [SerializeField] private Vector2 buttonSize = new Vector2(180, 55);
+        [SerializeField] private Vector2 titleOffset = new Vector2(0, 60);
+        [SerializeField] private Vector2 summaryOffset = new Vector2(0, 5);
+        [SerializeField] private Vector2 buttonOffset = new Vector2(0, -60);
+        [SerializeField, Min(1)] private int titleFontSize = 42;
+        [SerializeField, Min(1)] private int summaryFontSize = 20;
+        [SerializeField, Min(1)] private int buttonFontSize = 24;
+        [SerializeField] private Color panelColor = new Color(.04f, .07f, .12f, .85f);
+        [SerializeField] private Color buttonColor = new Color(.15f, .3f, .5f);
+        [SerializeField] private Color textColor = Color.white;
         private GameObject panel;
         private Text title;
         private Text summary;
@@ -24,43 +36,41 @@ namespace ArcaneTowers
 
         private void Start()
         {
-            var hud = FindFirstObjectByType<MatchHud>();
+            var hud = FindAnyObjectByType<MatchHud>();
             playerCards = hud != null ? hud.Cards : null;
             if (playerCards != null) playerCards.Changed += CountCard;
-            var canvas = new GameObject("ResultCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvas.transform.SetParent(transform, false);
-            canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.GetComponent<Canvas>().sortingOrder = 10;
+            if (hud == null) return;
+            Canvas canvas = hud.Canvas;
             panel = new GameObject("ResultPanel", typeof(RectTransform), typeof(Image));
             var rect = (RectTransform)panel.transform;
             rect.SetParent(canvas.transform, false);
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
-            panel.GetComponent<Image>().color = new Color(0.04f,0.07f,0.12f,0.85f);
+            panel.GetComponent<Image>().color = panelColor;
             var text = new GameObject("Title", typeof(RectTransform), typeof(Text));
             var tr = (RectTransform)text.transform;
             tr.SetParent(rect, false); tr.anchorMin = tr.anchorMax = new Vector2(.5f,.5f);
-            tr.sizeDelta = new Vector2(400,80); tr.anchoredPosition = new Vector2(0,60);
+            tr.sizeDelta = titleSize; tr.anchoredPosition = titleOffset;
             title = text.GetComponent<Text>(); title.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            title.fontSize = 42; title.color = Color.white; title.alignment = TextAnchor.MiddleCenter;
+            title.fontSize = titleFontSize; title.color = textColor; title.alignment = TextAnchor.MiddleCenter;
             var details = new GameObject("Summary", typeof(RectTransform), typeof(Text));
             var dr = (RectTransform)details.transform;
             dr.SetParent(rect, false); dr.anchorMin = dr.anchorMax = new Vector2(.5f,.5f);
-            dr.sizeDelta = new Vector2(420,45); dr.anchoredPosition = new Vector2(0,5);
+            dr.sizeDelta = summarySize; dr.anchoredPosition = summaryOffset;
             summary = details.GetComponent<Text>(); summary.font = title.font;
-            summary.fontSize = 20; summary.color = Color.white; summary.alignment = TextAnchor.MiddleCenter;
+            summary.fontSize = summaryFontSize; summary.color = textColor; summary.alignment = TextAnchor.MiddleCenter;
             var button = new GameObject("Restart", typeof(RectTransform), typeof(Image), typeof(Button));
             var br = (RectTransform)button.transform;
             br.SetParent(rect, false); br.anchorMin = br.anchorMax = new Vector2(.5f,.5f);
-            br.sizeDelta = new Vector2(180,55); br.anchoredPosition = new Vector2(0,-60);
-            button.GetComponent<Image>().color = new Color(.15f,.3f,.5f);
+            br.sizeDelta = buttonSize; br.anchoredPosition = buttonOffset;
+            button.GetComponent<Image>().color = buttonColor;
             var b = button.GetComponent<Button>(); b.targetGraphic = button.GetComponent<Image>();
             b.onClick.AddListener(() => match.Restart());
             var label = new GameObject("Label", typeof(RectTransform), typeof(Text));
             var lr = (RectTransform)label.transform; lr.SetParent(br, false);
             lr.anchorMin = Vector2.zero; lr.anchorMax = Vector2.one; lr.offsetMin = lr.offsetMax = Vector2.zero;
-            var lt = label.GetComponent<Text>(); lt.font = title.font; lt.fontSize = 24;
-            lt.color = Color.white; lt.alignment = TextAnchor.MiddleCenter; lt.text = "Restart";
+            var lt = label.GetComponent<Text>(); lt.font = title.font; lt.fontSize = buttonFontSize;
+            lt.color = textColor; lt.alignment = TextAnchor.MiddleCenter; lt.text = "Restart";
             panel.SetActive(false);
             if (match != null && match.State == MatchState.Finished) Show(match.Result);
         }
@@ -77,6 +87,7 @@ namespace ArcaneTowers
             if (panel == null) return;
             title.text = result.ToString();
             if (summary != null) summary.text = $"Cards played: {cardsPlayed}";
+            panel.transform.SetAsLastSibling();
             panel.SetActive(true);
         }
     }

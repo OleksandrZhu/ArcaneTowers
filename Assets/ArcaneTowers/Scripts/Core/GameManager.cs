@@ -17,6 +17,11 @@ namespace ArcaneTowers
         public MatchResult Result { get; private set; }
         public event Action<MatchResult> Finished;
 
+        public bool IsFortress(Health health) =>
+            health != null &&
+            ((playerStructures != null && playerStructures.Length > 0 && playerStructures[0] == health) ||
+             (computerStructures != null && computerStructures.Length > 0 && computerStructures[0] == health));
+
         private void Start()
         {
             Time.timeScale = 1f;

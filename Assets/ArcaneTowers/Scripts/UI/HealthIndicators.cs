@@ -7,28 +7,63 @@ namespace ArcaneTowers
     {
         [SerializeField] private Health health;
         [SerializeField] private Image fill;
+        [SerializeField] private Color playerColor = new Color(.18f, .55f, 1f);
+        [SerializeField] private Color computerColor = new Color(.95f, .22f, .18f);
+        [SerializeField] private Color backgroundColor = new Color(.06f, .07f, .09f, .95f);
+        [SerializeField] private Vector2 barSize = new Vector2(120, 14);
+        [SerializeField, Min(0)] private float heightOffset = .3f;
+        [SerializeField, Min(.001f)] private float worldScale = .01f;
         private Canvas barCanvas;
         private RectTransform fillRect;
+        private Vector2 fullAnchor;
 
         private void Start()
         {
-            if (health == null) health = GetComponent<Health>();
-            if (health == null || fill == null) return;
+            if (health == null) health = GetComponentInParent<Health>();
+            if (health == null) return;
+            if (fill == null) CreateBar();
+            if (fill == null) return;
             barCanvas = fill.GetComponentInParent<Canvas>();
             fillRect = fill.rectTransform;
+            fullAnchor = fillRect.anchorMax;
             health.Changed += UpdateBar;
             UpdateBar(health);
+        }
+
+        private void CreateBar()
+        {
+            var root = new GameObject("HealthBar", typeof(RectTransform), typeof(Canvas), typeof(Image));
+            var rect = (RectTransform)root.transform;
+            rect.SetParent(health.transform, false);
+            if (health.TryGetColliderBounds(out Bounds bounds))
+                rect.position = new Vector3(bounds.center.x, bounds.max.y + heightOffset, bounds.center.z);
+            else
+                rect.position = health.transform.position + Vector3.up * heightOffset;
+            rect.localScale = Vector3.one * worldScale;
+            rect.sizeDelta = barSize;
+            var canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.sortingOrder = 20;
+            var background = root.GetComponent<Image>();
+            background.color = backgroundColor;
+            background.raycastTarget = false;
+            var child = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+            var childRect = (RectTransform)child.transform;
+            childRect.SetParent(rect, false);
+            childRect.anchorMin = Vector2.zero;
+            childRect.anchorMax = Vector2.one;
+            childRect.offsetMin = childRect.offsetMax = Vector2.zero;
+            fill = child.GetComponent<Image>();
+            fill.raycastTarget = false;
         }
 
         private void UpdateBar(Health value)
         {
             float fraction = value.MaxHp > 0 ? Mathf.Clamp01((float)value.CurrentHp / value.MaxHp) : 0;
-            fill.fillAmount = fraction;
-            // A plain Image without a sprite is drawn as a quad.
-            Vector2 anchor = fillRect.anchorMax;
-            anchor.x = fraction;
+            Vector2 anchor = fullAnchor;
+            anchor.x *= fraction;
             fillRect.anchorMax = anchor;
-            fill.color = Color.Lerp(new Color(.9f, .19f, .13f), new Color(.22f, .83f, .35f), fraction);
+            fill.color = value.Side == ArenaSide.A ? playerColor : computerColor;
             if (barCanvas != null) barCanvas.enabled = fraction > 0;
         }
 

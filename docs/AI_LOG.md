@@ -89,3 +89,46 @@
 - CardPlacementSetup додає компоненти й прив’язки в Arena без зміни посилань на маршрути.
 - C# перевірено компілятором із бібліотеками Unity. Приклад перестановки дає [A,E,C,D|F,B].
 - Пакетний запуск Unity завершився помилкою ліцензування. Налаштування сцени слід застосувати через меню Arcane Towers → Set Up Card Placement у редакторі. Play Mode не перевірено.
+
+
+## HUD матчу та екран результату
+
+- MatchHud показує енергію, чотири карти й наступну карту черги. HUD створює один екранний Canvas зі ScaleWithScreenSize.
+- HealthIndicators використовує синій і червоний кольори за командою. Для споруд індикатори створюються під час запуску. Текстовий рядок HP прибрано.
+- CardPlacement скасовує вибір через ПКМ/Esc, показує зони без колайдерів і передає PlayResult до HUD. PlacementZone відкриває наявні межі для відображення.
+- MatchResultView використовує Canvas HUD для результату й кнопки Restart. Розміри та кольори UI мають значення за замовчуванням у серіалізованих полях.
+- C# перевірено компілятором із бібліотеками Unity 6000.6.12f1. Play Mode не перевірено.
+
+
+## Текст і фон прев’ю карти
+
+- MatchHud показує назву й вартість наступної карти без префікса. Фон бере колір карти з меншою прозорістю через previewOpacity.
+- Повідомлення PlayResult у MatchHud переведено на ASCII. Перевірено кодування MatchHud, CardPlacement і MatchResultView.
+
+
+## Preview contrast and fortress activation
+
+- MatchHud uses a lower preview background opacity and a configurable green outline.
+- GameManager identifies the fortress from the existing structure references. Tower waits for the first HP decrease on each fortress and remains active after healing. Other towers retain their existing behavior.
+
+
+## Preview size and placement grid
+
+- MatchHud scales the next card to 80% and uses a translucent gray background and outline.
+- CardPlacement draws a blue grid for player bounds and a faint red outline for computer bounds when a unit is selected. Geometry has no colliders. Colors, opacity and grid dimensions are configurable.
+
+
+## Full arena placement tint
+
+- CardPlacement draws continuous blue and red translucent fills across the lower and upper halves of each FieldBounds. Grid lines and outlines were removed. Indicators have no colliders. Placement rules remain unchanged.
+
+
+## Placement tint alignment
+
+- CardPlacement uses Field collider or renderer world bounds for the full field width and surface height. Tint depth follows the existing placement bounds and leaves a configurable neutral center strip. No placement rules changed.
+
+
+## Narrow neutral band
+
+- PlacementZone exposes a configurable neutralBandWidth of 1.5. Unit placement bounds extend to the edges of the band.
+- CardPlacement uses the same bounds for tint limits. Spell bounds remain unchanged.
