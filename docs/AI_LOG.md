@@ -166,3 +166,8 @@
 - While any lane exceeds defenseThreshold, unit actions defend threatened lanes with targetable enemies. Pressure and golem bonuses are suppressed.
 - The golem bonus is now golemPressureWeight, default 0.7. The new field uses its default on existing components instead of the old serialized golemWeight value.
 - Debug logging reports the selected action, score, greatest threat and per-lane threats, including when no action is available.
+
+## Resume route after combat
+
+- UnitMovement.ResumeRoute now skips waypoints behind the unit along its side's forward Z direction.
+- UnitCombat passes the unit's side when pursuit ends. When no waypoints remain, existing movement continues toward the enemy structure.

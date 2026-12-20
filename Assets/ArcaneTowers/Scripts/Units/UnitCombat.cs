@@ -46,7 +46,7 @@ namespace ArcaneTowers
             }
 
             bool isPursuingUnit = target != null && !target.IsStructure;
-            if (pursuingUnit && !isPursuingUnit) movement.ResumeRoute();
+            if (pursuingUnit && !isPursuingUnit) movement.ResumeRoute(health.Side);
             pursuingUnit = isPursuingUnit;
             if (target != null)
             {

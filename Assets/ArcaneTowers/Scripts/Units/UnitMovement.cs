@@ -74,20 +74,17 @@ namespace ArcaneTowers
             return false;
         }
 
-        public void ResumeRoute()
+        public void ResumeRoute(ArenaSide side)
         {
             if (waypoints == null) return;
-            int nearest = -1;
-            float best = float.PositiveInfinity;
-            for (int i = nextPoint; i < waypoints.Length; i++)
+            float forward = side == ArenaSide.B ? -1f : 1f;
+            while (nextPoint < waypoints.Length)
             {
-                if (waypoints[i] == null) continue;
-                float distance = FlatDirection(waypoints[i].position).sqrMagnitude;
-                if (distance >= best) continue;
-                best = distance;
-                nearest = i;
+                Transform point = waypoints[nextPoint];
+                if (point != null && (point.position.z - transform.position.z) * forward >= 0f)
+                    return;
+                nextPoint++;
             }
-            nextPoint = nearest >= 0 ? nearest : waypoints.Length;
         }
 
         private Vector3 FlatDirection(Vector3 position)
