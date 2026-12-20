@@ -18,8 +18,9 @@ namespace ArcaneTowers
             unit.AddComponent<UnitVisual>();
             var movement = unit.GetComponent<UnitMovement>();
             movement.SetSpeed(data.speed);
-            movement.SetAttack(data.targets, data.detectionRadius, data.attackRange,
-                data.attackInterval, data.attackDamage);
+            var combat = unit.GetComponent<UnitCombat>();
+            if (combat == null) combat = unit.AddComponent<UnitCombat>();
+            combat.Initialize(data);
             movement.SetRoutes(leftRoute, rightRoute);
         }
     }
