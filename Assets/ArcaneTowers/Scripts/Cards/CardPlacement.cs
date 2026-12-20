@@ -35,10 +35,8 @@ namespace ArcaneTowers
             CardData card = cards.GetCard(hud.SelectedSlot);
             if (card == null || card.unit == null || card.unit.prefab == null) return;
             if (!cards.TryPlay(hud.SelectedSlot)) return;
-            var points = new System.Collections.Generic.List<Transform>();
-            foreach (Transform point in route)
-                if (point.position.z > position.z + 0.05f) points.Add(point);
-            UnitFactory.Spawn(card.unit, new Vector3(route.GetChild(0).position.x, 1, position.z), points.ToArray());
+            UnitFactory.Spawn(card.unit, new Vector3(route.GetChild(0).position.x, 1, position.z),
+                leftRoute, rightRoute);
             hud.ClearSelection();
         }
     }

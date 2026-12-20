@@ -42,9 +42,8 @@ namespace ArcaneTowers
             int slot = available[Random.Range(0, available.Count)];
             UnitData unit = cards.GetCard(slot).unit;
             if (!cards.TryPlay(slot)) return;
-            var points = new Transform[route.childCount];
-            for (int i = 0; i < points.Length; i++) points[i] = route.GetChild(points.Length - 1 - i);
-            UnitFactory.Spawn(unit, points[0].position + Vector3.up, points, true);
+            UnitFactory.Spawn(unit, route.GetChild(route.childCount - 1).position + Vector3.up,
+                leftRoute, rightRoute, true);
         }
     }
 }

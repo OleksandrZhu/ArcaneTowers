@@ -6,22 +6,46 @@ namespace ArcaneTowers
     {
         [SerializeField, Min(0.1f)] private float speed = 3f;
         [SerializeField, Min(0.05f)] private float clearanceRadius = 0.35f;
-        [SerializeField] private Transform[] waypoints;
+        [SerializeField] private float laneCenterX;
+        [SerializeField, Min(0.01f)] private float waypointTolerance = 0.03f;
         [SerializeField] private TargetMask targets;
         [SerializeField, Min(0.1f)] private float detectionRadius = 7f;
         [SerializeField, Min(0.1f)] private float attackRange = 1.25f;
         [SerializeField, Min(0.1f)] private float attackInterval = 1f;
         [SerializeField, Min(1)] private int damage = 100;
         [SerializeField] private AudioClip attackSound;
+        private enum Lane { Left, Right }
+        private Lane currentLane;
+        private Transform[] leftWaypoints;
+        private Transform[] rightWaypoints;
+        private bool computer;
         private int nextPoint;
         private float nextAttack;
         private Health target;
         private Health health;
-        private bool pursuing;
+        private bool pursuingUnit;
 
         private void Awake() => health = GetComponent<Health>();
         public void SetSpeed(float value) => speed = Mathf.Max(0.1f, value);
-        public void SetRoute(Transform[] points) { waypoints = points; nextPoint = 0; }
+        public void SetRoutes(Transform leftRoute, Transform rightRoute, bool isComputer)
+        {
+            computer = isComputer;
+            leftWaypoints = GetWaypoints(leftRoute);
+            rightWaypoints = GetWaypoints(rightRoute);
+            currentLane = transform.position.x < laneCenterX ? Lane.Left : Lane.Right;
+            ResumeRoute();
+        }
+
+        private Transform[] GetWaypoints(Transform route)
+        {
+            if (route == null) return System.Array.Empty<Transform>();
+            var points = new Transform[route.childCount];
+            for (int i = 0; i < points.Length; i++)
+                points[i] = route.GetChild(computer ? points.Length - 1 - i : i);
+            return points;
+        }
+
+        private Transform[] CurrentWaypoints => currentLane == Lane.Left ? leftWaypoints : rightWaypoints;
 
         public void SetAttack(TargetMask targetMask, float detection, float range, float interval, int attackDamage)
         {
@@ -34,11 +58,14 @@ namespace ArcaneTowers
         private void Update()
         {
             if (health == null || health.CurrentHp <= 0 || Time.deltaTime <= 0) return;
-            target = FindTarget(detectionRadius);
-            if (pursuing && target == null) ResumeNearestWaypoint();
-            pursuing = target != null;
-            if (target == null)
-                target = FindTarget(float.PositiveInfinity, true);
+            UpdateLane();
+            target = FindNearbyUnit();
+            if (pursuingUnit && target == null) ResumeRoute();
+            pursuingUnit = target != null;
+            if (target == null) target = FindLaneBuilding();
+
+            // Follow the road to its final waypoint before approaching the building.
+            if (!pursuingUnit && FollowRoute()) return;
 
             if (target != null)
             {
@@ -64,31 +91,36 @@ namespace ArcaneTowers
                 return;
             }
 
+        }
+
+        private bool FollowRoute()
+        {
+            Transform[] waypoints = CurrentWaypoints;
             while (waypoints != null && nextPoint < waypoints.Length)
             {
                 Transform point = waypoints[nextPoint];
                 if (point == null) { nextPoint++; continue; }
                 Vector3 direction = FlatDirection(point.position);
                 float distance = direction.magnitude;
-                if (distance < .03f) { nextPoint++; continue; }
+                if (distance < waypointTolerance) { nextPoint++; continue; }
                 Move(direction, distance, null);
-                return;
+                return true;
             }
-
+            return false;
         }
 
-        private Health FindTarget(float radius, bool buildingsOnly = false)
+        private Health FindNearbyUnit()
         {
             Health closest = null;
-            float best = radius * radius;
+            float best = detectionRadius * detectionRadius;
             foreach (Health candidate in Health.Active)
             {
                 if (candidate == null || candidate == health || candidate.CurrentHp <= 0 ||
                     candidate.Side == ArenaSide.None || candidate.Side == health.Side ||
-                    (buildingsOnly && !candidate.IsStructure)) continue;
+                    candidate.IsStructure) continue;
                 var unit = candidate.GetComponent<UnitSide>();
-                TargetMask category = candidate.IsStructure ? TargetMask.Buildings :
-                    unit == null ? TargetMask.None : unit.IsAirborne ? TargetMask.AirUnits : TargetMask.GroundUnits;
+                TargetMask category = unit == null ? TargetMask.None :
+                    unit.IsAirborne ? TargetMask.AirUnits : TargetMask.GroundUnits;
                 if ((targets & category) == TargetMask.None) continue;
                 float distance = FlatDirection(candidate.InteractionPoint(transform.position)).sqrMagnitude;
                 if (distance > best || (closest != null && distance >= best)) continue;
@@ -98,6 +130,33 @@ namespace ArcaneTowers
             return closest;
         }
 
+        private Health FindLaneBuilding()
+        {
+            if ((targets & TargetMask.Buildings) == 0) return null;
+            Health tower = null;
+            Health fortress = null;
+            float towerDistance = float.PositiveInfinity;
+            float fortressDistance = float.PositiveInfinity;
+            foreach (Health candidate in Health.Active)
+            {
+                if (candidate == null || !candidate.IsStructure || candidate.CurrentHp <= 0 ||
+                    candidate.Side == ArenaSide.None || candidate.Side == health.Side) continue;
+
+                float x = candidate.transform.position.x;
+                float distance = FlatDirection(candidate.transform.position).sqrMagnitude;
+                if (Mathf.Approximately(x, laneCenterX))
+                {
+                    if (distance < fortressDistance) { fortress = candidate; fortressDistance = distance; }
+                }
+                else if ((x < laneCenterX) == (currentLane == Lane.Left) && distance < towerDistance)
+                {
+                    tower = candidate;
+                    towerDistance = distance;
+                }
+            }
+            return tower != null ? tower : fortress;
+        }
+
         private Vector3 FlatDirection(Vector3 position)
         {
             Vector3 direction = position - transform.position;
@@ -105,17 +164,28 @@ namespace ArcaneTowers
             return direction;
         }
 
-        private void ResumeNearestWaypoint()
+        private void UpdateLane()
         {
+            float x = transform.position.x;
+            if (x == laneCenterX) return;
+            Lane lane = x < laneCenterX ? Lane.Left : Lane.Right;
+            if (lane == currentLane) return;
+            currentLane = lane;
+            ResumeRoute();
+        }
+
+        private void ResumeRoute()
+        {
+            Transform[] waypoints = CurrentWaypoints;
+            nextPoint = 0;
             if (waypoints == null) return;
-            float best = float.PositiveInfinity;
-            for (int i = 0; i < waypoints.Length; i++)
+            float forward = computer ? -1f : 1f;
+            while (nextPoint < waypoints.Length)
             {
-                if (waypoints[i] == null) continue;
-                float distance = FlatDirection(waypoints[i].position).sqrMagnitude;
-                if (distance > best) continue;
-                best = distance;
-                nextPoint = i;
+                Transform point = waypoints[nextPoint];
+                if (point != null && (point.position.z - transform.position.z) * forward >= -waypointTolerance &&
+                    FlatDirection(point.position).sqrMagnitude >= waypointTolerance * waypointTolerance) return;
+                nextPoint++;
             }
         }
 
