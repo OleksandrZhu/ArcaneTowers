@@ -9,7 +9,7 @@ namespace ArcaneTowers
         [SerializeField] private Transform[] waypoints;
         [SerializeField] private InteractionMode mode;
         [SerializeField, Min(0.1f)] private float detectionRadius = 7f;
-        [SerializeField, Min(0.1f)] private float interactionRange = 3.5f;
+        [SerializeField, Min(0.1f)] private float interactionRange = 1.25f;
         [SerializeField, Min(0.1f)] private float interactionInterval = 1f;
         [SerializeField, Min(1)] private int power = 100;
         [SerializeField] private bool canInteractWithAir;
@@ -43,22 +43,25 @@ namespace ArcaneTowers
             if (mode == InteractionMode.StructuresOnly && target == null) return;
             if (pursuing && target == null) ResumeNearestWaypoint();
             pursuing = target != null;
-            if (target == null && (waypoints == null || nextPoint >= waypoints.Length))
+            if (target == null)
                 target = FindTarget(true, float.PositiveInfinity);
 
             if (target != null)
             {
-                Vector3 direction = FlatDirection(target.transform.position);
+                Vector3 point = target.InteractionPoint(transform.position);
+                Vector3 direction = FlatDirection(point);
                 float distance = direction.magnitude;
-                if (distance > .001f) transform.rotation = Quaternion.LookRotation(direction);
+                Vector3 facing = FlatDirection(target.transform.position);
+                if (facing.sqrMagnitude > .000001f) transform.rotation = Quaternion.LookRotation(facing);
                 if (distance <= interactionRange + .01f)
                 {
                     if (Time.time >= nextInteraction)
                     {
                         nextInteraction = Time.time + interactionInterval;
                         Health recipient = target;
+                        Vector3 end = point;
                         recipient.SetHp(recipient.CurrentHp - power);
-                        MatchEffect.Beam(transform.position + Vector3.up, recipient.transform.position,
+                        MatchEffect.Beam(transform.position + Vector3.up, end,
                             new Color(.35f, .85f, 1f), interactionSound);
                     }
                     return;
@@ -91,7 +94,7 @@ namespace ArcaneTowers
                     (structuresOnly && !candidate.IsStructure)) continue;
                 var unit = candidate.GetComponent<UnitSide>();
                 if (unit != null && unit.IsAirborne && !canInteractWithAir) continue;
-                float distance = FlatDirection(candidate.transform.position).sqrMagnitude;
+                float distance = FlatDirection(candidate.InteractionPoint(transform.position)).sqrMagnitude;
                 if (distance > best || (closest != null && distance >= best)) continue;
                 best = distance;
                 closest = candidate;
@@ -125,15 +128,33 @@ namespace ArcaneTowers
             if (direction.sqrMagnitude < .000001f || distance <= 0) return;
             direction.Normalize();
             float step = Mathf.Min(speed * Time.deltaTime, distance);
+            if (!CanMove(direction, step, ignoredTarget))
+            {
+                Vector3 alternative = Quaternion.Euler(0, 55, 0) * direction;
+                if (CanMove(alternative, step, ignoredTarget)) direction = alternative;
+                else
+                {
+                    alternative = Quaternion.Euler(0, -55, 0) * direction;
+                    if (!CanMove(alternative, step, ignoredTarget)) return;
+                    direction = alternative;
+                }
+            }
+            transform.rotation = Quaternion.LookRotation(direction);
+            transform.position += direction * step;
+        }
+
+        private bool CanMove(Vector3 direction, float step, Health ignoredTarget)
+        {
             foreach (RaycastHit hit in Physics.SphereCastAll(transform.position, clearanceRadius,
                          direction, step + .1f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
                 if (ignoredTarget != null && hit.collider.GetComponentInParent<Health>() == ignoredTarget) continue;
-                return;
+                // The arena floor may touch the cast at low unit heights.
+                if (hit.normal.y > .5f && hit.point.y <= transform.position.y) continue;
+                return false;
             }
-            transform.rotation = Quaternion.LookRotation(direction);
-            transform.position += direction * step;
+            return true;
         }
     }
 }

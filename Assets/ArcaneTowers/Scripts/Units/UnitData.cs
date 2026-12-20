@@ -13,7 +13,7 @@ namespace ArcaneTowers
         public GameObject prefab;
         public bool canInteractWithAir;
         [Min(0.1f)] public float detectionRadius = 7f;
-        [Min(0.1f)] public float interactionRange = 3.5f;
+        [Min(0.1f)] public float interactionRange = 1.25f;
         [Min(0.1f)] public float interactionInterval = 1f;
         [Min(1)] public int power = 100;
         public virtual bool IsAirborne => false;

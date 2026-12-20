@@ -27,6 +27,7 @@ namespace ArcaneTowers
             foreach (Health candidate in Health.Active)
             {
                 if (candidate == null || candidate == health || candidate.CurrentHp <= 0 ||
+                    candidate.GetComponent<UnitSide>() == null ||
                     candidate.Side == ArenaSide.None || candidate.Side == health.Side ||
                     !OnOwnHalf(candidate.transform.position)) continue;
                 float distance = (candidate.transform.position - transform.position).sqrMagnitude;

@@ -25,8 +25,31 @@ namespace ArcaneTowers
         public bool IsStructure => GetComponent<UnitSide>() == null && structureSide != ArenaSide.None;
         public event Action<Health> Changed;
         public event Action<Health> Died;
+        private Collider[] interactionColliders;
 
-        private void Awake() => CurrentHp = maxHp;
+        private void Awake()
+        {
+            CurrentHp = maxHp;
+            interactionColliders = GetComponentsInChildren<Collider>();
+        }
+
+        public Vector3 InteractionPoint(Vector3 from)
+        {
+            if (!IsStructure || interactionColliders == null) return transform.position;
+            Vector3 point = transform.position;
+            float best = float.PositiveInfinity;
+            foreach (Collider collider in interactionColliders)
+            {
+                if (collider == null || !collider.enabled || collider.isTrigger) continue;
+                Vector3 candidate = collider.ClosestPoint(from);
+                Vector3 offset = candidate - from;
+                offset.y = 0;
+                if (offset.sqrMagnitude >= best) continue;
+                best = offset.sqrMagnitude;
+                point = candidate;
+            }
+            return point;
+        }
         private void OnEnable() => active.Add(this);
         private void OnDisable() => active.Remove(this);
 

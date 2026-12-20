@@ -648,8 +648,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ca60a6f84f57074dbe542cc5af9ef77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
-  structureSide: 2
   maxHp: 3000
+  structureSide: 0
 --- !u!1 &611055338
 GameObject:
   m_ObjectHideFlags: 0
@@ -806,7 +806,6 @@ GameObject:
   - component: {fileID: 655765362}
   - component: {fileID: 655765361}
   - component: {fileID: 655765364}
-  - component: {fileID: 900000000000000004}
   m_Layer: 0
   m_Name: Tower
   m_TagString: Untagged
@@ -919,8 +918,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ca60a6f84f57074dbe542cc5af9ef77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
-  structureSide: 2
   maxHp: 1500
+  structureSide: 0
 --- !u!1 &664203434
 GameObject:
   m_ObjectHideFlags: 0
@@ -934,7 +933,6 @@ GameObject:
   - component: {fileID: 664203437}
   - component: {fileID: 664203436}
   - component: {fileID: 664203439}
-  - component: {fileID: 900000000000000005}
   m_Layer: 0
   m_Name: Tower
   m_TagString: Untagged
@@ -1047,8 +1045,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ca60a6f84f57074dbe542cc5af9ef77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
-  structureSide: 2
   maxHp: 1500
+  structureSide: 0
 --- !u!1 &698472370
 GameObject:
   m_ObjectHideFlags: 0
@@ -1391,7 +1389,6 @@ GameObject:
   - component: {fileID: 1276513322}
   - component: {fileID: 1276513321}
   - component: {fileID: 1276513324}
-  - component: {fileID: 900000000000000001}
   m_Layer: 0
   m_Name: Tower
   m_TagString: Untagged
@@ -1505,8 +1502,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ca60a6f84f57074dbe542cc5af9ef77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
-  structureSide: 1
   maxHp: 1500
+  structureSide: 0
 --- !u!1 &1318324270
 GameObject:
   m_ObjectHideFlags: 0
@@ -1775,8 +1772,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ca60a6f84f57074dbe542cc5af9ef77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
-  structureSide: 1
   maxHp: 3000
+  structureSide: 0
 --- !u!1 &1544926383
 GameObject:
   m_ObjectHideFlags: 0
@@ -1790,7 +1787,6 @@ GameObject:
   - component: {fileID: 1544926386}
   - component: {fileID: 1544926385}
   - component: {fileID: 1544926388}
-  - component: {fileID: 900000000000000002}
   m_Layer: 0
   m_Name: Tower
   m_TagString: Untagged
@@ -1903,8 +1899,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ca60a6f84f57074dbe542cc5af9ef77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
-  structureSide: 1
   maxHp: 1500
+  structureSide: 0
 --- !u!1 &1782810154
 GameObject:
   m_ObjectHideFlags: 0
@@ -2286,79 +2282,3 @@ SceneRoots:
   - {fileID: 1842837423}
   - {fileID: 10369877}
   - {fileID: 543176576}
---- !u!114 &900000000000000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276513319}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
-  interval: 1
-  power: 100
-  arenaOrigin: {fileID: 178165224}
-  halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
---- !u!114 &900000000000000002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544926383}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
-  interval: 1
-  power: 100
-  arenaOrigin: {fileID: 178165224}
-  halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
---- !u!114 &900000000000000004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 655765359}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
-  interval: 1
-  power: 100
-  arenaOrigin: {fileID: 178165224}
-  halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
---- !u!114 &900000000000000005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 664203434}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
-  interval: 1
-  power: 100
-  arenaOrigin: {fileID: 178165224}
-  halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
