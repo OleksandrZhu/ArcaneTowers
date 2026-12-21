@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 219c8aecda0416c4eb43a12cee46f833, type: 3}
-  m_Name: Prism
+  m_Name: Bat
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
-  displayName: Prism
-  maxHp: 350
-  speed: 3.2
-  prefab: {fileID: 6929237756578964974, guid: 30f391187fac46959aaf6d9f8a1bf7cb, type: 3}
-  isFlying: 0
-  targets: -1
-  attackDamage: 60
-  attackRange: 6
-  attackInterval: 0.8
+  displayName: Bat
+  maxHp: 400
+  speed: 3.5
+  prefab: {fileID: 5191200280834896300, guid: b2454710905645b458fb18a76befad5c, type: 3}
+  isFlying: 1
+  targets: 7
+  attackDamage: 50
+  attackRange: 5
+  attackInterval: 1
   detectionRadius: 7
+  spawnClearance: 0.1

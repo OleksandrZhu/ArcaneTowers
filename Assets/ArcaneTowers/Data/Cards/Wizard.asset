@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c78b433215e870441929029b3221c258, type: 3}
-  m_Name: Frost
+  m_Name: Wizard
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CardData
-  displayName: Frost
+  displayName: Wizard
   cost: 3
-  icon: {fileID: 8842744376882955741, guid: 0d00df478204dc444acf685b12e81e76, type: 3}
-  unit: {fileID: 11400000, guid: 7c9758af55d2d354b9df121fec0b0dac, type: 2}
+  icon: {fileID: -6300487355759073710, guid: b5ef5488825b08549a799c17a5adbfe3, type: 3}
+  unit: {fileID: 11400000, guid: 5aa0de9c0b65a944eb1699fb3d24e579, type: 2}
   spell: {fileID: 0}
-  accent: {r: 0.1, g: 0.36, b: 0.58, a: 1}
+  accent: {r: 0.34, g: 0.22, b: 0.52, a: 1}

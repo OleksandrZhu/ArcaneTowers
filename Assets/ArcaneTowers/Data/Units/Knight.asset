@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 219c8aecda0416c4eb43a12cee46f833, type: 3}
-  m_Name: Sentinel
+  m_Name: Knight
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
-  displayName: Sentinel
+  displayName: Knight
   maxHp: 650
   speed: 2.8
   prefab: {fileID: 6929237756578964974, guid: bacca2d4766344c479fd40dd767085bf, type: 3}
@@ -22,3 +22,4 @@ MonoBehaviour:
   attackRange: 1.5
   attackInterval: 1
   detectionRadius: 7
+  spawnClearance: 0.1

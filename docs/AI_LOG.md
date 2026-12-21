@@ -256,3 +256,9 @@
 - Матеріали Bat і Dragon освітлено. Для моделей із доступними нелегасі кліпами створено контролери зі станами Idle, Walk, Attack, Die та параметрами Speed, Attack, Die. За відсутності кліпу руху Walk використовує Idle.
 - Запуск у Unity — Arcane Towers → Set Up Unit Visuals → Apply to Unit Prefabs.
 - Ресурси згенеровано Unity 6000.6.12f1 у копії проєкту, компіляція успішна. Для перевірки у Play Mode розмістити юнітів обох сторін і перевірити кільця, орієнтацію, рух та атаку.
+
+## Rename units and cards
+
+- Added the `Arcane Towers/Rename Units and Cards` Editor command. It renames the five UnitData assets, five unit prefabs, and six CardData assets through `AssetDatabase.RenameAsset`, preserving GUID-based references, and updates their internal names and display labels.
+- UnitData, prefab, and card names now use Knight, Wizard, Golem, Dragon, Bat, and Heal. Updated `UnitVisualSetup` and `CardPlacementSetup` to use the renamed prefab and Golem asset paths.
+- Changed classes: `RenameUnitAndCardAssets`, `UnitVisualSetup`, and `CardPlacementSetup`.

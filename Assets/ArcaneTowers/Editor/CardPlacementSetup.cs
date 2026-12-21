@@ -56,7 +56,7 @@ namespace ArcaneTowers.Editor
                 computerObject.FindProperty("service").objectReferenceValue = service;
                 var golem = computerObject.FindProperty("golem");
                 if (golem.objectReferenceValue == null)
-                    golem.objectReferenceValue = AssetDatabase.LoadAssetAtPath<UnitData>("Assets/ArcaneTowers/Data/Units/Stonekin.asset");
+                    golem.objectReferenceValue = AssetDatabase.LoadAssetAtPath<UnitData>("Assets/ArcaneTowers/Data/Units/Golem.asset");
                 computerObject.ApplyModifiedProperties();
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);

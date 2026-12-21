@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 219c8aecda0416c4eb43a12cee46f833, type: 3}
-  m_Name: Stonekin
+  m_Name: Wizard
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
-  displayName: Stonekin
-  maxHp: 1200
-  speed: 1.7
-  prefab: {fileID: 240855969390346775, guid: 9db8391c391818d49a40d381431e3742, type: 3}
+  displayName: Wizard
+  maxHp: 350
+  speed: 3.2
+  prefab: {fileID: 6929237756578964974, guid: 30f391187fac46959aaf6d9f8a1bf7cb, type: 3}
   isFlying: 0
-  targets: 4
-  attackDamage: 120
-  attackRange: 1.5
-  attackInterval: 1.5
+  targets: -1
+  attackDamage: 60
+  attackRange: 6
+  attackInterval: 0.8
   detectionRadius: 7
+  spawnClearance: 0.1

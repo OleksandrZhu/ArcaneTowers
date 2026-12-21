@@ -28,11 +28,11 @@ namespace ArcaneTowers.Editor
 
         [SerializeField] private ModelSettings[] units =
         {
-            new ModelSettings { prefab = "Sentinel", model = "Warrior", equipmentName = "Sword" },
-            new ModelSettings { prefab = "Prism", model = "Wizard", equipmentName = "Staff" },
-            new ModelSettings { prefab = "Wisp", model = "Bat", size = 1.5f, brighten = .4f, flying = true },
-            new ModelSettings { prefab = "Sprite", model = "Dragon", size = 1.8f, brighten = .4f, flying = true },
-            new ModelSettings { prefab = "Stonekin", model = "Slime", size = 1.3f }
+            new ModelSettings { prefab = "Knight", model = "Warrior", equipmentName = "Sword" },
+            new ModelSettings { prefab = "Wizard", model = "Wizard", equipmentName = "Staff" },
+            new ModelSettings { prefab = "Bat", model = "Bat", size = 1.5f, brighten = .4f, flying = true },
+            new ModelSettings { prefab = "Dragon", model = "Dragon", size = 1.8f, brighten = .4f, flying = true },
+            new ModelSettings { prefab = "Golem", model = "Slime", size = 1.3f }
         };
         [SerializeField, Range(.25f, .35f)] private float strength = .3f;
         [SerializeField, Min(.1f)] private float ringRadius = .65f;

@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 219c8aecda0416c4eb43a12cee46f833, type: 3}
-  m_Name: Wisp
+  m_Name: Golem
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
-  displayName: Wisp
-  maxHp: 400
-  speed: 3.5
-  prefab: {fileID: 5191200280834896300, guid: b2454710905645b458fb18a76befad5c, type: 3}
-  isFlying: 1
-  targets: 7
-  attackDamage: 50
-  attackRange: 5
-  attackInterval: 1
+  displayName: Golem
+  maxHp: 1200
+  speed: 1.7
+  prefab: {fileID: 240855969390346775, guid: 9db8391c391818d49a40d381431e3742, type: 3}
+  isFlying: 0
+  targets: 4
+  attackDamage: 120
+  attackRange: 1.5
+  attackInterval: 1.5
   detectionRadius: 7
+  spawnClearance: 0.1
