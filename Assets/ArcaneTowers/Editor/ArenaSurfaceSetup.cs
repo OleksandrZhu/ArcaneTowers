@@ -14,6 +14,8 @@ namespace ArcaneTowers.Editor
         private const string ArenaPath = "Assets/ArcaneTowers/Scenes/Arena.unity";
         private const string Output = "Assets/ArcaneTowers/";
         private const string Models = Output + "Art/Models/Environments/";
+        private const string ArenaMaterials = Output + "Art/Materials/Arena/";
+        private const string ArenaMeshes = Output + "Art/Meshes/";
         private const int TextureSize = 2;
         private const float QuarterTurn = 90f;
 
@@ -209,7 +211,7 @@ namespace ArcaneTowers.Editor
 
         private Material GetChecker(Bounds bounds)
         {
-            string path = Output + "ArenaChecker.asset";
+            string path = ArenaMaterials + "ArenaChecker.asset";
             var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             if (texture == null)
             {
@@ -236,7 +238,7 @@ namespace ArcaneTowers.Editor
 
         private static Material GetColorMaterial(string name, Color color)
         {
-            string path = Output + name + ".mat";
+            string path = (name == "ArenaChecker" ? ArenaMaterials : Output) + name + ".mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
             {
@@ -301,7 +303,7 @@ namespace ArcaneTowers.Editor
                 if (tangents.Length > 0) combined.tangents = tangents;
                 combined.RecalculateBounds();
             }
-            string meshPath = Output + name + "_Arena.asset";
+            string meshPath = ArenaMeshes + name + "_Arena.asset";
             Mesh saved = AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);
             if (saved == null)
             {

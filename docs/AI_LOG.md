@@ -297,3 +297,10 @@
 - Updated `.gitattributes` to enforce LF for C# and Markdown while preserving the Unity YAML/JSON and LFS template rules.
 - Rewrote `AGENTS.md` with the project workflow, serialization, runtime, and validation rules for future steps.
 - Changed classes: none.
+
+## Asset organization
+
+- Moved arena checker and river mesh assets into `Art/Materials/Arena` and `Art/Meshes`, and split unit visuals between `Art/Materials/Units` and `Art/Animation` while preserving their GUIDs.
+- Renamed card icons to match Knight, Wizard, Golem, Dragon, Bat, and Heal. Removed empty `Prefabs/UI`, `Prefabs/Structures`, `Scripts/World`, and `VFX` folders.
+- Updated `ArenaSurfaceSetup` and `UnitVisualSetup` output paths. No gameplay C# logic or serialized card/spell data changed.
+- Changed classes: `ArenaSurfaceSetup` and `UnitVisualSetup`.

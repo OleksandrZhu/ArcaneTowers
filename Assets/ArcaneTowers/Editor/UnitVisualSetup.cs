@@ -10,7 +10,8 @@ namespace ArcaneTowers.Editor
     public class UnitVisualSetup : EditorWindow
     {
         private const string Root = "Assets/ArcaneTowers";
-        private const string Output = Root + "/Art/UnitVisuals";
+        private const string MaterialsOutput = Root + "/Art/Materials/Units";
+        private const string AnimationOutput = Root + "/Art/Animation";
 
         [Serializable]
         private class ModelSettings
@@ -92,7 +93,8 @@ namespace ArcaneTowers.Editor
                 models[unit.prefab] = AssetDatabase.LoadAssetAtPath<GameObject>(
                     Root + "/Art/Models/Characters/" + unit.model + ".fbx");
 
-            if (!AssetDatabase.IsValidFolder(Output)) AssetDatabase.CreateFolder(Root + "/Art", "UnitVisuals");
+            if (!AssetDatabase.IsValidFolder(MaterialsOutput)) AssetDatabase.CreateFolder(Root + "/Art/Materials", "Units");
+            if (!AssetDatabase.IsValidFolder(AnimationOutput)) AssetDatabase.CreateFolder(Root + "/Art", "Animation");
             Material markerMaterial = GetMarkerMaterial();
             Mesh markerMesh = GetMarkerMesh();
             foreach (var unit in units)
@@ -188,7 +190,7 @@ namespace ArcaneTowers.Editor
                 for (int m = 0; m < materials.Length; m++)
                 {
                     Material source = materials[m];
-                    string path = Output + "/" + unit.model + "_" + r + "_" + m + ".mat";
+                    string path = MaterialsOutput + "/" + MaterialName(unit.model, r, m) + ".mat";
                     Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
                     if (material == null)
                     {
@@ -239,7 +241,7 @@ namespace ArcaneTowers.Editor
             AnimationClip die = FindClip(clips, "death", "die", "dead");
             if (idle == null) idle = walk != null ? walk : clips[0];
 
-            string controllerPath = Output + "/" + name + ".controller";
+            string controllerPath = AnimationOutput + "/" + name + ".controller";
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
             if (controller == null) controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
             var machine = controller.layers[0].stateMachine;
@@ -288,6 +290,39 @@ namespace ArcaneTowers.Editor
             return controller;
         }
 
+        private static string MaterialName(string model, int renderer, int slot)
+        {
+            string key = model + "_" + renderer + "_" + slot;
+            switch (key)
+            {
+                case "Bat_0_0": return "Bat_Body";
+                case "Bat_0_1": return "Bat_BodyDetail";
+                case "Bat_0_2": return "Bat_Wing";
+                case "Bat_0_3": return "Bat_WingDetail";
+                case "Bat_1_0": return "Bat_Accent";
+                case "Bat_1_1": return "Bat_AccentDetail";
+                case "Dragon_0_0": return "Dragon_Body";
+                case "Dragon_0_1": return "Dragon_BodyDetail";
+                case "Dragon_0_2": return "Dragon_Wing";
+                case "Dragon_0_3": return "Dragon_WingDetail";
+                case "Dragon_1_0": return "Dragon_Scale";
+                case "Dragon_1_1": return "Dragon_Horn";
+                case "Slime_0_0": return "Golem_Body";
+                case "Slime_0_1": return "Golem_BodyDetail";
+                case "Warrior_0_0": return "Knight_Body";
+                case "Warrior_1_0": return "Knight_Armor";
+                case "Warrior_2_0": return "Knight_Sword";
+                case "Warrior_3_0": return "Knight_Shield";
+                case "Wizard_0_0": return "Wizard_Robe";
+                case "Wizard_1_0": return "Wizard_RobeDetail";
+                case "Wizard_2_0": return "Wizard_Staff";
+                case "Wizard_3_0": return "Wizard_Hat";
+                case "Wizard_4_0": return "Wizard_Skin";
+                case "Wizard_5_0": return "Wizard_Trim";
+                default: return key;
+            }
+        }
+
         private static AnimationClip FindClip(List<AnimationClip> clips, params string[] names)
         {
             foreach (string name in names)
@@ -334,7 +369,7 @@ namespace ArcaneTowers.Editor
 
         private static Material GetMarkerMaterial()
         {
-            string path = Output + "/TeamMarker.mat";
+            string path = AnimationOutput + "/TeamMarker.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material != null) return material;
             material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
@@ -345,7 +380,7 @@ namespace ArcaneTowers.Editor
 
         private Mesh GetMarkerMesh()
         {
-            string path = Output + "/TeamMarker.asset";
+            string path = AnimationOutput + "/TeamMarker.asset";
             var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
             if (mesh == null)
             {
