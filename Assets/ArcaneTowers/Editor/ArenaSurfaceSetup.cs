@@ -15,7 +15,6 @@ namespace ArcaneTowers.Editor
         private const string Output = "Assets/ArcaneTowers/";
         private const string Models = Output + "Art/Models/Environments/";
         private const int TextureSize = 2;
-        private const int CellsToTrimPerSide = 2;
         private const float QuarterTurn = 90f;
 
         [SerializeField, Min(0.01f)] private float placementCellSize = 1f;
@@ -72,8 +71,10 @@ namespace ArcaneTowers.Editor
                 if (bounds.size.x <= 0 || bounds.size.z <= 0)
                     throw new InvalidOperationException("Field bounds are empty.");
 
-                // The field collider remains the stable source width on every run.
-                float width = bounds.size.x - 2 * CellsToTrimPerSide * placementCellSize;
+                ArenaBounds arenaBounds = field.GetComponent<ArenaBounds>();
+                if (arenaBounds == null) arenaBounds = Undo.AddComponent<ArenaBounds>(field);
+                arenaBounds.Configure(fieldCollider);
+                float width = arenaBounds.PlayableWidth;
                 if (width <= 0)
                     throw new InvalidOperationException("Field is too narrow to trim.");
                 Vector3 center = bounds.center;

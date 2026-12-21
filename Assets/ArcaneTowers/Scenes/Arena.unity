@@ -156,8 +156,7 @@ MonoBehaviour:
   playerTintOpacity: 0.15
   computerZoneColor: {r: 1, g: 0.2, b: 0.15, a: 1}
   computerTintOpacity: 0.15
-  fieldRenderer: {fileID: 0}
-  fieldCollider: {fileID: 0}
+  arenaBounds: {fileID: 611055343}
   zoneHeight: 0.05
 --- !u!4 &10369877
 Transform:
@@ -1492,6 +1491,7 @@ MonoBehaviour:
   player: {r: 0.32, g: 0.65, b: 1, a: 1}
   opponent: {r: 1, g: 0.36, b: 0.3, a: 1}
   strength: 0.65
+  teamMarker: {fileID: 0}
 --- !u!1 &611055338
 GameObject:
   m_ObjectHideFlags: 0
@@ -1504,6 +1504,7 @@ GameObject:
   - component: {fileID: 611055342}
   - component: {fileID: 611055341}
   - component: {fileID: 611055340}
+  - component: {fileID: 611055343}
   m_Layer: 0
   m_Name: Field
   m_TagString: Untagged
@@ -1604,6 +1605,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 611055338}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &611055343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 611055338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3f0b27c52e40f24bb4599509e4c6a18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.ArenaBounds
+  fieldCollider: {fileID: 611055341}
+  horizontalTrimPerSide: 2
 --- !u!1 &618856208
 GameObject:
   m_ObjectHideFlags: 0
@@ -1971,6 +1986,7 @@ MonoBehaviour:
   player: {r: 0.32, g: 0.65, b: 1, a: 1}
   opponent: {r: 1, g: 0.36, b: 0.3, a: 1}
   strength: 0.65
+  teamMarker: {fileID: 0}
 --- !u!1 &663289694
 GameObject:
   m_ObjectHideFlags: 0
@@ -2171,6 +2187,7 @@ MonoBehaviour:
   player: {r: 0.32, g: 0.65, b: 1, a: 1}
   opponent: {r: 1, g: 0.36, b: 0.3, a: 1}
   strength: 0.65
+  teamMarker: {fileID: 0}
 --- !u!1 &686121884
 GameObject:
   m_ObjectHideFlags: 0
@@ -2741,6 +2758,7 @@ MonoBehaviour:
   fieldBounds:
     m_Center: {x: -6, y: 0, z: 0}
     m_Extent: {x: 6, y: 1, z: 17}
+  arenaBounds: {fileID: 611055343}
   neutralBandWidth: 1.5
 --- !u!4 &905650943
 Transform:
@@ -3518,6 +3536,7 @@ MonoBehaviour:
   player: {r: 0.32, g: 0.65, b: 1, a: 1}
   opponent: {r: 1, g: 0.36, b: 0.3, a: 1}
   strength: 0.65
+  teamMarker: {fileID: 0}
 --- !u!1 &1297860375
 GameObject:
   m_ObjectHideFlags: 0
@@ -3962,6 +3981,7 @@ MonoBehaviour:
   fieldBounds:
     m_Center: {x: 6, y: 0, z: 0}
     m_Extent: {x: 6, y: 1, z: 17}
+  arenaBounds: {fileID: 611055343}
   neutralBandWidth: 1.5
 --- !u!4 &1519931194
 Transform:
@@ -4146,6 +4166,7 @@ MonoBehaviour:
   player: {r: 0.32, g: 0.65, b: 1, a: 1}
   opponent: {r: 1, g: 0.36, b: 0.3, a: 1}
   strength: 0.65
+  teamMarker: {fileID: 0}
 --- !u!1001 &1531630674
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4396,6 +4417,7 @@ MonoBehaviour:
   player: {r: 0.32, g: 0.65, b: 1, a: 1}
   opponent: {r: 1, g: 0.36, b: 0.3, a: 1}
   strength: 0.65
+  teamMarker: {fileID: 0}
 --- !u!1 &1564036950
 GameObject:
   m_ObjectHideFlags: 0

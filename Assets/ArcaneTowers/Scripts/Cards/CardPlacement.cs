@@ -15,8 +15,7 @@ namespace ArcaneTowers
         [SerializeField, Range(0, 1)] private float playerTintOpacity = .15f;
         [SerializeField] private Color computerZoneColor = new Color(1f, .2f, .15f);
         [SerializeField, Range(0, 1)] private float computerTintOpacity = .15f;
-        [SerializeField] private Renderer fieldRenderer;
-        [SerializeField] private Collider fieldCollider;
+        [SerializeField] private ArenaBounds arenaBounds;
         [SerializeField, Min(0)] private float zoneHeight = .05f;
         private readonly List<GameObject> indicators = new List<GameObject>();
         private readonly List<Mesh> meshes = new List<Mesh>();
@@ -64,17 +63,14 @@ namespace ArcaneTowers
                 if (computerMaterial == null) computerMaterial = CreateMaterial(shader, computerZoneColor, computerTintOpacity);
             }
 
-            if (fieldCollider == null && fieldRenderer == null)
+            if (arenaBounds == null)
             {
                 GameObject fieldObject = GameObject.Find("Field");
                 if (fieldObject != null)
-                {
-                    fieldCollider = fieldObject.GetComponent<Collider>();
-                    fieldRenderer = fieldObject.GetComponent<Renderer>();
-                }
+                    arenaBounds = fieldObject.GetComponent<ArenaBounds>();
             }
-            if (fieldCollider == null && fieldRenderer == null) return;
-            Bounds field = fieldCollider != null ? fieldCollider.bounds : fieldRenderer.bounds;
+            if (arenaBounds == null) return;
+            Bounds field = arenaBounds.GetPlayableWorldBounds();
             if (spell)
             {
                 AddZone(field, field.min.z, field.max.z, playerMaterial);

@@ -25,6 +25,16 @@ namespace ArcaneTowers.Editor
                     hud.Cards == null || placement.LeftRoute == null || placement.RightRoute == null)
                     throw new System.InvalidOperationException("Arena references are incomplete.");
 
+                GameObject field = FindObject(scene, "Field");
+                Collider fieldCollider = field != null ? field.GetComponentInChildren<Collider>(true) : null;
+                if (fieldCollider == null)
+                    throw new System.InvalidOperationException(field == null
+                        ? "Field object was not found in the Arena scene."
+                        : "Field and its children have no Collider component.");
+                ArenaBounds arenaBounds = field.GetComponent<ArenaBounds>();
+                if (arenaBounds == null) arenaBounds = Undo.AddComponent<ArenaBounds>(field);
+                arenaBounds.Configure(fieldCollider);
+
                 var computerObject = new SerializedObject(computer);
                 var computerCards = computerObject.FindProperty("cards").objectReferenceValue as CardSystem;
                 if (computerCards == null)
@@ -52,7 +62,10 @@ namespace ArcaneTowers.Editor
 
                 var placementObject = new SerializedObject(placement);
                 placementObject.FindProperty("service").objectReferenceValue = service;
+                placementObject.FindProperty("arenaBounds").objectReferenceValue = arenaBounds;
                 placementObject.ApplyModifiedProperties();
+                foreach (PlacementZone zone in new[] { left, right })
+                    zone.ConfigureArenaBounds(arenaBounds);
                 computerObject.FindProperty("service").objectReferenceValue = service;
                 var golem = computerObject.FindProperty("golem");
                 if (golem.objectReferenceValue == null)
@@ -102,6 +115,18 @@ namespace ArcaneTowers.Editor
             {
                 T found = root.GetComponentInChildren<T>(true);
                 if (found != null) return found;
+            }
+            return null;
+        }
+
+        private static GameObject FindObject(Scene scene, string name)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
+                {
+                    if (child.name == name) return child.gameObject;
+                }
             }
             return null;
         }

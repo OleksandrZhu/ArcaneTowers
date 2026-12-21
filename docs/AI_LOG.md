@@ -262,3 +262,11 @@
 - Added the `Arcane Towers/Rename Units and Cards` Editor command. It renames the five UnitData assets, five unit prefabs, and six CardData assets through `AssetDatabase.RenameAsset`, preserving GUID-based references, and updates their internal names and display labels.
 - UnitData, prefab, and card names now use Knight, Wizard, Golem, Dragon, Bat, and Heal. Updated `UnitVisualSetup` and `CardPlacementSetup` to use the renamed prefab and Golem asset paths.
 - Changed classes: `RenameUnitAndCardAssets`, `UnitVisualSetup`, and `CardPlacementSetup`.
+
+## Placement zones follow the trimmed arena
+
+- `ArenaBounds` provides the shared playable arena bounds from the Field collider with a configurable horizontal trim. ArenaSurfaceSetup and CardPlacementSetup create it on Field; placement indicators, card validation, and AI spawn bounds use it.
+- CardPlacement indicators and `PlacementZone.GetBounds` now clamp to the playable arena width. Unit cards and spells cannot be played in the two trimmed cells at either side.
+- `CardPlacementSetup` assigns the shared bounds component to card placement and both placement zones through the Editor. Run `Arcane Towers > Set Up Card Placement` to update the Arena scene.
+- `CardPlacementSetup` now searches nested and inactive scene objects for `Field`, then accepts a collider on Field or any child.
+- Changed classes: `ArenaBounds`, `CardPlacement`, `PlacementZone`, `ArenaSurfaceSetup`, and `CardPlacementSetup`.

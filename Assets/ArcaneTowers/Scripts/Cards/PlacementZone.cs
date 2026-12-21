@@ -8,10 +8,13 @@ namespace ArcaneTowers
         [SerializeField] private Bounds playerBounds;
         [SerializeField] private Bounds computerBounds;
         [SerializeField] private Bounds fieldBounds;
+        [SerializeField] private ArenaBounds arenaBounds;
 
         [SerializeField, Min(0)] private float neutralBandWidth = 1.5f;
 
         public LaneRoute Route => route;
+
+        public void ConfigureArenaBounds(ArenaBounds bounds) => arenaBounds = bounds;
 
         public bool Contains(ArenaSide side, Vector3 position, bool spell)
         {
@@ -42,16 +45,31 @@ namespace ArcaneTowers
 
         public Bounds GetBounds(ArenaSide side, bool spell)
         {
-            if (spell) return fieldBounds;
-            Bounds bounds = side == ArenaSide.A ? playerBounds : computerBounds;
-            Vector3 min = bounds.min;
-            Vector3 max = bounds.max;
-            float halfWidth = neutralBandWidth * .5f;
-            if (side == ArenaSide.A)
-                max.z = Mathf.Clamp(fieldBounds.center.z - halfWidth, min.z, fieldBounds.max.z);
-            else
-                min.z = Mathf.Clamp(fieldBounds.center.z + halfWidth, fieldBounds.min.z, max.z);
-            bounds.SetMinMax(min, max);
+            Bounds bounds = fieldBounds;
+            if (!spell)
+            {
+                bounds = side == ArenaSide.A ? playerBounds : computerBounds;
+                Vector3 placementMin = bounds.min;
+                Vector3 placementMax = bounds.max;
+                float halfWidth = neutralBandWidth * .5f;
+                if (side == ArenaSide.A)
+                    placementMax.z = Mathf.Clamp(fieldBounds.center.z - halfWidth, placementMin.z, fieldBounds.max.z);
+                else
+                    placementMin.z = Mathf.Clamp(fieldBounds.center.z + halfWidth, fieldBounds.min.z, placementMax.z);
+                bounds.SetMinMax(placementMin, placementMax);
+            }
+
+            if (arenaBounds != null)
+            {
+                Bounds arena = arenaBounds.GetPlayableLocalBounds(transform);
+                Vector3 min = bounds.min;
+                Vector3 max = bounds.max;
+                min.x = Mathf.Max(min.x, arena.min.x);
+                max.x = Mathf.Min(max.x, arena.max.x);
+                min.z = Mathf.Max(min.z, arena.min.z);
+                max.z = Mathf.Min(max.z, arena.max.z);
+                bounds.SetMinMax(min, max);
+            }
             return bounds;
         }
 
