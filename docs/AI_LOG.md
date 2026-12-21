@@ -293,3 +293,7 @@
 - Added audio-only notifications for successful card plays and actual health gains. Connected cancel input and queue rotation to UI audio. Combat and placement outcomes are unchanged.
 - Changed classes: `MatchAudio`, `MatchAudioSetup`, `PlaceholderAudioGenerator`, `CardPlayService`, `Health`, `MatchHud`, and `CardPlacement`.
 - Play Mode and Unity Editor compilation have not been run in this session.
+## Git attributes and workflow rules
+- Updated `.gitattributes` to enforce LF for C# and Markdown while preserving the Unity YAML/JSON and LFS template rules.
+- Rewrote `AGENTS.md` with the project workflow, serialization, runtime, and validation rules for future steps.
+- Changed classes: none.
