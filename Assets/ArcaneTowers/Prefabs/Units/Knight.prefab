@@ -239,6 +239,9 @@ GameObject:
   - component: {fileID: 910000000000000000}
   - component: {fileID: 7102217048545650409}
   - component: {fileID: 4077652235711742496}
+  - component: {fileID: 8774576652174292685}
+  - component: {fileID: 8767082173425388506}
+  - component: {fileID: -3621178287506049456}
   m_Layer: 8
   m_Name: Knight
   m_TagString: Untagged
@@ -368,6 +371,55 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8774576652174292685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6929237756578964974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1baa01a6684ab3447a2bf286265596d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Unit
+--- !u!114 &8767082173425388506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6929237756578964974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7a66065fd50b814a96f2402d8a41954, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitCombat
+  targets: 0
+  detectionRadius: 0
+  attackRange: 0
+  attackInterval: 0
+  damage: 0
+  aggroLeashMultiplier: 1.2
+  approachRangeMultiplier: 0.9
+--- !u!114 &-3621178287506049456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6929237756578964974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805e7f33b79cb0a4fbd932ba07b4cf74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitVisual
+  tilt: 7
+  frequency: 7
+  bob: 0.045
+  attackScale: 0.08
+  attackDuration: 0.18
+  attackLunge: 0.12
 --- !u!1 &7026106627088022398
 GameObject:
   m_ObjectHideFlags: 0

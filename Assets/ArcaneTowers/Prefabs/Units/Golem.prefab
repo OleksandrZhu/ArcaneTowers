@@ -14,6 +14,9 @@ GameObject:
   - component: {fileID: 910000000000000000}
   - component: {fileID: 9028364605924282351}
   - component: {fileID: 8707753831881494657}
+  - component: {fileID: 5476115283392446542}
+  - component: {fileID: -418224311541372529}
+  - component: {fileID: -209233853025809843}
   m_Layer: 8
   m_Name: Golem
   m_TagString: Untagged
@@ -143,6 +146,55 @@ CapsuleCollider:
   m_Height: 1.2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5476115283392446542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240855969390346775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1baa01a6684ab3447a2bf286265596d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Unit
+--- !u!114 &-418224311541372529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240855969390346775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7a66065fd50b814a96f2402d8a41954, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitCombat
+  targets: 0
+  detectionRadius: 0
+  attackRange: 0
+  attackInterval: 0
+  damage: 0
+  aggroLeashMultiplier: 1.2
+  approachRangeMultiplier: 0.9
+--- !u!114 &-209233853025809843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240855969390346775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805e7f33b79cb0a4fbd932ba07b4cf74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitVisual
+  tilt: 7
+  frequency: 7
+  bob: 0.045
+  attackScale: 0.08
+  attackDuration: 0.18
+  attackLunge: 0.12
 --- !u!1 &724595466762733652
 GameObject:
   m_ObjectHideFlags: 0
