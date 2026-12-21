@@ -76,7 +76,16 @@ namespace ArcaneTowers.Editor
                 body = root.AddComponent<Rigidbody>();
                 body.useGravity = false;
             }
-            body.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            body.useGravity = false;
+            body.isKinematic = true;
+            body.constraints |= RigidbodyConstraints.FreezeRotation;
+            var movement = root.GetComponent<UnitMovement>();
+            if (movement != null)
+            {
+                var settings = new SerializedObject(movement);
+                var velocity = settings.FindProperty("maxDepenetrationVelocity");
+                if (velocity != null) body.maxDepenetrationVelocity = velocity.floatValue;
+            }
         }
 
         private static void EnsureCollider(GameObject root)

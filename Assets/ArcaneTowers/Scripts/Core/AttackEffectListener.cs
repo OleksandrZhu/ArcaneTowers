@@ -15,10 +15,13 @@ namespace ArcaneTowers
         {
             if (attacker == null || target == null) return;
             var tower = attacker.GetComponent<Tower>();
-            Vector3 start = tower != null ? tower.EffectOrigin : attacker.transform.position + Vector3.up;
-            MatchEffect.Beam(start, target.InteractionPoint(start),
-                tower != null ? new Color(.45f, .8f, 1f) : new Color(.35f, .85f, 1f),
-                tower != null ? tower.AttackSound : null);
+            if (tower != null)
+            {
+                tower.ShowProjectile(target);
+                return;
+            }
+            Vector3 start = attacker.transform.position + Vector3.up;
+            MatchEffect.Beam(start, target.InteractionPoint(start), new Color(.35f, .85f, 1f));
         }
     }
 }

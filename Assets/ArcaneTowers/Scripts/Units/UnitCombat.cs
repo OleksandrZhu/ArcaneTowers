@@ -11,6 +11,7 @@ namespace ArcaneTowers
         [SerializeField, Min(.1f)] private float attackInterval;
         [SerializeField, Min(1)] private int damage;
         [SerializeField, Min(1f)] private float aggroLeashMultiplier = 1.2f;
+        [SerializeField, Range(0.5f, 0.99f)] private float approachRangeMultiplier = 0.9f;
         private Health health;
         private UnitMovement movement;
         private Health pursuedTarget;
@@ -36,9 +37,11 @@ namespace ArcaneTowers
         {
             if (health == null || health.CurrentHp <= 0 || Time.deltaTime <= 0) return;
             float aggroRange = Mathf.Max(detectionRadius, attackRange);
-            if (pursuedTarget != null && !CanKeepTarget(pursuedTarget, aggroRange * aggroLeashMultiplier))
+            if (pursuingUnit && (pursuedTarget == null ||
+                !CanKeepTarget(pursuedTarget, aggroRange * aggroLeashMultiplier)))
             {
                 pursuedTarget = null;
+                pursuingUnit = false;
                 movement.ResumeRoute(health.Side);
             }
             Health target = pursuedTarget;
@@ -75,14 +78,22 @@ namespace ArcaneTowers
 
                 if (pursuingUnit)
                 {
-                    movement.MoveTo(point, attackRange);
+                    movement.MoveTo(point, attackRange * approachRangeMultiplier);
+                    return;
+                }
+
+                Health tower = movement.Route != null ? movement.Route.GetEnemyTower(health.Side) : null;
+                if (target != tower || tower == null || tower.CurrentHp <= 0)
+                {
+                    movement.MoveTo(point, attackRange * approachRangeMultiplier);
                     return;
                 }
             }
 
-            Health tower = movement.Route != null ? movement.Route.GetEnemyTower(health.Side) : null;
-            if (movement.FollowRoute(tower != null && tower.CurrentHp > 0 ? tower : null, health.Side)) return;
-            if (target != null) movement.MoveTo(target.InteractionPoint(transform.position), attackRange);
+            Health routeTower = movement.Route != null ? movement.Route.GetEnemyTower(health.Side) : null;
+            if (movement.FollowRoute(routeTower != null && routeTower.CurrentHp > 0 ? routeTower : null, health.Side)) return;
+            if (target != null)
+                movement.MoveTo(target.InteractionPoint(transform.position), attackRange * approachRangeMultiplier);
         }
 
         private bool CanTargetAcrossRiver(Health target)

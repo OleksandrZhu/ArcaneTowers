@@ -25,5 +25,6 @@ namespace ArcaneTowers
         [Min(0.1f)] public float attackRange = 1.5f;
         [Min(0.1f)] public float attackInterval = 1f;
         [Min(0.1f)] public float detectionRadius = 7f;
+        [Min(0f)] public float spawnClearance = 0.1f;
     }
 }

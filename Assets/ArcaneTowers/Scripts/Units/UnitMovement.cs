@@ -8,6 +8,10 @@ namespace ArcaneTowers
         [SerializeField, Min(0.01f)] private float waypointTolerance = 0.03f;
         [SerializeField, Min(0f)] private float unitClearance = 0.35f;
         [SerializeField, Min(0.01f)] private float towerPadding = 0.15f;
+        [SerializeField, Min(0.01f)] private float maxDepenetrationVelocity = 2f;
+        [SerializeField, Min(0f)] private float separationRadius = 0.6f;
+        [SerializeField, Min(0f)] private float separationStrength = 2f;
+        private PlacementZone arena;
         private Transform[] waypoints;
         private int nextPoint;
         private Health health;
@@ -18,16 +22,33 @@ namespace ArcaneTowers
         private float? crossingBridgeX;
         private int crossingBank;
 
-        private void Awake() => health = GetComponent<Health>();
+        private void Awake()
+        {
+            health = GetComponent<Health>();
+            var body = GetComponent<Rigidbody>();
+            if (body == null) return;
+            body.useGravity = false;
+            body.isKinematic = true;
+            body.constraints |= RigidbodyConstraints.FreezeRotation;
+            body.maxDepenetrationVelocity = maxDepenetrationVelocity;
+        }
 
         public LaneRoute Route { get; private set; }
         public void SetSpeed(float value) => speed = Mathf.Max(0.1f, value);
+        public void SetArena(PlacementZone zone) => arena = zone;
+
+        private bool IsGroundUnit => health != null && health.Unit != null && !health.Unit.IsFlying;
 
         public void SetRoute(LaneRoute route, ArenaSide side)
         {
             Route = route;
             waypoints = route != null ? route.GetWaypoints(side) : System.Array.Empty<Transform>();
             nextPoint = 0;
+            if (IsGroundUnit)
+            {
+                nextPoint = LaneRoute.FindForwardWaypoint(waypoints, transform.position, side, waypointTolerance);
+                return;
+            }
             float forward = side == ArenaSide.B ? -1f : 1f;
             while (nextPoint < waypoints.Length)
             {
@@ -59,6 +80,11 @@ namespace ArcaneTowers
                 Transform point = waypoints[nextPoint];
                 if (point == null) { nextPoint++; continue; }
                 float forward = side == ArenaSide.B ? -1f : 1f;
+                if (IsGroundUnit && (point.position.z - transform.position.z) * forward <= waypointTolerance)
+                {
+                    nextPoint++;
+                    continue;
+                }
                 if (enemyTower != null &&
                     (point.position.z - enemyTower.transform.position.z) * forward > waypointTolerance)
                     return false;
@@ -78,7 +104,14 @@ namespace ArcaneTowers
 
         public void ResumeRoute(ArenaSide side)
         {
+            detourObstacle = null;
+            reachedNear = false;
             if (waypoints == null) return;
+            if (IsGroundUnit)
+            {
+                nextPoint = LaneRoute.FindForwardWaypoint(waypoints, transform.position, side, waypointTolerance);
+                return;
+            }
             float forward = side == ArenaSide.B ? -1f : 1f;
             while (nextPoint < waypoints.Length)
             {
@@ -87,6 +120,60 @@ namespace ArcaneTowers
                     return;
                 nextPoint++;
             }
+        }
+
+        private void LateUpdate()
+        {
+            if (!IsGroundUnit || arena == null || Time.deltaTime <= 0f ||
+                separationRadius <= 0f || separationStrength <= 0f) return;
+
+            Vector3 separation = Vector3.zero;
+            foreach (Health other in Health.Active)
+            {
+                if (other == null || other == health || other.CurrentHp <= 0 ||
+                    other.Unit == null || other.Unit.IsFlying) continue;
+                var otherMovement = other.GetComponent<UnitMovement>();
+                if (otherMovement == null) continue;
+                float distanceLimit = separationRadius + otherMovement.separationRadius;
+                Vector3 offset = transform.position - other.transform.position;
+                offset.y = 0f;
+                float distance = offset.magnitude;
+                if (distanceLimit <= 0f || distance >= distanceLimit) continue;
+                Vector3 direction = distance > 0f ? offset / distance :
+                    (GetEntityId().CompareTo(otherMovement.GetEntityId()) < 0 ? Vector3.left : Vector3.right);
+                separation += direction * (1f - distance / distanceLimit);
+            }
+
+            if (separation.sqrMagnitude <= 0f) return;
+            Vector3 next = transform.position + Vector3.ClampMagnitude(separation, 1f) *
+                (separationStrength * Time.deltaTime);
+            // Keep separation on the bank while crossing the river.
+            int bank = RiverCrossing.Bank(transform.position.z);
+            if (bank == 0 || RiverCrossing.Bank(next.z) != bank) return;
+
+            Bounds field = arena.GetBounds(health.Side, true);
+            Vector3 local = arena.transform.InverseTransformPoint(next);
+            Vector3 localRight = arena.transform.InverseTransformVector(Vector3.right * separationRadius);
+            Vector3 localForward = arena.transform.InverseTransformVector(Vector3.forward * separationRadius);
+            float radiusX = Mathf.Sqrt(localRight.x * localRight.x + localForward.x * localForward.x);
+            float radiusZ = Mathf.Sqrt(localRight.z * localRight.z + localForward.z * localForward.z);
+            local.x = Mathf.Clamp(local.x, field.min.x + radiusX, field.max.x - radiusX);
+            local.z = Mathf.Clamp(local.z, field.min.z + radiusZ, field.max.z - radiusZ);
+            local.y = arena.transform.InverseTransformPoint(transform.position).y;
+            next = arena.transform.TransformPoint(local);
+            if (RiverCrossing.Bank(next.z) != bank) return;
+
+            foreach (Health structure in Health.Active)
+            {
+                if (structure == null || !structure.IsStructure || structure.CurrentHp <= 0 ||
+                    !structure.TryGetColliderBounds(out Bounds bounds)) continue;
+                bounds.Expand(separationRadius * 2f);
+                if (next.x > bounds.min.x && next.x < bounds.max.x &&
+                    next.z > bounds.min.z && next.z < bounds.max.z &&
+                    !(transform.position.x > bounds.min.x && transform.position.x < bounds.max.x &&
+                      transform.position.z > bounds.min.z && transform.position.z < bounds.max.z)) return;
+            }
+            transform.position = next;
         }
 
         private Vector3 FlatDirection(Vector3 position)
@@ -105,12 +192,12 @@ namespace ArcaneTowers
             {
                 int currentBank = RiverCrossing.Bank(transform.position.z);
                 int targetBank = RiverCrossing.Bank(destination.z);
-                if (crossingBridgeX.HasValue && (targetBank != crossingBank || currentBank == crossingBank))
+                if (crossingBridgeX.HasValue && (targetBank == -crossingBank || currentBank == crossingBank))
                     crossingBridgeX = null;
-                if (!crossingBridgeX.HasValue && currentBank * targetBank == -1)
+                if (!crossingBridgeX.HasValue && currentBank != 0 && targetBank != currentBank)
                 {
                     crossingBridgeX = RiverCrossing.NearestBridgeX(transform.position.x, Route);
-                    crossingBank = targetBank;
+                    crossingBank = -currentBank;
                 }
                 if (crossingBridgeX.HasValue)
                 {
@@ -121,6 +208,8 @@ namespace ArcaneTowers
                         crossingPoint = destination;
                         crossingPoint.x = crossingBridgeX.Value;
                     }
+                    else if (currentBank != 0)
+                        crossingPoint.z = -crossingBank * (RiverCrossing.HalfWidth + waypointTolerance);
                     Vector3 crossingDirection = FlatDirection(crossingPoint);
                     if (crossingDirection.sqrMagnitude > 0)
                     {

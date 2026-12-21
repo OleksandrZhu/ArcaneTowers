@@ -14,9 +14,9 @@ namespace ArcaneTowers
             int ground = GetLayer(false);
             int air = GetLayer(true);
             if (ground < 0 || air < 0) return false;
-            Physics.IgnoreLayerCollision(ground, air, true);
-            Physics.IgnoreLayerCollision(ground, ground, false);
-            Physics.IgnoreLayerCollision(air, air, false);
+            if (!Physics.GetIgnoreLayerCollision(ground, air)) Physics.IgnoreLayerCollision(ground, air, true);
+            if (!Physics.GetIgnoreLayerCollision(ground, ground)) Physics.IgnoreLayerCollision(ground, ground, true);
+            if (!Physics.GetIgnoreLayerCollision(air, air)) Physics.IgnoreLayerCollision(air, air, true);
             return true;
         }
 

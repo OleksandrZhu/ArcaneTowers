@@ -41,7 +41,7 @@ namespace ArcaneTowers
             if (spell)
                 card.spell.Cast(worldPos, side == ArenaSide.B);
             else
-                UnitFactory.Spawn(card.unit, zone.UnitPosition(side, worldPos), zone.Route, side == ArenaSide.B);
+                UnitFactory.Spawn(card.unit, zone.UnitPosition(side, worldPos), zone, side == ArenaSide.B);
             cards.Rotate(slot);
             return PlayResult.Ok;
         }

@@ -44,6 +44,25 @@ namespace ArcaneTowers
             return points;
         }
 
+        public static int FindForwardWaypoint(Transform[] points, Vector3 position, ArenaSide side, float tolerance)
+        {
+            if (points == null || side == ArenaSide.None) return points != null ? points.Length : 0;
+            float forward = side == ArenaSide.B ? -1f : 1f;
+            int bestIndex = points.Length;
+            float bestDistance = float.PositiveInfinity;
+            for (int i = 0; i < points.Length; i++)
+            {
+                if (points[i] == null) continue;
+                Vector3 offset = points[i].position - position;
+                if (offset.z * forward <= tolerance) continue;
+                offset.y = 0f;
+                if (offset.sqrMagnitude >= bestDistance) continue;
+                bestDistance = offset.sqrMagnitude;
+                bestIndex = i;
+            }
+            return bestIndex;
+        }
+
         public Health GetEnemyTower(ArenaSide side) =>
             side == ArenaSide.A ? towerB : side == ArenaSide.B ? towerA : null;
 

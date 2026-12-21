@@ -47,6 +47,7 @@ namespace ArcaneTowers
                 var go = new GameObject("Impact");
                 go.transform.SetParent(transform);
                 effect = go.AddComponent<ParticleSystem>();
+                effect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                 if (particleMaterial != null) effect.GetComponent<ParticleSystemRenderer>().sharedMaterial = particleMaterial;
                 var main = effect.main;
                 main.playOnAwake = false;
