@@ -304,3 +304,9 @@
 - Renamed card icons to match Knight, Wizard, Golem, Dragon, Bat, and Heal. Removed empty `Prefabs/UI`, `Prefabs/Structures`, `Scripts/World`, and `VFX` folders.
 - Updated `ArenaSurfaceSetup` and `UnitVisualSetup` output paths. No gameplay C# logic or serialized card/spell data changed.
 - Changed classes: `ArenaSurfaceSetup` and `UnitVisualSetup`.
+
+## Unreferenced asset cleanup
+
+- Removed unreferenced `FieldAlt.mat`, `tile.fbx`, `tile-dirt.fbx`, `tile-hill.fbx`, `sprite_0006.mat`, `footstep_snow_003.ogg`, `QueueBell.wav`, and `Resources/Audio/Break.wav`, `PlayCard.wav`, and `Select.wav`, together with their `.meta` files. `QueueBell.wav` was not assigned by GUID; `PlaceholderAudioGenerator` can regenerate it.
+- Kept `Warrior_Sword_Texture.png`, `Wizard_Staff_Texture.png`, `Resources/Audio/Restore.wav`, `ArenaBank.mat`, `BridgeWood.mat`, and `RiverWater.mat`.
+- Changed classes: none.
