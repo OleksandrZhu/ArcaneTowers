@@ -6,7 +6,8 @@ namespace ArcaneTowers
     {
         [SerializeField] private Color player = new Color(.32f, .65f, 1f);
         [SerializeField] private Color opponent = new Color(1f, .36f, .3f);
-        [SerializeField, Range(0, 1)] private float strength = .65f;
+        [SerializeField, Range(0, 1)] private float strength = .3f;
+        [SerializeField] private Renderer teamMarker;
         private Health health;
         private Renderer[] renderers;
         private MaterialPropertyBlock block;
@@ -36,6 +37,12 @@ namespace ArcaneTowers
         {
             if (health == null || health.Side == ArenaSide.None || applied == health.Side) return;
             Color tint = health.Side == ArenaSide.A ? player : opponent;
+            if (teamMarker != null)
+            {
+                teamMarker.GetPropertyBlock(block);
+                block.SetColor(BaseColor, tint);
+                teamMarker.SetPropertyBlock(block);
+            }
             foreach (Renderer renderer in renderers)
             {
                 if (!(renderer is MeshRenderer) && !(renderer is SkinnedMeshRenderer)) continue;
