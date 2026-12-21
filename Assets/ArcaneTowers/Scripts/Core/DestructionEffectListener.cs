@@ -13,7 +13,7 @@ namespace ArcaneTowers
 
         private static void OnDied(Health health)
         {
-            MatchEffect.Ring(health.transform.position, new Color(1f, .5f, .16f), 1.5f, "Break");
+            MatchEffect.Ring(health.transform.position, new Color(1f, .5f, .16f), 1.5f);
         }
     }
 }

@@ -87,7 +87,8 @@ namespace ArcaneTowers
 
         private void Start()
         {
-            var audio = gameObject.AddComponent<MatchAudio>();
+            var audio = GetComponent<MatchAudio>();
+            if (audio == null) audio = gameObject.AddComponent<MatchAudio>();
             audio.Initialize(match, cards);
             Transform root = EnsureCanvas().transform;
             status = Label(root, "Time", new Vector2(.5f, 1), timeSize, new Vector2(0, -timeSize.y * .5f), timeFontSize);
@@ -127,6 +128,7 @@ namespace ArcaneTowers
 
         public void ShowResult(PlayResult result)
         {
+            if (result != PlayResult.Ok) GetComponent<MatchAudio>()?.Error();
             if (feedback == null) return;
             feedback.text = result switch
             {
