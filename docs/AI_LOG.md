@@ -319,3 +319,13 @@
 - After Editor script removal, no name or GUID references to `ArenaBank.mat`, `BridgeWood.mat`, or `RiverWater.mat` remained. Removed all three material assets and their `.meta` files.
 - `UnitFactory` now requires `Unit`, `UnitVisual`, and `UnitCombat` on each prefab and throws a descriptive exception if one is missing. The five prefabs were updated by the user; Knight and Wizard weapon attachments remain in place. The user reports a clean Console and a working Play Mode match.
 - Changed classes: `GameManager`, `UnitCollisionLayers`, `UnitFactory`, `CardPlacement`, `AIController`, `ArenaBounds`, and `PlacementZone`.
+
+
+## Data-driven attacks and explicit scene references
+
+- Added `UnitData.attackSounds`, `useAttackBeam`, and optional `hitVfx`; moved the existing five unit attack sound lists out of `MatchAudio`. `AttackEffectListener` and `MatchParticles` now read the effect policy from `UnitData`; Knight, Golem, and Dragon keep their existing beam/impact suppression.
+- `UnitCombat` now reads attack values and target masks from `UnitData`. All five masks already included `Buildings` (directly or with other targets), so removing the forced `Buildings` flag changes no unit targeting behavior.
+- Added `TowerData` assets for Ballista and Cannon and moved range, interval, damage, projectile, sounds, and turn speed there. All six scene towers now reference the matching data asset; tower shot and hit sounds keep their prior clips.
+- `GameManager` now references player and computer fortresses directly. `ArenaBounds.field` and each unit prefab's `UnitVisual.body` are serialized references; the existing Body objects, weapon attachments, and HealthIndicators height offsets were preserved. Removed the Field and Body runtime name lookups. Spell and unit spawning APIs now take `ArenaSide`.
+- Changed classes: `UnitData`, `Unit`, `UnitCombat`, `UnitFactory`, `UnitVisual`, `TowerData`, `Tower`, `GameManager`, `AttackEffectListener`, `MatchParticles`, `MatchAudio`, `ArenaBounds`, `CardPlacement`, `SpellData`, `HealingSpellData`, and `HealingSpell`.
+- Unity CLI status reported its Editor as unreachable. YAML references were updated by GUID and fileID. Compilation and Play Mode checks were not available in this session.

@@ -259,35 +259,6 @@ MonoBehaviour:
   cardPlayClip: {fileID: 8300000, guid: 28d67c5566cf52b4fa035705537747e2, type: 3}
   errorClip: {fileID: 8300000, guid: ee9a0ab4d758e274b9e86c0bc8e3caab, type: 3}
   queueCardClip: {fileID: 8300000, guid: a21433ef40a207a4facacb73b1f8b897, type: 3}
-  knightAttacks:
-  - {fileID: 8300000, guid: b7912315b4b3fd64797e42ca6005ff1b, type: 3}
-  - {fileID: 8300000, guid: 043ab51ef9a2be246887ccb49b699fad, type: 3}
-  - {fileID: 8300000, guid: 079cb421df3984b41b3f3b7089bc1f4f, type: 3}
-  wizardAttacks:
-  - {fileID: 8300000, guid: 055b1faf6861fcb4dab5a85b3f5c41bc, type: 3}
-  - {fileID: 8300000, guid: 858bffebadc11f640abcc14a8a8a8e31, type: 3}
-  - {fileID: 8300000, guid: 079cb421df3984b41b3f3b7089bc1f4f, type: 3}
-  golemAttacks:
-  - {fileID: 8300000, guid: ac5fc27098399dd458344fc0a755cbee, type: 3}
-  - {fileID: 8300000, guid: b2e417bc35f6f4247991402c305540ca, type: 3}
-  - {fileID: 8300000, guid: b088e925c75298f45824db8b92809416, type: 3}
-  dragonAttacks:
-  - {fileID: 8300000, guid: 01766031bf6bc714795cb87f6a60284d, type: 3}
-  - {fileID: 8300000, guid: 27bfe6b382aadb34a8d95cdd0ee4bddb, type: 3}
-  - {fileID: 8300000, guid: 89ebcb5dbff4d4642b9defae5097ed93, type: 3}
-  batAttacks:
-  - {fileID: 8300000, guid: 9e215c928b9f7cc47acf8a14189d8fe5, type: 3}
-  - {fileID: 8300000, guid: 8d6052963dfaed146a936b6d8aeaecaf, type: 3}
-  - {fileID: 8300000, guid: 043ab51ef9a2be246887ccb49b699fad, type: 3}
-  ballistaShots:
-  - {fileID: 8300000, guid: cfbee07f4beb8a647891c8ce42c29c1c, type: 3}
-  arrowHits:
-  - {fileID: 8300000, guid: 89ebcb5dbff4d4642b9defae5097ed93, type: 3}
-  - {fileID: 8300000, guid: a4a2aedad600efb4eb9ac2cab9a96462, type: 3}
-  cannonShots:
-  - {fileID: 8300000, guid: 65941ec44cfb9d848a82c5ea920c0e42, type: 3}
-  cannonExplosions:
-  - {fileID: 8300000, guid: 111127929932c9642995255f2c840fce, type: 3}
   healClip: {fileID: 8300000, guid: 896d5c6eb3ac2ed4489c74ef9741ecc5, type: 3}
   unitDeathClip: {fileID: 8300000, guid: 7c93b904f0a59d444b014c18f90406c7, type: 3}
   smallTowerDeathClip: {fileID: 8300000, guid: 04027c7071680984ebe6833a106a5d0e, type: 3}
@@ -1534,17 +1505,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 9
-  interval: 1
-  power: 100
+  data: {fileID: 11400000, guid: d474ab3e804e4ca0be1005ea2e063d91, type: 2}
   arenaOrigin: {fileID: 178165224}
   halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
   turret: {fileID: 1564036951}
   muzzle: {fileID: 696106419}
-  projectilePrefab: {fileID: 7324863163001290836, guid: 60b3b8c8c7e86634bb7dfb68f7e72a8b, type: 3}
-  turretTurnSpeed: 180
 --- !u!114 &584727749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1686,7 +1651,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f0b27c52e40f24bb4599509e4c6a18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.ArenaBounds
-  fieldCollider: {fileID: 611055341}
+  field: {fileID: 611055341}
   horizontalTrimPerSide: 2
 --- !u!1 &618856208
 GameObject:
@@ -2029,17 +1994,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
-  interval: 1
-  power: 75
+  data: {fileID: 11400000, guid: 55801cbd269b45f6801989c1df05b7c2, type: 2}
   arenaOrigin: {fileID: 178165224}
   halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
   turret: {fileID: 2029628668}
   muzzle: {fileID: 1034627489}
-  projectilePrefab: {fileID: 751058842237342590, guid: af5e7265aedb9854188f638c28882605, type: 3}
-  turretTurnSpeed: 180
 --- !u!114 &655765366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2230,17 +2189,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
-  interval: 1
-  power: 75
+  data: {fileID: 11400000, guid: 55801cbd269b45f6801989c1df05b7c2, type: 2}
   arenaOrigin: {fileID: 178165224}
   halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
   turret: {fileID: 1512583850}
   muzzle: {fileID: 810669649}
-  projectilePrefab: {fileID: 751058842237342590, guid: af5e7265aedb9854188f638c28882605, type: 3}
-  turretTurnSpeed: 180
 --- !u!114 &664203441
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3579,17 +3532,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
-  interval: 1
-  power: 75
+  data: {fileID: 11400000, guid: 55801cbd269b45f6801989c1df05b7c2, type: 2}
   arenaOrigin: {fileID: 178165224}
   halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
   turret: {fileID: 1817435526}
   muzzle: {fileID: 1592617135}
-  projectilePrefab: {fileID: 751058842237342590, guid: af5e7265aedb9854188f638c28882605, type: 3}
-  turretTurnSpeed: 180
 --- !u!114 &1276513326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4209,17 +4156,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 9
-  interval: 1
-  power: 100
+  data: {fileID: 11400000, guid: d474ab3e804e4ca0be1005ea2e063d91, type: 2}
   arenaOrigin: {fileID: 178165224}
   halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
   turret: {fileID: 382692476}
   muzzle: {fileID: 1626072646}
-  projectilePrefab: {fileID: 7324863163001290836, guid: 60b3b8c8c7e86634bb7dfb68f7e72a8b, type: 3}
-  turretTurnSpeed: 180
 --- !u!114 &1525497764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4460,17 +4401,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543c2e6471af4e75be93a6f41ddf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerRangeEffect
-  range: 8
-  interval: 1
-  power: 75
+  data: {fileID: 11400000, guid: 55801cbd269b45f6801989c1df05b7c2, type: 2}
   arenaOrigin: {fileID: 178165224}
   halfBoundaryZ: 0
-  effectOrigin: {fileID: 0}
-  interactionSound: {fileID: 0}
   turret: {fileID: 489624520}
   muzzle: {fileID: 91471216}
-  projectilePrefab: {fileID: 751058842237342590, guid: af5e7265aedb9854188f638c28882605, type: 3}
-  turretTurnSpeed: 180
 --- !u!114 &1544926390
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5115,6 +5050,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.GameManager
   duration: 240
+  playerFortress: {fileID: 1525497762}
+  computerFortress: {fileID: 584727747}
   playerStructures:
   - {fileID: 1525497762}
   - {fileID: 1276513324}

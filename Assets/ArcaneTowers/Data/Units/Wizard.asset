@@ -23,3 +23,9 @@ MonoBehaviour:
   attackInterval: 0.8
   detectionRadius: 7
   spawnClearance: 0.1
+  attackSounds:
+  - {fileID: 8300000, guid: 055b1faf6861fcb4dab5a85b3f5c41bc, type: 3}
+  - {fileID: 8300000, guid: 858bffebadc11f640abcc14a8a8a8e31, type: 3}
+  - {fileID: 8300000, guid: 079cb421df3984b41b3f3b7089bc1f4f, type: 3}
+  useAttackBeam: 1
+  hitVfx: {fileID: 0}

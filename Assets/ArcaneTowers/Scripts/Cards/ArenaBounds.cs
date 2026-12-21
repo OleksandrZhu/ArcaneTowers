@@ -1,11 +1,12 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ArcaneTowers
 {
     [DisallowMultipleComponent]
     public sealed class ArenaBounds : MonoBehaviour
     {
-        [SerializeField] private Collider fieldCollider;
+        [SerializeField, FormerlySerializedAs("fieldCollider")] private Collider field;
         [SerializeField, Min(0)] private float horizontalTrimPerSide = 2f;
 
         public float HorizontalTrimPerSide => horizontalTrimPerSide;
@@ -13,15 +14,9 @@ namespace ArcaneTowers
 
         public Bounds GetPlayableWorldBounds()
         {
-            if (fieldCollider == null)
-            {
-                var field = GameObject.Find("Field");
-                if (field != null) fieldCollider = field.GetComponent<Collider>();
-            }
+            if (field == null) return new Bounds(transform.position, Vector3.zero);
 
-            if (fieldCollider == null) return new Bounds(transform.position, Vector3.zero);
-
-            Bounds bounds = fieldCollider.bounds;
+            Bounds bounds = field.bounds;
             float trim = Mathf.Min(horizontalTrimPerSide, bounds.extents.x);
             bounds.SetMinMax(
                 new Vector3(bounds.min.x + trim, bounds.min.y, bounds.min.z),

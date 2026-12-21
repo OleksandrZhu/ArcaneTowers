@@ -8,9 +8,9 @@ namespace ArcaneTowers
         [Min(1)] public int amount = 250;
         [Min(1)] public float radius = 4f;
 
-        public override void Cast(Vector3 position, bool computer)
+        public override void Cast(Vector3 position, ArenaSide side)
         {
-            HealingSpell.Apply(position, radius, amount, computer);
+            HealingSpell.Apply(position, radius, amount, side);
         }
     }
 }

@@ -58,12 +58,6 @@ namespace ArcaneTowers
                 if (computerMaterial == null) computerMaterial = CreateMaterial(shader, computerZoneColor, computerTintOpacity);
             }
 
-            if (arenaBounds == null)
-            {
-                GameObject fieldObject = GameObject.Find("Field");
-                if (fieldObject != null)
-                    arenaBounds = fieldObject.GetComponent<ArenaBounds>();
-            }
             if (arenaBounds == null) return;
             Bounds field = arenaBounds.GetPlayableWorldBounds();
             if (spell)

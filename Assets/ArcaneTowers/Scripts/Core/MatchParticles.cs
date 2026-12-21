@@ -30,7 +30,15 @@ namespace ArcaneTowers
         private void Attack(Health attacker, Health target)
         {
             var unit = attacker != null ? attacker.GetComponent<Unit>() : null;
-            if (unit != null && unit.SuppressAttackEffects) return;
+            if (unit != null && unit.Data != null)
+            {
+                if (!unit.Data.useAttackBeam) return;
+                if (unit.Data.hitVfx != null)
+                {
+                    Instantiate(unit.Data.hitVfx, target.transform.position + Vector3.up, Quaternion.identity);
+                    return;
+                }
+            }
             if (target != null) Emit(target.transform.position + Vector3.up, false);
         }
 

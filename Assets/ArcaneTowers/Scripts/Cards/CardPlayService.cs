@@ -41,9 +41,9 @@ namespace ArcaneTowers
 
             if (!cards.Energy.TrySpend(card.cost)) return PlayResult.NotEnoughEnergy;
             if (spell)
-                card.spell.Cast(worldPos, side == ArenaSide.B);
+                card.spell.Cast(worldPos, side);
             else
-                UnitFactory.Spawn(card.unit, zone.UnitPosition(side, worldPos), zone, side == ArenaSide.B);
+                UnitFactory.Spawn(card.unit, zone.UnitPosition(side, worldPos), zone, side);
             cards.Rotate(slot);
             CardPlayed?.Invoke(side, card);
             return PlayResult.Ok;

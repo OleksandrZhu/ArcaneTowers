@@ -21,7 +21,7 @@ namespace ArcaneTowers
                 return;
             }
             var unit = attacker.GetComponent<Unit>();
-            if (unit != null && unit.SuppressAttackEffects) return;
+            if (unit == null || unit.Data == null || !unit.Data.useAttackBeam) return;
             Vector3 start = attacker.transform.position + Vector3.up;
             MatchEffect.Beam(start, target.InteractionPoint(start), new Color(.35f, .85f, 1f));
         }

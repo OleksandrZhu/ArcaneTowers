@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d7b8a91e2c346108cf0ae5d930f42a1, type: 3}
+  m_Name: BallistaTower
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.TowerData
+  range: 9
+  interval: 1
+  damage: 100
+  projectilePrefab: {fileID: 7324863163001290836, guid: 60b3b8c8c7e86634bb7dfb68f7e72a8b, type: 3}
+  shotSfx:
+  - {fileID: 8300000, guid: cfbee07f4beb8a647891c8ce42c29c1c, type: 3}
+  hitSfx:
+  - {fileID: 8300000, guid: 89ebcb5dbff4d4642b9defae5097ed93, type: 3}
+  - {fileID: 8300000, guid: a4a2aedad600efb4eb9ac2cab9a96462, type: 3}
+  turretTurnSpeed: 180

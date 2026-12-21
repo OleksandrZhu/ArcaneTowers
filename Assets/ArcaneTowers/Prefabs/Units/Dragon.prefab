@@ -403,6 +403,7 @@ MonoBehaviour:
   attackScale: 0.08
   attackDuration: 0.18
   attackLunge: 0.12
+  body: {fileID: 3446790064149598623}
 --- !u!1 &5427275389935274915
 GameObject:
   m_ObjectHideFlags: 0

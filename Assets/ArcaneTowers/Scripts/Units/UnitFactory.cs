@@ -4,7 +4,7 @@ namespace ArcaneTowers
 {
     public static class UnitFactory
     {
-        public static void Spawn(UnitData data, Vector3 position, PlacementZone zone, bool computer = false)
+        public static void Spawn(UnitData data, Vector3 position, PlacementZone zone, ArenaSide side)
         {
             if (data.isFlying) position += Vector3.up * 1.5f;
             var unit = Object.Instantiate(data.prefab, position, Quaternion.identity);
@@ -13,7 +13,7 @@ namespace ArcaneTowers
             var component = GetRequiredComponent<Unit>(unit, data);
             component.Initialize(data);
             var health = unit.GetComponent<Health>();
-            health.SetSide(computer ? ArenaSide.B : ArenaSide.A);
+            health.SetSide(side);
             health.SetMaxHp(data.maxHp);
             GetRequiredComponent<UnitVisual>(unit, data);
             var movement = unit.GetComponent<UnitMovement>();

@@ -10,6 +10,8 @@ namespace ArcaneTowers
     public class GameManager : MonoBehaviour
     {
         [SerializeField, Min(1)] private float duration = 240f;
+        [SerializeField] private Health playerFortress;
+        [SerializeField] private Health computerFortress;
         [SerializeField] private Health[] playerStructures;
         [SerializeField] private Health[] computerStructures;
         public float TimeRemaining { get; private set; }
@@ -19,8 +21,7 @@ namespace ArcaneTowers
 
         public bool IsFortress(Health health) =>
             health != null &&
-            ((playerStructures != null && playerStructures.Length > 0 && playerStructures[0] == health) ||
-             (computerStructures != null && computerStructures.Length > 0 && computerStructures[0] == health));
+            health == playerFortress || health == computerFortress;
 
         private void Start()
         {
@@ -36,8 +37,8 @@ namespace ArcaneTowers
         {
             if (State != MatchState.Playing) return;
             TimeRemaining = Mathf.Max(0, TimeRemaining - Time.deltaTime);
-            bool playerLost = playerStructures.Length > 0 && playerStructures[0] != null && playerStructures[0].CurrentHp <= 0;
-            bool computerLost = computerStructures.Length > 0 && computerStructures[0] != null && computerStructures[0].CurrentHp <= 0;
+            bool playerLost = playerFortress != null && playerFortress.CurrentHp <= 0;
+            bool computerLost = computerFortress != null && computerFortress.CurrentHp <= 0;
             if (playerLost || computerLost)
                 Finish(playerLost && computerLost ? MatchResult.Draw : playerLost ? MatchResult.Defeat : MatchResult.Victory);
             else if (TimeRemaining <= 0)

@@ -9,10 +9,9 @@ namespace ArcaneTowers
             return side != ArenaSide.None && health.Side == side;
         }
 
-        public static void Apply(Vector3 center, float radius, int amount, bool computer)
+        public static void Apply(Vector3 center, float radius, int amount, ArenaSide side)
         {
             MatchEffect.Ring(center, new Color(.35f, 1f, .65f), radius, "Restore");
-            ArenaSide side = computer ? ArenaSide.B : ArenaSide.A;
             foreach (var health in Health.Active)
             {
                 if (!IsFriendly(health, side) || health.CurrentHp <= 0) continue;

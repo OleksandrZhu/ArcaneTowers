@@ -10,7 +10,7 @@ namespace ArcaneTowers
         [SerializeField] private float attackScale = .08f;
         [SerializeField] private float attackDuration = .18f;
         [SerializeField, Min(0f)] private float attackLunge = .12f;
-        private Transform body;
+        [SerializeField] private Transform body;
         private Animator animator;
         private Vector3 rest, scale, previous, lastDirection = Vector3.forward;
         private Quaternion rotation;
@@ -25,7 +25,6 @@ namespace ArcaneTowers
 
         private void Start()
         {
-            body = transform.Find("Body");
             if (body == null) return;
             rest = body.localPosition;
             rotation = body.localRotation;

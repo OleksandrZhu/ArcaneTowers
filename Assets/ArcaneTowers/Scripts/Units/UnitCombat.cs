@@ -5,11 +5,6 @@ namespace ArcaneTowers
     [RequireComponent(typeof(Health), typeof(UnitMovement))]
     public class UnitCombat : MonoBehaviour
     {
-        [SerializeField] private TargetMask targets;
-        [SerializeField, Min(.1f)] private float detectionRadius;
-        [SerializeField, Min(.1f)] private float attackRange;
-        [SerializeField, Min(.1f)] private float attackInterval;
-        [SerializeField, Min(1)] private int damage;
         [SerializeField, Min(1f)] private float aggroLeashMultiplier = 1.2f;
         [SerializeField, Range(0.5f, 0.99f)] private float approachRangeMultiplier = 0.9f;
         private Health health;
@@ -17,6 +12,7 @@ namespace ArcaneTowers
         private Health pursuedTarget;
         private float nextAttack;
         private bool pursuingUnit;
+        private UnitData data;
 
         private void Awake()
         {
@@ -26,17 +22,14 @@ namespace ArcaneTowers
 
         public void Initialize(UnitData data)
         {
-            targets = data.targets | TargetMask.Buildings;
-            detectionRadius = data.detectionRadius;
-            attackRange = data.attackRange;
-            attackInterval = data.attackInterval;
-            damage = data.attackDamage;
+            this.data = data;
         }
 
         private void Update()
         {
             if (health == null || health.CurrentHp <= 0 || Time.deltaTime <= 0) return;
-            float aggroRange = Mathf.Max(detectionRadius, attackRange);
+            if (data == null) return;
+            float aggroRange = Mathf.Max(data.detectionRadius, data.attackRange);
             if (pursuingUnit && (pursuedTarget == null ||
                 !CanKeepTarget(pursuedTarget, aggroRange * aggroLeashMultiplier)))
             {
@@ -47,8 +40,8 @@ namespace ArcaneTowers
             Health target = pursuedTarget;
             if (target == null)
                 target = TargetFinder.FindClosest(health, transform.position, aggroRange,
-                    targets & (TargetMask.GroundUnits | TargetMask.AirUnits), CanTargetAcrossRiver);
-            if ((targets & TargetMask.Buildings) != TargetMask.None && movement.Route != null)
+                    data.targets & (TargetMask.GroundUnits | TargetMask.AirUnits), CanTargetAcrossRiver);
+            if ((data.targets & TargetMask.Buildings) != TargetMask.None && movement.Route != null)
             {
                 Health building = movement.Route.GetEnemyTower(health.Side);
                 if (building == null || building.CurrentHp <= 0)
@@ -70,22 +63,22 @@ namespace ArcaneTowers
                     movement.Face(point);
                     if (Time.time >= nextAttack)
                     {
-                        nextAttack = Time.time + attackInterval;
-                        Combat.Attack(health, target, damage);
+                        nextAttack = Time.time + data.attackInterval;
+                        Combat.Attack(health, target, data.attackDamage);
                     }
                     return;
                 }
 
                 if (pursuingUnit)
                 {
-                    movement.MoveTo(point, attackRange * approachRangeMultiplier);
+                    movement.MoveTo(point, data.attackRange * approachRangeMultiplier);
                     return;
                 }
 
                 Health tower = movement.Route != null ? movement.Route.GetEnemyTower(health.Side) : null;
                 if (target != tower || tower == null || tower.CurrentHp <= 0)
                 {
-                    movement.MoveTo(point, attackRange * approachRangeMultiplier);
+                    movement.MoveTo(point, data.attackRange * approachRangeMultiplier);
                     return;
                 }
             }
@@ -93,7 +86,7 @@ namespace ArcaneTowers
             Health routeTower = movement.Route != null ? movement.Route.GetEnemyTower(health.Side) : null;
             if (movement.FollowRoute(routeTower != null && routeTower.CurrentHp > 0 ? routeTower : null, health.Side)) return;
             if (target != null)
-                movement.MoveTo(target.InteractionPoint(transform.position), attackRange * approachRangeMultiplier);
+                movement.MoveTo(target.InteractionPoint(transform.position), data.attackRange * approachRangeMultiplier);
         }
 
         private bool CanTargetAcrossRiver(Health target)
@@ -114,7 +107,7 @@ namespace ArcaneTowers
         {
             Vector3 direction = target.InteractionPoint(transform.position) - transform.position;
             direction.y = 0;
-            return direction.sqrMagnitude <= attackRange * attackRange;
+            return direction.sqrMagnitude <= data.attackRange * data.attackRange;
         }
     }
 }
