@@ -18,6 +18,7 @@ namespace ArcaneTowers.Editor
             public string prefab;
             public string model;
             [Min(.1f)] public float size = 1.6f;
+            [Min(.1f)] public float markerScale = 1f;
             public float yaw;
             [Range(0, 1)] public float brighten;
             public bool flying;
@@ -32,7 +33,7 @@ namespace ArcaneTowers.Editor
             new ModelSettings { prefab = "Wizard", model = "Wizard", equipmentName = "Staff" },
             new ModelSettings { prefab = "Bat", model = "Bat", size = 1.5f, brighten = .4f, flying = true },
             new ModelSettings { prefab = "Dragon", model = "Dragon", size = 1.8f, brighten = .4f, flying = true },
-            new ModelSettings { prefab = "Golem", model = "Slime", size = 1.3f }
+            new ModelSettings { prefab = "Golem", model = "Slime", size = 1.95f, markerScale = 1.5f }
         };
         [SerializeField, Range(.25f, .35f)] private float strength = .3f;
         [SerializeField, Min(.1f)] private float ringRadius = .65f;
@@ -132,6 +133,7 @@ namespace ArcaneTowers.Editor
                     var marker = new GameObject("TeamMarker", typeof(MeshFilter), typeof(MeshRenderer));
                     marker.transform.SetParent(root.transform, false);
                     marker.transform.localPosition = Vector3.up * (ringHeight - (unit.flying ? flightHeight : 0));
+                    marker.transform.localScale = new Vector3(unit.markerScale, 1, unit.markerScale);
                     marker.GetComponent<MeshFilter>().sharedMesh = markerMesh;
                     var markerRenderer = marker.GetComponent<MeshRenderer>();
                     markerRenderer.sharedMaterial = markerMaterial;

@@ -278,3 +278,9 @@
 - To apply clip import settings, controllers, and prefab updates, exit Play Mode and run `Arcane Towers > Set Up Unit Visuals > Apply to Unit Prefabs`.
 - `AttackEffectListener` and `MatchParticles` skip attack effects for Knight, Golem, and Dragon. `Unit` exposes this visual policy in one place.
 - Changed classes: `UnitVisual`, `UnitVisualSetup`, `AttackEffectListener`, `MatchParticles`, and `Unit`.
+
+## Golem size and health bar placement
+
+- `UnitVisualSetup` sets the Golem's normalized visual height to 1.95 (1.5 times the previous 1.3 target) and scales its team ring by 1.5. Reapplying the setup uses these fixed targets and does not accumulate scale.
+- `HealthIndicators` places bars above the combined renderer bounds, with collider bounds as fallback, and applies configurable vertical clearance and a small horizontal offset toward the main camera.
+- Changed classes: `UnitVisualSetup` and `HealthIndicators`.

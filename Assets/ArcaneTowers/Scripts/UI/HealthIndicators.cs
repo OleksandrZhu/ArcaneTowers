@@ -12,6 +12,7 @@ namespace ArcaneTowers
         [SerializeField] private Color backgroundColor = new Color(.06f, .07f, .09f, .95f);
         [SerializeField] private Vector2 barSize = new Vector2(120, 14);
         [SerializeField, Min(0)] private float heightOffset = .3f;
+        [SerializeField, Min(0)] private float cameraForwardOffset = .12f;
         [SerializeField, Min(.001f)] private float worldScale = .01f;
         private Canvas barCanvas;
         private RectTransform fillRect;
@@ -35,10 +36,24 @@ namespace ArcaneTowers
             var root = new GameObject("HealthBar", typeof(RectTransform), typeof(Canvas), typeof(Image));
             var rect = (RectTransform)root.transform;
             rect.SetParent(health.transform, false);
-            if (health.TryGetColliderBounds(out Bounds bounds))
-                rect.position = new Vector3(bounds.center.x, bounds.max.y + heightOffset, bounds.center.z);
-            else
-                rect.position = health.transform.position + Vector3.up * heightOffset;
+            Vector3 anchor = health.transform.position;
+            if (TryGetVisualBounds(out Bounds bounds))
+                anchor = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
+            else if (health.TryGetColliderBounds(out bounds))
+                anchor = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
+
+            Vector3 cameraOffset = Vector3.zero;
+            Camera camera = Camera.main;
+            if (camera != null && cameraForwardOffset > 0)
+            {
+                cameraOffset = camera.transform.position - anchor;
+                cameraOffset.y = 0;
+                if (cameraOffset.sqrMagnitude > Mathf.Epsilon)
+                    cameraOffset = cameraOffset.normalized * cameraForwardOffset;
+                else
+                    cameraOffset = Vector3.zero;
+            }
+            rect.position = anchor + Vector3.up * heightOffset + cameraOffset;
             rect.localScale = Vector3.one * worldScale;
             rect.sizeDelta = barSize;
             var canvas = root.GetComponent<Canvas>();
@@ -55,6 +70,21 @@ namespace ArcaneTowers
             childRect.offsetMin = childRect.offsetMax = Vector2.zero;
             fill = child.GetComponent<Image>();
             fill.raycastTarget = false;
+        }
+
+        private bool TryGetVisualBounds(out Bounds bounds)
+        {
+            bounds = default;
+            Renderer[] renderers = health.GetComponentsInChildren<Renderer>(true);
+            bool found = false;
+            foreach (Renderer renderer in renderers)
+            {
+                if (renderer == null || !renderer.enabled) continue;
+                if (!found) bounds = renderer.bounds;
+                else bounds.Encapsulate(renderer.bounds);
+                found = true;
+            }
+            return found;
         }
 
         private void UpdateBar(Health value)
