@@ -85,6 +85,12 @@ namespace ArcaneTowers.Editor
                 models[unit.prefab] = model;
             }
 
+            foreach (var unit in units)
+                ConfigureLoopingClips(Root + "/Art/Models/Characters/" + unit.model + ".fbx");
+            foreach (var unit in units)
+                models[unit.prefab] = AssetDatabase.LoadAssetAtPath<GameObject>(
+                    Root + "/Art/Models/Characters/" + unit.model + ".fbx");
+
             if (!AssetDatabase.IsValidFolder(Output)) AssetDatabase.CreateFolder(Root + "/Art", "UnitVisuals");
             Material markerMaterial = GetMarkerMaterial();
             Mesh markerMesh = GetMarkerMesh();
@@ -244,14 +250,17 @@ namespace ArcaneTowers.Editor
             var idleState = machine.AddState("Idle");
             idleState.motion = idle;
             machine.defaultState = idleState;
-            var walkState = machine.AddState("Walk");
-            walkState.motion = walk != null ? walk : idle;
-            var start = idleState.AddTransition(walkState);
-            start.hasExitTime = false;
-            start.AddCondition(AnimatorConditionMode.Greater, .1f, "Speed");
-            var stop = walkState.AddTransition(idleState);
-            stop.hasExitTime = false;
-            stop.AddCondition(AnimatorConditionMode.Less, .1f, "Speed");
+            if (walk != null)
+            {
+                var walkState = machine.AddState("Walk");
+                walkState.motion = walk;
+                var start = idleState.AddTransition(walkState);
+                start.hasExitTime = false;
+                start.AddCondition(AnimatorConditionMode.Greater, .1f, "Speed");
+                var stop = walkState.AddTransition(idleState);
+                stop.hasExitTime = false;
+                stop.AddCondition(AnimatorConditionMode.Less, .1f, "Speed");
+            }
             if (attack != null)
             {
                 var attackState = machine.AddState("Attack");
@@ -283,6 +292,42 @@ namespace ArcaneTowers.Editor
             foreach (var clip in clips)
                 if (clip.name.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0) return clip;
             return null;
+        }
+
+        private static void ConfigureLoopingClips(string path)
+        {
+            var importer = AssetImporter.GetAtPath(path) as ModelImporter;
+            if (importer == null || !importer.importAnimation) return;
+            ModelImporterClipAnimation[] clips = importer.clipAnimations;
+            if (clips.Length == 0) clips = importer.defaultClipAnimations;
+            bool changed = false;
+            bool foundLoopClip = false;
+            foreach (var clip in clips)
+            {
+                string clipName = clip.name;
+                bool shouldLoop = ContainsAny(clipName, "idle", "walk", "run", "fly", "flight", "move");
+                foundLoopClip |= shouldLoop;
+                if (shouldLoop && !clip.loopTime)
+                {
+                    clip.loopTime = true;
+                    changed = true;
+                }
+            }
+            if (!foundLoopClip && clips.Length > 0 && !clips[0].loopTime)
+            {
+                clips[0].loopTime = true;
+                changed = true;
+            }
+            if (!changed) return;
+            importer.clipAnimations = clips;
+            importer.SaveAndReimport();
+        }
+
+        private static bool ContainsAny(string value, params string[] terms)
+        {
+            foreach (string term in terms)
+                if (value.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return false;
         }
 
         private static Material GetMarkerMaterial()

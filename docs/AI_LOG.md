@@ -270,3 +270,11 @@
 - `CardPlacementSetup` assigns the shared bounds component to card placement and both placement zones through the Editor. Run `Arcane Towers > Set Up Card Placement` to update the Arena scene.
 - `CardPlacementSetup` now searches nested and inactive scene objects for `Field`, then accepts a collider on Field or any child.
 - Changed classes: `ArenaBounds`, `CardPlacement`, `PlacementZone`, `ArenaSurfaceSetup`, and `CardPlacementSetup`.
+
+## Unit movement and attack visuals
+
+- `UnitVisual` keeps flying units in the `Walk` animation while they travel and uses procedural steps when a ground unit has no `Walk` state. Attacks add a short visual lunge.
+- `UnitVisualSetup` enables looping on imported idle and movement clips, creates a `Walk` state only when the model has a movement clip, and assigns the existing model controllers through the Editor.
+- To apply clip import settings, controllers, and prefab updates, exit Play Mode and run `Arcane Towers > Set Up Unit Visuals > Apply to Unit Prefabs`.
+- `AttackEffectListener` and `MatchParticles` skip attack effects for Knight, Golem, and Dragon. `Unit` exposes this visual policy in one place.
+- Changed classes: `UnitVisual`, `UnitVisualSetup`, `AttackEffectListener`, `MatchParticles`, and `Unit`.

@@ -29,6 +29,8 @@ namespace ArcaneTowers
 
         private void Attack(Health attacker, Health target)
         {
+            var unit = attacker != null ? attacker.GetComponent<Unit>() : null;
+            if (unit != null && unit.SuppressAttackEffects) return;
             if (target != null) Emit(target.transform.position + Vector3.up, false);
         }
 
