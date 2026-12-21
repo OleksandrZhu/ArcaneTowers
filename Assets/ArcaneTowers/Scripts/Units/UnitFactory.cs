@@ -10,22 +10,29 @@ namespace ArcaneTowers
             var unit = Object.Instantiate(data.prefab, position, Quaternion.identity);
             UnitCollisionLayers.Assign(unit, UnitCollisionLayers.GetLayer(data.isFlying));
             unit.name = data.displayName;
-            var component = unit.GetComponent<Unit>();
-            if (component == null) component = unit.AddComponent<Unit>();
+            var component = GetRequiredComponent<Unit>(unit, data);
             component.Initialize(data);
             var health = unit.GetComponent<Health>();
             health.SetSide(computer ? ArenaSide.B : ArenaSide.A);
             health.SetMaxHp(data.maxHp);
-            if (unit.GetComponent<UnitVisual>() == null) unit.AddComponent<UnitVisual>();
+            GetRequiredComponent<UnitVisual>(unit, data);
             var movement = unit.GetComponent<UnitMovement>();
             movement.SetSpeed(data.speed);
-            var combat = unit.GetComponent<UnitCombat>();
-            if (combat == null) combat = unit.AddComponent<UnitCombat>();
+            var combat = GetRequiredComponent<UnitCombat>(unit, data);
             combat.Initialize(data);
             if (health.TryGetColliderBounds(out Bounds bounds))
                 unit.transform.position = FindSpawnPosition(data, position, zone, health, bounds);
             movement.SetArena(zone);
             movement.SetRoute(zone.Route, health.Side);
+        }
+
+        private static T GetRequiredComponent<T>(GameObject unit, UnitData data) where T : Component
+        {
+            T component = unit.GetComponent<T>();
+            if (component == null)
+                throw new System.InvalidOperationException(
+                    $"Unit prefab '{data.displayName}' is missing required component {typeof(T).Name}.");
+            return component;
         }
 
         private static Vector3 FindSpawnPosition(UnitData data, Vector3 origin, PlacementZone zone,

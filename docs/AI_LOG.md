@@ -308,7 +308,7 @@
 ## Unreferenced asset cleanup
 
 - Removed unreferenced `FieldAlt.mat`, `tile.fbx`, `tile-dirt.fbx`, `tile-hill.fbx`, `sprite_0006.mat`, `footstep_snow_003.ogg`, `QueueBell.wav`, and `Resources/Audio/Break.wav`, `PlayCard.wav`, and `Select.wav`, together with their `.meta` files. `QueueBell.wav` was not assigned by GUID; `PlaceholderAudioGenerator` can regenerate it.
-- Kept `Warrior_Sword_Texture.png`, `Wizard_Staff_Texture.png`, `Resources/Audio/Restore.wav`, `ArenaBank.mat`, `BridgeWood.mat`, and `RiverWater.mat`.
+- Kept `Warrior_Sword_Texture.png`, `Wizard_Staff_Texture.png`, and `Resources/Audio/Restore.wav`.
 - Changed classes: none.
 
 ## Runtime setup cleanup
@@ -316,7 +316,6 @@
 - Confirmed `GroundUnits` and `AirUnits` are already defined at TagManager indices 8 and 9, and the Physics matrix already ignores Ground/Ground, Ground/Air, and Air/Air collisions. `GameManager` now checks this configuration once at match startup; unit spawning no longer reconfigures the matrix or shows the setup-menu exception.
 - Removed `leftRoute`/`rightRoute` and their accessors from `CardPlacement` and `AIController`, and removed `ArenaBounds.Configure` and `PlacementZone.ConfigureArenaBounds`. Their only callers were Editor setup scripts.
 - Deleted every script and `.meta` file under `Assets/ArcaneTowers/Editor`. Runtime scripts contain no UnityEditor or `ArcaneTowers.Editor` references.
-- Searched for references to `ArenaBank.mat`, `BridgeWood.mat`, and `RiverWater.mat` after deleting Editor scripts. No name or GUID references remain; all three material assets are retained pending confirmation.
-- The five unit prefabs still need `Unit`, `UnitVisual`, and `UnitCombat` added at their roots. A temporary Editor script was prepared but Unity batch mode exited with code 1 without producing a log, and Unity CLI does not detect this Editor as installed. `UnitFactory` retains its existing component fallback so this incomplete prefab step does not break spawning. No prefab or attached weapon data was changed.
+- After Editor script removal, no name or GUID references to `ArenaBank.mat`, `BridgeWood.mat`, or `RiverWater.mat` remained. Removed all three material assets and their `.meta` files.
+- `UnitFactory` now requires `Unit`, `UnitVisual`, and `UnitCombat` on each prefab and throws a descriptive exception if one is missing. The five prefabs were updated by the user; Knight and Wizard weapon attachments remain in place. The user reports a clean Console and a working Play Mode match.
 - Changed classes: `GameManager`, `UnitCollisionLayers`, `UnitFactory`, `CardPlacement`, `AIController`, `ArenaBounds`, and `PlacementZone`.
-- Compilation and Play Mode were not run because Unity Editor could not be launched in this environment.
