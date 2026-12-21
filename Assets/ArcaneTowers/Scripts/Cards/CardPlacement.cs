@@ -31,7 +31,7 @@ namespace ArcaneTowers
             if (hud == null || service == null) return;
             if ((Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame) ||
                 (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))
-                hud.ClearSelection();
+                hud.ClearSelection(true);
 
             int slot = hud.SelectedSlot;
             CardData card = hud.Cards != null ? hud.Cards.GetCard(slot) : null;

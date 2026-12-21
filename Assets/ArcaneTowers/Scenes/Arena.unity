@@ -183,6 +183,7 @@ GameObject:
   m_Component:
   - component: {fileID: 12652723}
   - component: {fileID: 12652722}
+  - component: {fileID: 12652724}
   m_Layer: 0
   m_Name: MatchHud
   m_TagString: Untagged
@@ -241,6 +242,74 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &12652724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 12652721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb29c843c66b78344a5a7d73e3e422ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.MatchAudio
+  selectClip: {fileID: 8300000, guid: c2da6433b72df6f45abc31e37fb7f6eb, type: 3}
+  cancelClip: {fileID: 8300000, guid: 28d67c5566cf52b4fa035705537747e2, type: 3}
+  cardPlayClip: {fileID: 8300000, guid: 28d67c5566cf52b4fa035705537747e2, type: 3}
+  errorClip: {fileID: 8300000, guid: ee9a0ab4d758e274b9e86c0bc8e3caab, type: 3}
+  queueCardClip: {fileID: 8300000, guid: a21433ef40a207a4facacb73b1f8b897, type: 3}
+  knightAttacks:
+  - {fileID: 8300000, guid: b7912315b4b3fd64797e42ca6005ff1b, type: 3}
+  - {fileID: 8300000, guid: 043ab51ef9a2be246887ccb49b699fad, type: 3}
+  - {fileID: 8300000, guid: 079cb421df3984b41b3f3b7089bc1f4f, type: 3}
+  wizardAttacks:
+  - {fileID: 8300000, guid: 055b1faf6861fcb4dab5a85b3f5c41bc, type: 3}
+  - {fileID: 8300000, guid: 858bffebadc11f640abcc14a8a8a8e31, type: 3}
+  - {fileID: 8300000, guid: 079cb421df3984b41b3f3b7089bc1f4f, type: 3}
+  golemAttacks:
+  - {fileID: 8300000, guid: ac5fc27098399dd458344fc0a755cbee, type: 3}
+  - {fileID: 8300000, guid: b2e417bc35f6f4247991402c305540ca, type: 3}
+  - {fileID: 8300000, guid: b088e925c75298f45824db8b92809416, type: 3}
+  dragonAttacks:
+  - {fileID: 8300000, guid: 01766031bf6bc714795cb87f6a60284d, type: 3}
+  - {fileID: 8300000, guid: 27bfe6b382aadb34a8d95cdd0ee4bddb, type: 3}
+  - {fileID: 8300000, guid: 89ebcb5dbff4d4642b9defae5097ed93, type: 3}
+  batAttacks:
+  - {fileID: 8300000, guid: 9e215c928b9f7cc47acf8a14189d8fe5, type: 3}
+  - {fileID: 8300000, guid: 8d6052963dfaed146a936b6d8aeaecaf, type: 3}
+  - {fileID: 8300000, guid: 043ab51ef9a2be246887ccb49b699fad, type: 3}
+  ballistaShots:
+  - {fileID: 8300000, guid: cfbee07f4beb8a647891c8ce42c29c1c, type: 3}
+  arrowHits:
+  - {fileID: 8300000, guid: 89ebcb5dbff4d4642b9defae5097ed93, type: 3}
+  - {fileID: 8300000, guid: a4a2aedad600efb4eb9ac2cab9a96462, type: 3}
+  cannonShots:
+  - {fileID: 8300000, guid: 65941ec44cfb9d848a82c5ea920c0e42, type: 3}
+  cannonExplosions:
+  - {fileID: 8300000, guid: 111127929932c9642995255f2c840fce, type: 3}
+  healClip: {fileID: 8300000, guid: 896d5c6eb3ac2ed4489c74ef9741ecc5, type: 3}
+  unitDeathClip: {fileID: 8300000, guid: 7c93b904f0a59d444b014c18f90406c7, type: 3}
+  smallTowerDeathClip: {fileID: 8300000, guid: 04027c7071680984ebe6833a106a5d0e, type: 3}
+  fortressDeathClip: {fileID: 8300000, guid: 3ebcf9828c51ff440a489debae06014d, type: 3}
+  victoryClip: {fileID: 8300000, guid: 44345380080119348a5eb9117a3cf126, type: 3}
+  defeatClip: {fileID: 8300000, guid: b20ae98bf21d18e49befbb443701f47c, type: 3}
+  drawClip: {fileID: 8300000, guid: 043cdce6b423bb749a54266078f84701, type: 3}
+  battleMusic: {fileID: 8300000, guid: 86d2c8d11c2dd8743a360a35a53d6cac, type: 3}
+  overtimeMusic: {fileID: 8300000, guid: eda688e8ee1cb31498472902c4a9649c, type: 3}
+  overtimeStinger: {fileID: 8300000, guid: dc1e7bd9d281de0479a6ae8284f4c290, type: 3}
+  overtimeRemaining: 60
+  fadeDuration: 2
+  masterVolume: 1
+  musicVolume: 0.22
+  sfxVolume: 0.55
+  maxVoices: 8
+  clipCooldown: 0.08
+  unitAttackCooldown: 0.2
+  pitchVariation: 0.08
+  sfxMaxDistance: 28
+  unitVoiceGroupCount: 1
+  fortressDestructionVolume: 1.4
 --- !u!1 &64639304
 GameObject:
   m_ObjectHideFlags: 0

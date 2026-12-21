@@ -8,6 +8,7 @@
 ## Аудіо
 
 - Kenney — Impact Sounds, Interface Sounds та Music Jingles, CC0.
+- Для `Assets/ArcaneTowers/Audio/Generated/` — згенеровано в проєкті кодом (CC0).
 
 ## ШІ-інструменти
 

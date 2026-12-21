@@ -40,7 +40,11 @@ namespace ArcaneTowers
         public int SelectedSlot => selected;
         public CardSystem Cards => cards;
         public Canvas Canvas => EnsureCanvas();
-        public void ClearSelection() => selected = -1;
+        public void ClearSelection(bool playCancel = false)
+        {
+            if (playCancel && selected >= 0) GetComponent<MatchAudio>()?.Cancel();
+            selected = -1;
+        }
 
         private Canvas EnsureCanvas()
         {

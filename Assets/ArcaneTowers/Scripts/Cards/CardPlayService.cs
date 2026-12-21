@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace ArcaneTowers
 {
@@ -6,6 +7,7 @@ namespace ArcaneTowers
 
     public class CardPlayService : MonoBehaviour
     {
+        public event Action<ArenaSide, CardData> CardPlayed;
         [SerializeField] private GameManager match;
         [SerializeField] private CardSystem playerCards;
         [SerializeField] private CardSystem computerCards;
@@ -43,6 +45,7 @@ namespace ArcaneTowers
             else
                 UnitFactory.Spawn(card.unit, zone.UnitPosition(side, worldPos), zone, side == ArenaSide.B);
             cards.Rotate(slot);
+            CardPlayed?.Invoke(side, card);
             return PlayResult.Ok;
         }
     }

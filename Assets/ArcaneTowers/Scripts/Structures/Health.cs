@@ -10,6 +10,7 @@ namespace ArcaneTowers
         private static readonly List<Health> active = new List<Health>();
         public static IReadOnlyList<Health> Active => active;
         public static event Action<Health> AnyDied;
+        public static event Action<Health> AnyHealed;
 
         [SerializeField, Min(1)] private int maxHp = 1500;
         [FormerlySerializedAs("structureSide"), SerializeField] private ArenaSide side;
@@ -29,6 +30,7 @@ namespace ArcaneTowers
         {
             active.Clear();
             AnyDied = null;
+            AnyHealed = null;
         }
 
         private void Awake()
@@ -90,7 +92,12 @@ namespace ArcaneTowers
         }
 
         public void TakeDamage(int damage) => SetHp(CurrentHp - damage);
-        public void Heal(int amount) => SetHp(CurrentHp + amount);
+        public void Heal(int amount)
+        {
+            int previousHp = CurrentHp;
+            SetHp(CurrentHp + amount);
+            if (CurrentHp > previousHp) AnyHealed?.Invoke(this);
+        }
 
         private void SetHp(int value)
         {

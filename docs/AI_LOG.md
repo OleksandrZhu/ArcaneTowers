@@ -284,3 +284,12 @@
 - `UnitVisualSetup` sets the Golem's normalized visual height to 1.95 (1.5 times the previous 1.3 target) and scales its team ring by 1.5. Reapplying the setup uses these fixed targets and does not accumulate scale.
 - `HealthIndicators` places bars above the combined renderer bounds, with collider bounds as fallback, and applies configurable vertical clearance and a small horizontal offset toward the main camera.
 - Changed classes: `UnitVisualSetup` and `HealthIndicators`.
+
+## Match audio coverage
+
+- Expanded `MatchAudio` with Inspector slots for UI, Knight, Wizard, Golem, Dragon, Bat, tower shots and hits, Heal, destruction, match results, and battle/overtime music. Added distance-aware SFX voices, per-clip cooldowns, grouped unit attack limiting, volume controls, and overtime crossfade/stinger.
+- Added `PlaceholderAudioGenerator` with the Arcane Towers > Generate Placeholder Audio menu. It writes deterministic 44.1 kHz, 16-bit mono WAV files and skips files that already exist. Overtime music uses a detected ArenaMusic tonic and mode and a 40-second loop with a short endpoint fade.
+- Added `MatchAudioSetup` with the Arcane Towers > Assign MatchAudio Slots menu to assign available assets to MatchAudio through SerializedObject and save Arena.
+- Added audio-only notifications for successful card plays and actual health gains. Connected cancel input and queue rotation to UI audio. Combat and placement outcomes are unchanged.
+- Changed classes: `MatchAudio`, `MatchAudioSetup`, `PlaceholderAudioGenerator`, `CardPlayService`, `Health`, `MatchHud`, and `CardPlacement`.
+- Play Mode and Unity Editor compilation have not been run in this session.
