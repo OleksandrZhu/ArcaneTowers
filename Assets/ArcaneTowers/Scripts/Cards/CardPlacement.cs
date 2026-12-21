@@ -9,8 +9,6 @@ namespace ArcaneTowers
     {
         [SerializeField] private MatchHud hud;
         [SerializeField] private CardPlayService service;
-        [SerializeField] private LaneRoute leftRoute;
-        [SerializeField] private LaneRoute rightRoute;
         [SerializeField] private Color playerZoneColor = new Color(.2f, .65f, 1f);
         [SerializeField, Range(0, 1)] private float playerTintOpacity = .15f;
         [SerializeField] private Color computerZoneColor = new Color(1f, .2f, .15f);
@@ -22,9 +20,6 @@ namespace ArcaneTowers
         private Material playerMaterial, computerMaterial;
         private int indicatedSlot = -1;
         private CardData indicatedCard;
-
-        public LaneRoute LeftRoute => leftRoute;
-        public LaneRoute RightRoute => rightRoute;
 
         private void Update()
         {

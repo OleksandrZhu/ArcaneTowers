@@ -9,15 +9,14 @@ namespace ArcaneTowers
 
         public static int GetLayer(bool flying) => LayerMask.NameToLayer(flying ? Air : Ground);
 
-        public static bool ConfigureMatrix()
+        public static bool IsConfigured()
         {
             int ground = GetLayer(false);
             int air = GetLayer(true);
             if (ground < 0 || air < 0) return false;
-            if (!Physics.GetIgnoreLayerCollision(ground, air)) Physics.IgnoreLayerCollision(ground, air, true);
-            if (!Physics.GetIgnoreLayerCollision(ground, ground)) Physics.IgnoreLayerCollision(ground, ground, true);
-            if (!Physics.GetIgnoreLayerCollision(air, air)) Physics.IgnoreLayerCollision(air, air, true);
-            return true;
+            return Physics.GetIgnoreLayerCollision(ground, air) &&
+                Physics.GetIgnoreLayerCollision(ground, ground) &&
+                Physics.GetIgnoreLayerCollision(air, air);
         }
 
         public static void Assign(GameObject root, int layer)

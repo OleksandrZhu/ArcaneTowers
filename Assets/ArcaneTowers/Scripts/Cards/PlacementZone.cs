@@ -14,8 +14,6 @@ namespace ArcaneTowers
 
         public LaneRoute Route => route;
 
-        public void ConfigureArenaBounds(ArenaBounds bounds) => arenaBounds = bounds;
-
         public bool Contains(ArenaSide side, Vector3 position, bool spell)
         {
             if (side == ArenaSide.None) return false;

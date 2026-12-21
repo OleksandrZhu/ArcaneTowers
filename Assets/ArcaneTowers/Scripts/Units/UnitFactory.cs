@@ -6,8 +6,6 @@ namespace ArcaneTowers
     {
         public static void Spawn(UnitData data, Vector3 position, PlacementZone zone, bool computer = false)
         {
-            if (!UnitCollisionLayers.ConfigureMatrix())
-                throw new System.InvalidOperationException("Run Arcane Towers > Set Up Unit Collision Layers first.");
             if (data.isFlying) position += Vector3.up * 1.5f;
             var unit = Object.Instantiate(data.prefab, position, Quaternion.identity);
             UnitCollisionLayers.Assign(unit, UnitCollisionLayers.GetLayer(data.isFlying));
@@ -18,7 +16,7 @@ namespace ArcaneTowers
             var health = unit.GetComponent<Health>();
             health.SetSide(computer ? ArenaSide.B : ArenaSide.A);
             health.SetMaxHp(data.maxHp);
-            unit.AddComponent<UnitVisual>();
+            if (unit.GetComponent<UnitVisual>() == null) unit.AddComponent<UnitVisual>();
             var movement = unit.GetComponent<UnitMovement>();
             movement.SetSpeed(data.speed);
             var combat = unit.GetComponent<UnitCombat>();

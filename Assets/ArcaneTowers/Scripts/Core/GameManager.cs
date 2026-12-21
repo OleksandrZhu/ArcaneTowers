@@ -24,6 +24,8 @@ namespace ArcaneTowers
 
         private void Start()
         {
+            if (!UnitCollisionLayers.IsConfigured())
+                throw new InvalidOperationException("GroundUnits/AirUnits Physics collision settings are invalid.");
             Time.timeScale = 1f;
             TimeRemaining = duration;
             State = MatchState.Playing;

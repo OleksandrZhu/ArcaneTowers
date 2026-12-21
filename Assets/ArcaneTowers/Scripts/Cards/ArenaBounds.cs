@@ -11,11 +11,6 @@ namespace ArcaneTowers
         public float HorizontalTrimPerSide => horizontalTrimPerSide;
         public float PlayableWidth => GetPlayableWorldBounds().size.x;
 
-        public void Configure(Collider source)
-        {
-            fieldCollider = source;
-        }
-
         public Bounds GetPlayableWorldBounds()
         {
             if (fieldCollider == null)

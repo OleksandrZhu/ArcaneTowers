@@ -8,8 +8,6 @@ namespace ArcaneTowers
         [SerializeField] private CardSystem cards;
         [SerializeField] private EnergySystem energy;
         [SerializeField] private GameManager match;
-        [SerializeField] private LaneRoute leftRoute;
-        [SerializeField] private LaneRoute rightRoute;
         [SerializeField] private CardPlayService service;
         [SerializeField] private UnitData golem;
         [SerializeField, Min(0.1f)] private float minInterval = 2f;
@@ -33,9 +31,6 @@ namespace ArcaneTowers
 
         private readonly List<Vector3> healingPositions = new List<Vector3>();
         private float remaining;
-
-        public LaneRoute LeftRoute => leftRoute;
-        public LaneRoute RightRoute => rightRoute;
 
         private void Update()
         {
