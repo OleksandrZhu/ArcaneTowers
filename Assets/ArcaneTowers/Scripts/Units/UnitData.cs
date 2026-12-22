@@ -26,6 +26,7 @@ namespace ArcaneTowers
         [Min(0.1f)] public float attackInterval = 1f;
         [Min(0.1f)] public float detectionRadius = 7f;
         [Min(0f)] public float spawnClearance = 0.1f;
+        [Min(0f)] public float flyingSpawnOffset = 1.5f;
         public AudioClip[] attackSounds;
         public bool useAttackBeam = true;
         public GameObject hitVfx;

@@ -1,4 +1,12 @@
 
+## Unit movement and spawn placement decomposition
+- Split route movement, structure detours, and unit separation into `UnitMovement`, `UnitDetour`, and `UnitSeparation`. Separation uses a static `UnitMovement` registry, list indexing, and idempotent disable/destroy cleanup; it does not call `GetComponent` per pair.
+- Moved ring-based spawn placement to `SpawnPlacer`; `UnitFactory.Spawn` is 26 lines. Added `UnitData.flyingSpawnOffset` with a 1.5 default.
+- Retained the kinematic Rigidbody on unit prefabs: all unit colliders move at runtime through Transform, and the project has no `OnTrigger*` or `OnCollision*` callbacks. Unity 6000.6 manual `collider-types-introduction.html` recommends kinematic bodies for runtime-moving colliders.
+- Changed classes: `UnitMovement`, `UnitDetour`, `UnitSeparation`, `SpawnPlacer`, `UnitFactory`, and `UnitData`.
+- Existing Knight, Wizard, Golem, Dragon, and Bat prefab values remain serialized on `UnitMovement` and are passed once to the new components during `Awake`: tolerance 0.03, clearance 0.35, tower padding 0.15, separation radius 0.6, and strength 2. `flyingSpawnOffset` defaults to 1.5 in `UnitData`.
+- The temporary Editor migration helper was removed after Unity batch startup exited with code 1 before importing assets. Unity Play Mode and FPS checks remain unavailable in this session.
+
 ## Етап А — дані юнітів
 - UnitData отримав isFlying, TargetMask і параметри атаки.
 - UnitFactory винесено в окремий файл; UnitMovement використовує маску цілей і параметри атаки.
