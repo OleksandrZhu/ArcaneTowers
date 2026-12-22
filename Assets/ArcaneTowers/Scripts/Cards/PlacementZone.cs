@@ -29,7 +29,9 @@ namespace ArcaneTowers
             Vector3 local = transform.InverseTransformPoint(position);
             local.x = Mathf.Clamp(local.x, bounds.min.x, bounds.max.x);
             local.z = Mathf.Clamp(local.z, bounds.min.z, bounds.max.z);
-            local.y = bounds.center.y;
+            // Placement bounds include a vertical volume for containment checks,
+            // but spawned units must stay on the arena's ground plane.
+            local.y = fieldBounds.center.y;
             return transform.TransformPoint(local);
         }
 
@@ -37,7 +39,7 @@ namespace ArcaneTowers
         {
             Bounds bounds = GetBounds(side, false);
             return transform.TransformPoint(new Vector3(
-                Random.Range(bounds.min.x, bounds.max.x), bounds.center.y,
+                Random.Range(bounds.min.x, bounds.max.x), fieldBounds.center.y,
                 Random.Range(bounds.min.z, bounds.max.z)));
         }
 

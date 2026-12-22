@@ -25,8 +25,10 @@ namespace ArcaneTowers
             if (fill == null) CreateBar();
             if (fill == null) return;
             barCanvas = fill.GetComponentInParent<Canvas>();
+            if (barCanvas == null) return;
             fillRect = fill.rectTransform;
             fullAnchor = fillRect.anchorMax;
+            PositionBar();
             health.Changed += UpdateBar;
             UpdateBar(health);
         }
@@ -36,6 +38,26 @@ namespace ArcaneTowers
             var root = new GameObject("HealthBar", typeof(RectTransform), typeof(Canvas), typeof(Image));
             var rect = (RectTransform)root.transform;
             rect.SetParent(health.transform, false);
+            rect.localScale = Vector3.one * worldScale;
+            rect.sizeDelta = barSize;
+            var canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.sortingOrder = 20;
+            var background = root.GetComponent<Image>();
+            background.color = backgroundColor;
+            background.raycastTarget = false;
+            var child = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+            var childRect = (RectTransform)child.transform;
+            childRect.SetParent(rect, false);
+            childRect.anchorMin = Vector2.zero;
+            childRect.anchorMax = Vector2.one;
+            childRect.offsetMin = childRect.offsetMax = Vector2.zero;
+            fill = child.GetComponent<Image>();
+            fill.raycastTarget = false;
+        }
+
+        private void PositionBar()
+        {
             Vector3 anchor = health.transform.position;
             if (TryGetVisualBounds(out Bounds bounds))
                 anchor = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
@@ -53,23 +75,7 @@ namespace ArcaneTowers
                 else
                     cameraOffset = Vector3.zero;
             }
-            rect.position = anchor + Vector3.up * heightOffset + cameraOffset;
-            rect.localScale = Vector3.one * worldScale;
-            rect.sizeDelta = barSize;
-            var canvas = root.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.WorldSpace;
-            canvas.sortingOrder = 20;
-            var background = root.GetComponent<Image>();
-            background.color = backgroundColor;
-            background.raycastTarget = false;
-            var child = new GameObject("Fill", typeof(RectTransform), typeof(Image));
-            var childRect = (RectTransform)child.transform;
-            childRect.SetParent(rect, false);
-            childRect.anchorMin = Vector2.zero;
-            childRect.anchorMax = Vector2.one;
-            childRect.offsetMin = childRect.offsetMax = Vector2.zero;
-            fill = child.GetComponent<Image>();
-            fill.raycastTarget = false;
+            barCanvas.transform.position = anchor + Vector3.up * heightOffset + cameraOffset;
         }
 
         private bool TryGetVisualBounds(out Bounds bounds)
