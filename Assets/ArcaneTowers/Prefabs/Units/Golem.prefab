@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 5476115283392446542}
   - component: {fileID: -418224311541372529}
   - component: {fileID: -209233853025809843}
+  - component: {fileID: 1030621172657345381}
+  - component: {fileID: 4927577328035678427}
   m_Layer: 8
   m_Name: Golem
   m_TagString: Untagged
@@ -72,9 +74,9 @@ MonoBehaviour:
   waypointTolerance: 0.03
   unitClearance: 0.35
   towerPadding: 0.15
-  maxDepenetrationVelocity: 2
   separationRadius: 0.6
   separationStrength: 2
+  maxDepenetrationVelocity: 2
 --- !u!114 &910000000000000000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,11 +172,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7a66065fd50b814a96f2402d8a41954, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitCombat
-  targets: 0
-  detectionRadius: 0
-  attackRange: 0
-  attackInterval: 0
-  damage: 0
   aggroLeashMultiplier: 1.2
   approachRangeMultiplier: 0.9
 --- !u!114 &-209233853025809843
@@ -196,6 +193,34 @@ MonoBehaviour:
   attackDuration: 0.18
   attackLunge: 0.12
   body: {fileID: 1646389693304209873}
+--- !u!114 &1030621172657345381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240855969390346775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f7538ff89c61643a9bd375d861b724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitDetour
+  unitClearance: 0.35
+  towerPadding: 0.15
+--- !u!114 &4927577328035678427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240855969390346775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d55a230f94c35b849b9780108679eb60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitSeparation
+  separationRadius: 0.6
+  separationStrength: 2
 --- !u!1 &724595466762733652
 GameObject:
   m_ObjectHideFlags: 0
@@ -429,14 +454,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1015192856934021980}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3118485764724300188}
   m_Father: {fileID: 6934768101758897136}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &7956182447138141367
 MonoBehaviour:
   m_ObjectHideFlags: 0
